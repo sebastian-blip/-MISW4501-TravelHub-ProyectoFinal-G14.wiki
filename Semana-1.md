@@ -7,7 +7,7 @@
 * Definición de los requisitos funcionales para los componentes WEB y MOBILE que hacen parte del prototipo definido y esperado para demostrar la viabilidad de la arquitectura. 
 
 ### Acta de Constitución del Equipo 
-Link de acceso:  
+Link de acceso: [Acta de constitución](https://drive.google.com/file/d/1HEYknz8NxQnHNtzndzv3sPK25voDJpqI/view?usp=drive_link)
  
 
 
