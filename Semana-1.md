@@ -1,4 +1,4 @@
-## 📋 Entregable Semana 1 - Proyecto TravelHub
+## Entregable Semana 1 - Proyecto TravelHub
 
 ### Actividades realizadas:
 
@@ -8,6 +8,9 @@
 
 ### Acta de Constitución del Equipo 
 Link de acceso: [Acta de constitución](https://drive.google.com/file/d/1HEYknz8NxQnHNtzndzv3sPK25voDJpqI/view?usp=drive_link)
+
+### Epicas y features (Componentes WEB y MOBILE)
+Link de acceso: [Componentes WEB y MOBILE] (https://github.com/users/sebastian-blip/projects/13/views/1)
  
 
 
