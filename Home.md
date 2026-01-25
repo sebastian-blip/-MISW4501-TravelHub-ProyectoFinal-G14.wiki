@@ -23,6 +23,13 @@
 
 --- 
 
+### Acuerdos del Equipo
+*  El equipo se reunirá semanalmente los días martes a las 6 PM, luego de haber realizado la lectura del contenido para definir responsabilidades y distribuir los entregables. 
+* Si se considera necesario, se realizará una sesión intermedia para aclarar dudas y sincronizar conceptos no claros generados durante el desarrollo de las actividades. 
+* El día sábado en horas de la mañana se realizará una sesión para hacer la entrega formal de la semana. 
+* El medio de comunicación principal será Whatsapp y como opcional Slack. 
+* Se efectuarán revisiones pares sobre el trabajo de otro integrante para asegurar la integridad y completitud de cada entrega. 
+* Distribución equitativa de las tareas creadas en el tablero y las cuales será asignadas semanalmente durante la planificación.  
 
 ## Descripción General
 TravelHub es una empresa de tecnología de viajes con presencia en 6 países de Latinoamérica (Colombia, Perú, Ecuador, México, Chile y Argentina), que opera una plataforma digital de reservas de hospedaje y tours, conectando a hoteles, hostales, operadores turísticos, agencias de viaje y viajeros finales.  
