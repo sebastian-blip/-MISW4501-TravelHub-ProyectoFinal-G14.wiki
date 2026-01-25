@@ -19,6 +19,7 @@
 | Sebastian Betancourth Zapata | 202423017 | s.betancourth@uniandes.edu.co |
 | Mayra Alejandra Pinzón Suárez | 202425946 | ma.pinzons1@uniandes.edu.co |
 | Miguel Angel Moreno Paez |  202326199 | ma.moreno2@uniandes.edu.co|
+| Héctor López |  202326242 | Hv.lopez@uniandes.edu.co|
 
 --- 
 
