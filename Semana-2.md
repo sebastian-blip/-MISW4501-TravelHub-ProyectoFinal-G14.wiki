@@ -127,3 +127,11 @@
 4. Sistema de contenerización docker
 5. Construcción de servicios moviles android con lenguaje de programación Kotlin t framework jetpack compose
 6. Servicios en la nube AWS (amazon web services)
+
+
+## 4.7 Modelo de dominio.
+
+<img src="https://github.com/user-attachments/assets/374d378c-edbe-4c00-9bea-f831a1d0b8e6" width="600" height="400" alt="Descripción">
+
+
+[`imagen completa`](https://drive.google.com/file/d/1p1YDLqfnVEZawtysfYZCWxdhJQx5eD-m/view?usp=sharing)
