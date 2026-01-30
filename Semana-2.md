@@ -1,140 +1,129 @@
-Entregable Semana 2
+# Entregable Semana 2
 
-# 4 Vision de arquitectura.
+# 4 Vision de arquitectura
 
-## 4.1. PROBLEMA DE NEGOCIO A RESOLVER
+## 4.2 Objectivos de los stakeholders
 
-### 4.1.1 Contexto del Problema
+## STAKEHOLDERS INTERNOS
 
-**TravelHub** es una plataforma de reservas de hospedaje que debe competir en un mercado saturado donde los usuarios demandan:
+### María González - Directora General
 
-- *Experiencia rápida y fluida* en búsquedas y reservas
-- **Disponibilidad multi-canal** (Web y Móvil)
-- **Seguridad en transacciones** financieras
-- **Disponibilidad 24/7** sin interrupciones
-- **Gestión eficiente** para hoteles
-
-### 4.1.2 Problemas de Negocio Identificados
-
-| #      | Problema                                   | Impacto en el Negocio                                                               | Desafío Arquitectónico                                                                                          |
-| ------ | ------------------------------------------ | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| **P1** | **Búsquedas lentas con múltiples filtros** | Usuarios abandonan la plataforma (alta tasa de rebote)                              | Necesidad de motor de búsqueda optimizado que soporte filtros complejos (ubicación, fechas, amenidades, precio) |
-| **P2** | **Overbooking** (doble reserva)            | Pérdida de confianza del usuario y del hotel, reclamaciones, reembolsos             | Sistema de bloqueo temporal de inventario con manejo de concurrencia                                            |
-| **P3** | **Experiencia móvil pobre**                | 60% de usuarios reservan desde móvil, experiencia deficiente = pérdida de ventas    | Arquitectura que soporte capacidades nativas móviles (offline, push, QR)                                        |
-| **P4** | **Falta de visibilidad para hoteles**      | Hoteles no pueden gestionar eficientemente sus reservas                             | Portal dedicado con dashboard en tiempo real y reportes                                                         |
-| **P5** | **Fraude y accesos no autorizados**        | Pérdida financiera, robo de datos, daño reputacional                                | Sistema de detección de anomalías y monitoreo de seguridad                                                      |
-| **P6** | **Comunicación asincrónica deficiente**    | Usuario no recibe confirmaciones a tiempo, hoteles no se enteran de nuevas reservas | Arquitectura de eventos con notificaciones push y email                                                         |
-| **P7** | **Escalabilidad en temporadas altas**      | Sistema colapsa en picos de demanda (vacaciones, eventos)                           | Arquitectura escalable horizontalmente con manejo de carga                                                      |
-
-### 4.1.3 Objetivos de Arquitectura
-
-**Desde la perspectiva arquitectónica, el sistema debe:**
-
-*Objetivo 1: Alta Disponibilidad*
-
-- Arquitectura distribuida con redundancia
-
-*Objetivo 2: Rendimiento Óptimo*
-
-- Búsquedas responsivas
-- &#x20;Carga de páginas eficiente
-- &#x20;Procesamiento de pagos confiable
-
-*Objetivo 3: Escalabilidad*
-
-- Soportar crecimiento de usuarios sin rediseño
-- Auto-scaling en picos de demanda
-
-*Objetivo 4: Seguridad*
-
-- Cumplimiento PCI-DSS para pagos
-- Encriptación end-to-end
-- Detección proactiva de amenazas
-
-*Objetivo 5: Mantenibilidad*
-
-- Arquitectura desacoplada (microservicios o modular)
-- CI/CD para despliegues continuos
-- Monitoreo y observabilidad
+- Reducir los abandonos de carrito al 8-10% este año (actualmente 25-30%)
+- Recuperar aproximadamente USD00,000 anuales perdidos por abandonos
+- Incrementar ingresos anuales en 25% durante los próximos 3 años
+  - Año actual: 1.6M
+  - Año 1: 4.5M
+  - Año 2: 0.6M
+  - Año 3: 00.7M
+- Reducir costos operativos en 15% a través de automatización y eficiencia
 
 ---
 
-* ##  4.2 Objectivos de los stakeholders.
+### Carlos Mendoza - VP de Tecnología y Operaciones
 
-## 4.3. RIESGOS ARQUITECTÓNICOS
+- Reducir pérdidas por fraude de aproximadamente 80,000 USD anuales
+- Reducir falsas declinaciones del 12% de transacciones legítimas
+- Lograr escalabilidad para soportar 30% de crecimiento anual
+- Pasar de procesar 150-200 reservas por minuto en promedio a picos de 400 (el sistema original fue diseñado para 50)
+- Reducir tiempo para agregar nuevo proveedor de pago de 6-8 semanas
+- Resolver la deuda técnica acumulada en 5 años
+- Evitar que en 18 meses el sistema sea completamente insostenible
 
-### 3.1 Matriz de Riesgos
+---
 
-| ID     | Riesgo                                           | Probabilidad | Impacto | Severidad      |
-| ------ | ------------------------------------------------ | ------------ | ------- | -------------- |
-| **R1** | **Fallo en integración de pagos**                | Media        | Alto    | 🔴 **Crítico** |
-| **R2** | **Pérdida de datos de reservas**                 | Baja         | Crítico | 🔴 **Crítico** |
-| **R3** | **Ataques DDoS**                                 | Alta         | Alto    | 🔴 **Crítico** |
-| **R4** | **Overbooking por concurrencia**                 | Alta         | Alto    | 🔴 **Crítico** |
-| **R5** | **Búsquedas lentas (>5 seg)**                    | Media        | Alto    | 🟠 **Alto**    |
-| **R6** | **Fallo de notificaciones push**                 | Media        | Medio   | 🟡 **Medio**   |
-| **R7** | **Brecha de seguridad en datos de usuarios**     | Baja         | Crítico | 🔴 **Crítico** |
-| **R8** | **Incompatibilidad entre canales (Web/Móvil)**   | Alta         | Medio   | 🟡 **Medio**   |
-| **R9** | **Escalabilidad insuficiente en temporada alta** | Media        | Alto    | 🟠 **Alto**    |
+### Laura Fernández - Gerente de Producto y Crecimiento
 
-### 3.2 Riesgos Técnicos Detallados
+- Reducir tiempo de búsqueda de 3-5 segundos (competidores Booking y Airbnb lo hacen en menos de 1 segundo)
+- Reducir tiempo de carga de histórico de 6-8 segundos
+- Reducir abandonos de carrito del 25-30% al 8-10%
+- Acelerar implementación de nuevas features (ejemplo: agregar PayPal local para Argentina que actualmente toma 6-8 semanas de desarrollo)
+- Poder innovar rápidamente en el mercado
 
-#### **R1: Fallo en Integración de Pagos**
+---
 
-**Descripción**: La pasarela de pagos puede fallar, estar en mantenimiento o responder lentamente.
-**Impacto Arquitectónico**: Usuario no puede completar la reserva, transacciones incompletas, inconsistencia de estados.
-**Componentes afectados**: Portal Web, Servicio de pagos, Base de datos de transacciones
+### Roberto Díaz - Responsable de Infraestructura y DevOps
 
-#### **R2: Pérdida de Datos de Reservas**
+- Eliminar rechazos del 35-40% de peticiones durante 2-3 horas en temporadas altas (Semana Santa, Navidad)
+- Reducir CPU de base de datos que llega al 85% entre las 7-9 PM
+- Escalar el sistema sin invertir millones en infraestructura
+- Reducir downtime de mantenimiento de 2-4 horas actuales
+- Implementar despliegues sin downtime
+- Mejorar RTO (Recovery Time Objective) que actualmente es superior a 4 horas
+- Implementar backups geo-distribuidos (actualmente todo en AWS us-east-1)
 
-**Descripción**: Corrupción de base de datos, fallo de hardware o error humano.
-**Impacto Arquitectónico**: Pérdida de historial, inconsistencia, imposibilidad de recuperar información.
-**Componentes afectados**: Base de datos principal, Sistema de respaldo, Logs de auditoría
+---
 
-#### **R3: Ataques DDoS**
+### Miguel Torres - Gerente de Hoteles Partners
 
-**Descripción**: Ataque distribuido de denegación de servicio que satura la infraestructura.
-**Impacto Arquitectónico**: Servicio inaccesible, pérdida de ventas, degradación de rendimiento.
-**Componentes afectados**: API Gateway, Servidores web, Load balancers, Base de datos
+- Eliminar sobreventa (overbooking) causada por integraciones que se ejecutan cada 2-3 horas
+- Evitar vender habitaciones que ya están ocupadas
+- Capturar ofertas especiales que actualmente no se conocen porque no se actualizan a tiempo
+- Mejorar relación con 1,200 hoteles asociados que se quejan de que TravelHub sobrevende
+- Automatizar integraciones con 15+ proveedores de PMS (actualmente manuales o con scripts)
 
-#### **R4: Overbooking por Concurrencia**
+---
 
-**Descripción**: Dos usuarios reservan simultáneamente la última habitación.
-**Impacto Arquitectónico**: Inconsistencia en inventario, necesidad de cancelar reservas, pérdida de confianza.
-**Componentes afectados**: Servicio de reservas, Base de datos de inventario, Sistema de bloqueo temporal
-#### **R5: Búsquedas Lentas (>5 segundos)**
+### Sandra López - Servicio al Cliente
 
-**Descripción**: Consultas complejas con múltiples filtros tardan demasiado.
-**Impacto Arquitectónico**: Alta tasa de abandono, sobrecarga de BD, mala experiencia de usuario.
-**Componentes afectados**: Motor de búsqueda, Base de datos principal, Cache de resultados
+**Objetivos mencionados en el documento:**
+- Reducir 50-80 tickets diarios sobre inconsistencias
+- Reducir tiempos de resolución de 4-8 horas a minutos
+- Automatizar trabajo que actualmente requiere llamar al hotel por teléfono
+- Reducir el 15% de cancelaciones rechazadas incorrectamente por inconsistencias de datos
+- Tener visibilidad del estado real de las reservas
 
-#### **R6: Fallo de Notificaciones Push**
+---
 
-**Descripción**: Servicio de notificaciones push no entrega mensajes.
-**Impacto Arquitectónico**: Usuario no recibe actualizaciones, hoteles no son notificados, pérdida de engagement.
-**Componentes afectados**: Servicio de notificaciones push, Cola de mensajes, Aplicación móvil
+### Javier Ríos - Responsable de Cumplimiento y Seguridad
 
-#### **R7: Brecha de Seguridad en Datos de Usuarios**
+- Lograr cumplimiento PCI-DSS 3.2.1 (actualmente NO cumple en todos los países)
+- Eliminar almacenamiento de datos de tarjeta de crédito en texto plano
+- Mitigar riesgo de los tres incidentes de seguridad en últimos 18 meses:
+  - Robo de credenciales administrativas
+  - Ataque man-in-the-middle interceptando datos de tarjeta
+- Lograr cumplimiento GDPR (Europa) y LGPD (Brasil)
+- Reducir riesgo legal y reputacional
+- Implementar encriptación end-to-end en transmisión de datos de tarjeta
 
-**Descripción**: Acceso no autorizado a datos sensibles.
-**Vectores de ataque**: SQL Injection, XSS, CSRF, Man-in-the-Middle, Credential stuffing, Acceso desde ubicaciones inusuales
-**Impacto Arquitectónico**: Compromiso de datos, pérdida de confianza, multas regulatorias, daño reputacional.
-**Componentes afectados**: Todos los componentes con acceso a datos, Sistema de autenticación, Base de datos, API Gateway, Sistema de detección de anomalías
+---
 
-#### **R8: Incompatibilidad entre Canales (Web/Móvil)**
+## STAKEHOLDERS EXTERNOS
 
-**Descripción**: Cambios que rompen compatibilidad entre Web y Móvil.
-**Impacto Arquitectónico**: Datos inconsistentes, funcionalidades que no funcionan en un canal.
-**Componentes afectados**: API Gateway, Portal Web, Aplicación Móvil
+### Hoteles y Hospedajes Asociados (1,200 propiedades)
 
-#### **R9: Escalabilidad Insuficiente en Temporada Alta**
+- Evitar sobreventa que los obliga a rechazar reservas o incumplir con clientes
+- Recibir sincronización en tiempo real de sus sistemas PMS con TravelHub
+- Reducir tiempo de reconciliación de pagos (actualmente 5-7 días)
+- Tener visibilidad de sus reservas en TravelHub
+- Poder gestionar tarifas y disponibilidad fácilmente
+- Acceder a reportes de ocupación e ingresos
 
-**Descripción**: Sistema no maneja picos de tráfico.
-**Impacto Arquitectónico**: Tiempos de respuesta degradados, errores 503, pérdida de ventas, sobrecarga de BD.
-**Componentes afectados**: Todos los servicios, Infraestructura, Base de datos, Cache
+---
+
+### Viajeros Finales (450,000 registrados activos)
+
+**Objetivos inferidos del documento:**
+- Encontrar hospedaje rápidamente (sin esperar 3-5 segundos en búsqueda)
+- Ver su histórico de reservas rápido (no 6-8 segundos)
+- Poder cambiar fechas o cancelar fácilmente
+- Pagos sean procesados correctamente (no el 12% de falsas declinaciones actual)
+- Tener confirmación rápida por email
 
 
-* ## 4.4 Restricciones tecnologicas.
+**Problemas actuales mencionados:**
+- 25-30% abandonan el carrito por lentitud del sistema
+- Sistema tarda 3-5 segundos en mostrar resultados de búsqueda
+- Histórico tarda 6-8 segundos en cargar
 
+---
 
-       1 .  base de datos relacional postgres 
+---
+
+## 4.4 Restricciones tecnologicas
+
+1. Base de datos relacional postgres 18.1
+2. Construcción de servicios backend lenguaje de programación python version 3 y framework desarrollo web fastapi
+3. Construcción de servicios frontend lenguaje de programación javascript - typescript y framework interfaz graficas next.js
+4. Sistema de contenerización docker
+5. Construcción de servicios moviles android con lenguaje de programación Kotlin t framework jetpack compose
+6. Servicios en la nube AWS (amazon web services)
