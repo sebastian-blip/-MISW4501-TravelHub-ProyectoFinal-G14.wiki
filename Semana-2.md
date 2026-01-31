@@ -154,6 +154,49 @@
 5. Construcción de servicios moviles android con lenguaje de programación Kotlin t framework jetpack compose
 6. Servicios en la nube AWS (amazon web services)
 
+## 4.5 Estimación de esfuerzo y velocidad del equipo 
+ 
+4.5.1. Contexto de la estimación
+
+El proyecto estará dividido en dos fases principales: Diseño de la arquitectura e Implementación de la solución.
+
+Cada fase tiene una duración estimada de 8 semanas, y el equipo de trabajo estará conformado por 5 integrantes.
+
+Dado que el proyecto inicia desde cero, no se cuenta con métricas históricas, por lo cual la estimación se realiza a partir de supuestos estándar y buenas prácticas de metodologías ágiles.
+
+4.5.2. Supuestos utilizados
+
+Para la estimación del esfuerzo se tuvieron en cuenta los siguientes supuestos:
+
+* Dedicación promedio por integrante: 14 horas semanales
+* Enfoque de trabajo iterativo basado en metodologías ágiles
+* Duración de los sprints: 2 semanas
+* Número de sprints por fase: 4
+* Se designa un porcentaje de la capacidad total del 20% para actividades no productivas como:
+  - Reuniones
+  - Planeación
+  - Revisión de entregables
+  - Bloqueos técnicos
+
+4.5.3. Capacidad del equipo
+
+Capacidad teórica por fase: 5 personas × 14 h/semana × 8 semanas = 560 horas
+Capacidad efectiva (70% de aprovechamiento):560 h × 80% = 448 horas efectivas por fase
+
+4.5.4. Velocidad del equipo
+
+Cada fase se divide en 4 sprints de 2 semanas, por lo tanto la capacidad efectiva por sprint: 448 h / 4 sprints = 112 horas por sprint
+
+Para la estimación de la velocidad del equipo se utiliza la equivalencia: _1 punto de historia ≈ 4 horas efectivas_
+
+Con base en lo anterior, la velocidad estimada del equipo es: 112 h / 4 h ≈ 28 puntos de historia por sprint
+
+4.5.5. Estimación del esfuerzo total
+
+Esfuerzo por fase: 28 puntos de historia × 4 sprints = 112 puntos de historia
+Esfuerzo total del proyecto: 112 puntos (Fase 1) + 112 puntos (Fase 2)
+
+Total: 224 puntos de historia
 
 ## 4.7 Modelo de dominio.
 
