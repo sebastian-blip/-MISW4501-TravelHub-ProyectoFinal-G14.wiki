@@ -22,6 +22,7 @@
 
 # Backlog de Architectura
 
+[Backlog Arquitectura](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Backlog-de-Arquitectura)
 
 
 
