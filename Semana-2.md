@@ -1,5 +1,10 @@
 # Entregable Semana 2
 
+# EDT
+[EDT - Travelhub.docx](https://github.com/user-attachments/files/24977569/EDT.-.Travelhub.docx)
+
+
+
 # 4 Vision de arquitectura
 
 ## 4.2 Objectivos de los stakeholders
