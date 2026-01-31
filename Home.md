@@ -20,6 +20,7 @@
 | Mayra Alejandra Pinzón Suárez | 202425946 | ma.pinzons1@uniandes.edu.co |
 | Miguel Angel Moreno Paez |  202326199 | ma.moreno2@uniandes.edu.co|
 | Héctor López |  202326242 | Hv.lopez@uniandes.edu.co|
+| Juan Jose Peña Delgado |  201814669 | jj.penad@uniandes.edu.co|
 
 --- 
 
