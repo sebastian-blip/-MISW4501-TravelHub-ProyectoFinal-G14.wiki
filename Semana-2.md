@@ -20,6 +20,10 @@
 - Arquitectura cloud-agnostic, aunque inicialmente desplegada en AWS.
 - Migración gradual, el sistema actual debe seguir operativo durante la transformación.
 
+# Backlog de Architectura
+
+
+
 
 # 4 Vision de arquitectura
 
