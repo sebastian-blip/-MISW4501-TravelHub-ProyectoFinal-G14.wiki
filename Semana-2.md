@@ -161,3 +161,9 @@
 
 
 [`imagen completa`](https://drive.google.com/file/d/1p1YDLqfnVEZawtysfYZCWxdhJQx5eD-m/view?usp=sharing)
+
+---
+
+# Estrategia de Pruebas
+
+Ver documento completo: [Estrategia de Pruebas #1 - Semana 2](Estrategia-pruebas-1-semana-2)

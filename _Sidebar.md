@@ -5,4 +5,4 @@
 * [Semana 2](Semana-2)
 * [Backlog de Arquitectura](Backlog-de-Arquitectura)
 * [Glosario de Entidades](Glosario-entidades.)
-* [Estrategia de Pruebas (PDF)](Estrategia-pruebas-1-semana-2.pdf)
+* [Estrategia de Pruebas](Estrategia-pruebas-1-semana-2)
