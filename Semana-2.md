@@ -3,6 +3,22 @@
 # EDT
 [EDT - Travelhub.docx](https://github.com/user-attachments/files/24977569/EDT.-.Travelhub.docx)
 
+# Objetivos y Restricciones
+
+## Objetivos de Negocio
+
+- Incrementar los ingresos anuales en al menos 25% en los próximos 3 años, mediante mejora en conversión y reducción de abandonos.
+- Reducir la tasa de abandono de carrito del 25–30% actual a un máximo del 8–10%, mejorando tiempos de respuesta y experiencia de usuario.
+
+## Restricciones de Negocio 
+
+- Presupuesto limitado, por lo que se deben priorizar tecnologías open-source y una implementación incremental (MVP).
+- Demostración funcional obligatoria en 16 semanas para habilitar inversión adicional.
+
+## Restricciones de Tecnologia
+
+- Arquitectura cloud-agnostic, aunque inicialmente desplegada en AWS.
+- Migración gradual, el sistema actual debe seguir operativo durante la transformación.
 
 
 # 4 Vision de arquitectura
