@@ -28,9 +28,11 @@
 
 # 4 Vision de arquitectura
 
+## 4.1 Definición del problema
+
 ## 4.2 Objectivos de los stakeholders
 
-## STAKEHOLDERS INTERNOS
+## 4.2.1. STAKEHOLDERS INTERNOS
 
 ### María González - Directora General
 
@@ -113,7 +115,7 @@
 
 ---
 
-## STAKEHOLDERS EXTERNOS
+## 4.2.2. STAKEHOLDERS EXTERNOS
 
 ### Hoteles y Hospedajes Asociados (1,200 propiedades)
 
@@ -142,16 +144,17 @@
 - Histórico tarda 6-8 segundos en cargar
 
 ---
+## 4.3 Riesgos 
 
 ---
 
-## 4.4 Restricciones tecnologicas
+## 4.4 Restricciones tecnológicas
 
 1. Base de datos relacional postgres 18.1
 2. Construcción de servicios backend lenguaje de programación python version 3 y framework desarrollo web fastapi
 3. Construcción de servicios frontend lenguaje de programación javascript - typescript y framework interfaz graficas next.js
 4. Sistema de contenerización docker
-5. Construcción de servicios moviles android con lenguaje de programación Kotlin t framework jetpack compose
+5. Construcción de servicios móviles android con lenguaje de programación Kotlin t framework jetpack compose
 6. Servicios en la nube AWS (amazon web services)
 
 ## 4.5 Estimación de esfuerzo y velocidad del equipo 
@@ -181,7 +184,7 @@ Para la estimación del esfuerzo se tuvieron en cuenta los siguientes supuestos:
 4.5.3. Capacidad del equipo
 
 Capacidad teórica por fase: 5 personas × 14 h/semana × 8 semanas = 560 horas
-Capacidad efectiva (70% de aprovechamiento):560 h × 80% = 448 horas efectivas por fase
+Capacidad efectiva (80% de aprovechamiento):560 h × 80% = 448 horas efectivas por fase
 
 4.5.4. Velocidad del equipo
 
@@ -198,12 +201,20 @@ Esfuerzo total del proyecto: 112 puntos (Fase 1) + 112 puntos (Fase 2)
 
 Total: 224 puntos de historia
 
-## 4.7 Modelo de dominio.
+## 4.6  Diagramas de Arquitectura 
+
+## 4.6.1. Modelo de contexto.
+<img src="https://github.com/user-attachments/assets/d3eb09ad-a718-43d7-ab45-97cb34e767fc" width="600" height="400" alt="Descripción">
+[Diagrama completo](https://drive.google.com/file/d/1S5k2pIghp4NXMg-w3RwW4TNhHnx7jBZI/view?usp=sharing)
+
+## 4.6.2. Modelo de dominio.
 
 <img src="https://github.com/user-attachments/assets/374d378c-edbe-4c00-9bea-f831a1d0b8e6" width="600" height="400" alt="Descripción">
+[`Diagrama completo`](https://drive.google.com/file/d/1p1YDLqfnVEZawtysfYZCWxdhJQx5eD-m/view?usp=sharing)
 
+## 4.6.3. Modelo de componentes.
 
-[`imagen completa`](https://drive.google.com/file/d/1p1YDLqfnVEZawtysfYZCWxdhJQx5eD-m/view?usp=sharing)
+## 4.6.4. Modelo de despliegue.
 
 ---
 
