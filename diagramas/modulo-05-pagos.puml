@@ -1,0 +1,49 @@
+@startuml modulo-05-pagos
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+title MÓDULO: PAGOS Y TRANSACCIONES
+
+class payment_providers <<table>> {
+  id : PK
+  name : string
+  country_codes : json
+  config : json
+  enabled : boolean
+  created_at : timestamp
+  updated_at : timestamp
+  --
+  Stripe, Mercado Pago, PayPal por país
+}
+
+class payments <<table>> {
+  id : PK
+  reservation_id : FK
+  provider_id : FK
+  amount : decimal
+  currency : string
+  token_ref : string
+  status : enum
+  fraud_score : decimal
+  created_at : timestamp
+  updated_at : timestamp
+  --
+  PCI-DSS, tokenización, antifraude
+}
+
+class payment_reconciliations <<table>> {
+  id : PK
+  hotel_id : FK
+  period_start : date
+  period_end : date
+  reservations_count : int
+  revenue : decimal
+  commission : decimal
+  net_payment : decimal
+  created_at : timestamp
+  --
+  Reconciliación con hoteles
+}
+
+payments --> payment_providers : provider_id
+@enduml

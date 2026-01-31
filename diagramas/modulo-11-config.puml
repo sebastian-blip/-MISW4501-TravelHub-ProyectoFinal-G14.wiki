@@ -1,0 +1,26 @@
+@startuml modulo-11-config
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+title MÓDULO: CONFIGURACIÓN DEL SISTEMA
+
+class system_settings <<table>> {
+  id : PK
+  key : string
+  value : text
+  updated_at : timestamp
+  --
+  Config global sin redesplegar
+}
+
+class currency_exchange_rates <<table>> {
+  id : PK
+  from_currency : string
+  to_currency : string
+  rate : decimal
+  date : date
+  created_at : timestamp
+  --
+  Tasas cambio diarias
+}
+@enduml

@@ -1,0 +1,27 @@
+@startuml modulo-09-busqueda
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+title MÓDULO: BÚSQUEDA Y RANKING
+
+class search_logs <<table>> {
+  id : PK
+  user_id : FK
+  query : string
+  filters_json : json
+  results_count : int
+  created_at : timestamp
+  --
+  Analytics búsquedas
+}
+
+class ranking_factors <<table>> {
+  id : PK
+  hotel_id : FK
+  score : decimal
+  factors_json : json
+  updated_at : timestamp
+  --
+  Factores por hotel
+}
+@enduml

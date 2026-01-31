@@ -1,0 +1,30 @@
+@startuml modulo-10-reportes
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+title MÓDULO: REPORTES Y ANALYTICS
+
+class revenue_reports <<table>> {
+  id : PK
+  hotel_id : FK
+  period_type : string
+  period_start : date
+  period_end : date
+  revenue : decimal
+  created_at : timestamp
+  --
+  Ingresos por hotel
+}
+
+class occupancy_reports <<table>> {
+  id : PK
+  hotel_id : FK
+  room_type_id : FK
+  date : date
+  occupied_count : int
+  total_count : int
+  created_at : timestamp
+  --
+  Ocupación por habitación
+}
+@enduml

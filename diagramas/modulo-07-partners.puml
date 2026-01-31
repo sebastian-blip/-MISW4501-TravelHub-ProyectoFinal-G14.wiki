@@ -1,0 +1,30 @@
+@startuml modulo-07-partners
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+title MÓDULO: AGENCIAS Y PARTNERS
+
+class travel_agencies <<table>> {
+  id : PK
+  name : string
+  commission_rate : decimal
+  contract_status : enum
+  country_id : FK
+  created_at : timestamp
+  updated_at : timestamp
+  --
+  ~350 agencias, comisiones
+}
+
+class tour_operators <<table>> {
+  id : PK
+  name : string
+  specialization : string
+  license_number : string
+  country_id : FK
+  created_at : timestamp
+  updated_at : timestamp
+  --
+  ~180 operadores, licencias
+}
+@enduml

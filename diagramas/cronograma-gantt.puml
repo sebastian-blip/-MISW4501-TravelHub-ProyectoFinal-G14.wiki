@@ -1,0 +1,29 @@
+@startgantt
+scale 3
+title Cronograma 8 semanas - Epicas WEB y MOBILE
+Project starts 2026-02-01
+
+[Sprint 1] as [S1] lasts 14 days
+[Sprint 2] as [S2] starts at [S1]'s end and lasts 14 days
+[Sprint 3] as [S3] starts at [S2]'s end and lasts 14 days
+[Sprint 4] as [S4] starts at [S3]'s end and lasts 8 days
+
+[Usuarios] as [T1] lasts 14 days
+[T1] is colored in LightBlue
+[Busqueda] as [T2] lasts 14 days
+[T2] is colored in LightBlue
+[Reservas] as [T3] starts at [S1]'s end and lasts 14 days
+[T3] is colored in LightGreen
+[Pagos] as [T4] starts at [S1]'s end and lasts 14 days
+[T4] is colored in LightGreen
+[Hoteles] as [T5] starts at [S2]'s end and lasts 14 days
+[T5] is colored in Salmon
+[Habitaciones] as [T6] starts at [S2]'s end and lasts 14 days
+[T6] is colored in Salmon
+[Notif-Agencias-PMS-Reportes] as [T7] starts at [S3]'s end and lasts 8 days
+[T7] is colored in Plum
+
+legend right
+Azul=S1 Verde=S2 Naranja=S3 Morado=S4
+end legend
+@endgantt

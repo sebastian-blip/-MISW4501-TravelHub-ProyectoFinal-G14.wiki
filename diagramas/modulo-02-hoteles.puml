@@ -1,0 +1,57 @@
+@startuml modulo-02-hoteles
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+title MÓDULO: HOTELES Y PROPIEDADES
+
+class hotels <<table>> {
+  id : PK
+  country_id : FK
+  name : string
+  address : string
+  lat : decimal
+  lng : decimal
+  pms_config : json
+  created_at : timestamp
+  updated_at : timestamp
+  --
+  ~1.200 hoteles, geolocalización, PMS
+}
+
+class hotel_amenities <<table>> {
+  id : PK
+  hotel_id : FK
+  amenity_type : string
+  value : string
+  created_at : timestamp
+  --
+  wifi, piscina, estacionamiento, desayuno, gimnasio
+}
+
+class hotel_images <<table>> {
+  id : PK
+  hotel_id : FK
+  url : string
+  sort_order : int
+  category : string
+  created_at : timestamp
+  --
+  Imágenes por hotel, orden, categoría
+}
+
+class hotel_reviews <<table>> {
+  id : PK
+  hotel_id : FK
+  user_id : FK
+  rating : decimal
+  rating_breakdown : json
+  comment : text
+  created_at : timestamp
+  --
+  Reseñas, ratings por categoría
+}
+
+hotel_amenities --> hotels : hotel_id
+hotel_images --> hotels : hotel_id
+hotel_reviews --> hotels : hotel_id
+@enduml

@@ -1,0 +1,68 @@
+@startuml modulo-03-habitaciones
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+title MÓDULO: HABITACIONES E INVENTARIO
+
+class room_types <<table>> {
+  id : PK
+  hotel_id : FK
+  name : string
+  capacity : int
+  base_price : decimal
+  created_at : timestamp
+  updated_at : timestamp
+  --
+  Tipos de habitación por hotel
+}
+
+class room_amenities <<table>> {
+  id : PK
+  room_type_id : FK
+  amenity_type : string
+  value : string
+  created_at : timestamp
+  --
+  TV, minibar, balcón, vista mar
+}
+
+class room_images <<table>> {
+  id : PK
+  room_type_id : FK
+  url : string
+  sort_order : int
+  created_at : timestamp
+  --
+  Fotos por tipo habitación
+}
+
+class inventory_calendar <<table>> {
+  id : PK
+  room_type_id : FK
+  date : date
+  available_quantity : int
+  price : decimal
+  created_at : timestamp
+  updated_at : timestamp
+  --
+  Disponibilidad y precio por día
+}
+
+class rate_plans <<table>> {
+  id : PK
+  room_type_id : FK
+  name : string
+  discount_type : string
+  value : decimal
+  valid_from : date
+  valid_to : date
+  created_at : timestamp
+  --
+  Ofertas, descuentos, promociones
+}
+
+room_amenities --> room_types : room_type_id
+room_images --> room_types : room_type_id
+inventory_calendar --> room_types : room_type_id
+rate_plans --> room_types : room_type_id
+@enduml

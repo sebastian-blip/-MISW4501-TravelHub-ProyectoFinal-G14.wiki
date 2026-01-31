@@ -1,0 +1,38 @@
+---
+description: TravelHub database entities and modules reference
+globs: "**/*.py,**/*.sql,**/models/**,**/migrations/**"
+alwaysApply: false
+---
+
+# TravelHub Database Entities
+
+## Modules & Tables
+
+| Module | Tables |
+|--------|--------|
+| **Auth & Users** | `users`, `countries`, `user_sessions`, `audit_logs` |
+| **Hotels** | `hotels`, `hotel_amenities`, `hotel_images`, `hotel_reviews` |
+| **Rooms & Inventory** | `room_types`, `room_amenities`, `room_images`, `inventory_calendar`, `rate_plans` |
+| **Reservations** | `reservations`, `reservation_guests`, `reservation_status_history`, `check_ins` |
+| **Payments** | `payment_providers`, `payments`, `payment_reconciliations` |
+| **Notifications** | `notifications`, `email_templates` |
+| **Partners** | `travel_agencies`, `tour_operators` |
+| **PMS Integration** | `pms_sync_logs`, `pms_webhooks` |
+| **Search** | `search_logs`, `ranking_factors` |
+| **Reports** | `revenue_reports`, `occupancy_reports` |
+| **Config** | `system_settings`, `currency_exchange_rates` |
+
+## Key Relationships
+
+- `users` → 4 types: travelers, hotel_admin, agency, system_admin
+- `hotels` → has many `room_types` → has `inventory_calendar` (availability/price per day)
+- `reservations` → central table, 15-min hold to prevent overbooking
+- `payments` → PCI-DSS compliant, uses tokenization (no raw card data)
+
+## Full Documentation
+
+When you need more details:
+- **Descriptions**: Read `Glosario-entidades..md`
+- **Entity properties/fields**: Read `diagramas/modulo-*.puml` files
+
+Example: For `users` table properties, read `diagramas/modulo-01-auth.puml`

@@ -1,0 +1,32 @@
+@startuml modulo-08-pms
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+title MÓDULO: INTEGRACIÓN PMS Y SINCRONIZACIÓN
+
+class pms_sync_logs <<table>> {
+  id : PK
+  hotel_id : FK
+  sync_type : string
+  started_at : timestamp
+  finished_at : timestamp
+  status : enum
+  details : json
+  created_at : timestamp
+  --
+  Log sincronización PMS
+}
+
+class pms_webhooks <<table>> {
+  id : PK
+  hotel_id : FK
+  url : string
+  secret : string
+  events : json
+  enabled : boolean
+  created_at : timestamp
+  updated_at : timestamp
+  --
+  Webhooks tiempo real
+}
+@enduml

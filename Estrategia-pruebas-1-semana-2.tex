@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{graphicx}
+
+\geometry{margin=2.5cm}
+\hypersetup{colorlinks=true, urlcolor=blue, linkcolor=black}
+
+\title{Estrategia de Pruebas \#1 -- Semana 2}
+\author{Proyecto TravelHub}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Aplicación Bajo Pruebas}
+
+\textbf{Nombre aplicación:} TravelHub
+
+\textbf{Versiones:} Versión base: 1.0; Versión RC: 2.0.
+
+\textbf{Descripción:} TravelHub es la plataforma de reserva hotelera de la compañía, en proceso de transformación digital. La aplicación permite a viajeros buscar y reservar habitaciones en hoteles, gestionar reservas y pagos; a administradores de hoteles gestionar propiedades, habitaciones e inventario; a agencias de viaje operar con comisiones; y al sistema administrar usuarios, sesiones, notificaciones e integración con sistemas PMS. Incluye componentes \textbf{WEB} y \textbf{MOBILE} definidos en el prototipo de viabilidad de la arquitectura.
+
+\subsection{Funcionalidades Core (según Épicas y Features -- Semana 1)}
+
+Basado en los requisitos funcionales para los componentes WEB y MOBILE (\href{https://github.com/users/sebastian-blip/projects/13/views/1}{Componentes WEB y MOBILE}) y en el glosario de entidades del sistema:
+
+\begin{itemize}[noitemsep]
+\item \textbf{Gestión de usuarios y autenticación:} Registro, login, sesiones y auditoría (usuarios, user\_sessions, audit\_logs, countries).
+\item \textbf{Búsqueda y disponibilidad:} Búsqueda de hoteles por ubicación/fechas, consulta de habitaciones e inventario (hotels, room\_types, inventory\_calendar, search\_logs, ranking\_factors).
+\item \textbf{Reservas y bookings:} Crear reserva, carrito, hold 15 min, huéspedes y estados (reservations, reservation\_guests, reservation\_status\_history, check\_ins).
+\item \textbf{Pagos:} Pagos tokenizados multi-proveedor por país (payment\_providers, payments, payment\_reconciliations).
+\item \textbf{Hoteles y propiedades:} Alta de hoteles, amenidades, imágenes y reseñas (hotels, hotel\_amenities, hotel\_images, hotel\_reviews).
+\item \textbf{Habitaciones e inventario:} Tipos de habitación, amenidades, imágenes, calendario de disponibilidad y tarifas (room\_types, room\_amenities, room\_images, inventory\_calendar, rate\_plans).
+\item \textbf{Notificaciones:} Emails, push y SMS con plantillas (notifications, email\_templates).
+\item \textbf{Agencias y partners:} Gestión de agencias y operadores (travel\_agencies, tour\_operators).
+\item \textbf{Integración PMS:} Sincronización y webhooks con sistemas de hoteles (pms\_sync\_logs, pms\_webhooks).
+\item \textbf{Reportes y analytics:} Ingresos, ocupación y configuración (revenue\_reports, occupancy\_reports, system\_settings, currency\_exchange\_rates).
+\end{itemize}
+
+(Referencia de entidades: \href{https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Glosario-entidades.}{Glosario de Tablas - TravelHub Database}.)
+
+\subsection{Diagramas de referencia}
+
+\begin{itemize}[noitemsep]
+\item \textbf{Diagrama de arquitectura:} (Incluir figura del prototipo WEB/MOBILE.)
+\item \textbf{Diagrama de contexto:} (Incluir según definición del equipo.)
+\item \textbf{Modelo de datos:} (Referencia al glosario de tablas y modelos del proyecto.)
+\item \textbf{Modelo de GUI:} (Según prototipo WEB y MOBILE.)
+\end{itemize}
+
+\newpage
+\section{Contexto de la estrategia de pruebas}
+
+\subsection{Objetivos}
+
+\begin{enumerate}[noitemsep]
+\item \textbf{Pruebas de reconocimiento:} Usar herramientas tipo Monkeys y Rippers para explorar casos no cubiertos en los flujos principales (WEB y MOBILE), ejecutando al menos 2500 eventos aleatorios por funcionalidad priorizada.
+\item \textbf{Pruebas de regresión visual:} Validar pantallas clave de TravelHub (WEB/MOBILE) con Resemble y Backstop, comparando versión RC vs base; registrar incidencias y generar reporte de evidencias visuales.
+\item \textbf{Pruebas de extremo a extremo:} Ejecutar flujos completos (búsqueda, reserva, pago, gestión de reservas) con Playwright; al menos 200 pruebas con cobertura del 95\% de los casos identificados.
+\item \textbf{Pruebas exploratorias manuales:} Documentar en inventario de pruebas exploratorias y registrar hallazgos en el sistema de incidencias; verificar al menos el 90\% de las funcionalidades críticas del prototipo.
+\item \textbf{Validación de datos:} Diseñar y ejecutar escenarios a-priori, aleatorios y pseudo-aleatorios (p.\,ej. con faker-js, Mockaroo/API y fixtures de Playwright) para validaciones de entrada en formularios y APIs; completar al menos el 95\% de los casos de prueba.
+\end{enumerate}
+
+\subsection{Duración de la iteración de pruebas}
+
+\begin{itemize}[noitemsep]
+\item \textbf{Duración total:} 8 semanas, 4 sprints de 2 semanas.
+\item \textbf{Fechas:} 1 de febrero 2026 -- 22 de marzo 2026.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Sprint} & \textbf{Período} \\
+\midrule
+Sprint 1 & 1 feb -- 14 feb 2026 \\
+Sprint 2 & 15 feb -- 28 feb 2026 \\
+Sprint 3 & 1 mar -- 14 mar 2026 \\
+Sprint 4 & 15 mar -- 22 mar 2026 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A continuación, se presenta el cronograma de trabajo de ocho semanas, basado en Épicas y features -- Componentes WEB y MOBILE (Semana 1).
+
+\begin{center}
+\vspace{0.5em}
+\includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio=true]{diagramas/cronograma-gantt.png}
+\par\vspace{0.3em}
+\small\textit{Figura: Diagrama de Gantt -- distribución de esfuerzo por épicas/features (WEB y MOBILE).}
+\end{center}
+
+\subsection{Presupuesto de pruebas}
+
+\begin{itemize}[noitemsep]
+\item \textbf{Equipo:} 4 ingenieros QA senior (ajustar si el equipo es de 6 como en el documento base).
+\item \textbf{Salario mensual de referencia:} \$5.250.000 COP (mercado Colombia).
+\item \textbf{Horas mensuales de referencia:} 160 h $\rightarrow$ $\sim$\$32.812,5 COP/hora.
+\item \textbf{Horas por ingeniero en 8 semanas:} 64 h (8 h/semana).
+\item \textbf{Costo por ingeniero:} 32.812,5 $\times$ 64 = \textbf{2.100.000 COP}.
+\item \textbf{Costo total equipo (4 ingenieros):} 4 $\times$ 2.100.000 = \textbf{8.400.000 COP}.
+\item (Si se usan 6 ingenieros: 6 $\times$ 2.100.000 = 12.600.000 COP.)
+\end{itemize}
+
+\subsection{Recursos humanos}
+
+\begin{itemize}[noitemsep]
+\item \textbf{Perfil:} Ingenieros QA senior, $\sim$5 años de experiencia.
+\item \textbf{Conocimientos:} Pruebas exploratorias, inventario de pruebas, E2E, regresión visual (VRT), validación de datos, pirámide de automatización.
+\item \textbf{Herramientas:} Playwright, ResembleJS, Backstop (u otras acordadas para TravelHub).
+\end{itemize}
+
+\subsection{Recursos computacionales}
+
+Para los recursos computacionales, se implementará la política empresarial BYOD (``Bring Your Own Device''), en la que cada ingeniero utilizará sus propios equipos para ejecutar las tareas asignadas en cada sprint. Los equipos deberán cumplir con las siguientes especificaciones mínimas:
+
+\begin{itemize}[noitemsep]
+\item MacBook Pro M1 o equivalente.
+\item 16 GB de RAM.
+\end{itemize}
+
+Estas características aseguran que los dispositivos sean adecuados para las pruebas requeridas a lo largo de las 8 semanas, optimizando los costos al no incluir adquisiciones de hardware en el presupuesto.
+
+\newpage
+\section{TNT (Técnicas, Niveles y Tipos) de pruebas}
+
+\begin{center}
+\small
+\begin{tabular}{llp{6cm}c}
+\toprule
+\textbf{Nivel} & \textbf{Tipo} & \textbf{Técnica} & \textbf{Prioridad} \\
+\midrule
+Sistema & Funcional & Pruebas E2E (Playwright) & 3 \\
+Sistema & Funcional & Pruebas de reconocimiento -- GUI Ripping & 1 \\
+Sistema & Funcional & Pruebas de reconocimiento -- Monkey Testing & 1 \\
+Sistema & Funcional & Pruebas de regresión visual (ResembleJS) & 2 \\
+Sistema & Funcional & Pruebas de regresión visual (BackstopJS) & 2 \\
+Sistema & Funcional & Pruebas exploratorias manuales & 4 \\
+Sistema & Positivo & Validación de datos -- Aleatorio (Faker) & 5 \\
+Sistema & Positivo & Validación de datos -- A-priori (Mockaroo) & 5 \\
+Sistema & Positivo & Validación de datos -- Pseudo-aleatorio (API Mockaroo) & 5 \\
+Sistema & Negativo & Validación de datos -- Aleatorio (Faker) & 5 \\
+Sistema & Negativo & Validación de datos -- A-priori (Mockaroo) & 5 \\
+Sistema & Negativo & Validación de datos -- Pseudo-aleatorio (API Mockaroo) & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Distribución de esfuerzo}
+
+\begin{itemize}[noitemsep]
+\item \textbf{Pirámide de automatización:} 9\% pruebas manuales, 91\% automatizadas.
+\item \textbf{Desglose del 91\% automatizado:}
+\begin{itemize}[noitemsep]
+\item E2E: 40\% (Playwright).
+\item Reconocimiento: 10\% (Rippers 5\%, Monkey 5\%).
+\item Regresión visual: 20\% (Resemble 10\%, Backstop 10\%).
+\item Validación de datos positivos: 15\% (aleatorio 5\%, a-priori 5\%, pseudo-aleatorio 5\%).
+\item Validación de datos negativos: 15\% (aleatorio 5\%, a-priori 5\%, pseudo-aleatorio 5\%).
+\end{itemize}
+\end{itemize}
+
+\section{Referencias del proyecto TravelHub}
+
+\begin{itemize}[noitemsep]
+\item \href{https://drive.google.com/file/d/1HEYknz8NxQnHNtzndzv3sPK25voDJpqI/view?usp=drive_link}{Acta de constitución del equipo} (Semana 1).
+\item \href{https://github.com/users/sebastian-blip/projects/13/views/1}{Épicas y features -- Componentes WEB y MOBILE} (Semana 1).
+\item \href{https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Glosario-entidades.}{Glosario de Tablas - TravelHub Database} (entidades y módulos).
+\item Entregable Semana 1.
+\end{itemize}
+
+\section{Bibliografías}
+
+\begin{enumerate}[noitemsep]
+\item Cooltesters, ``Salarios en software testing 2022 Colombia.'' Disponible en: \href{https://www.cooltesters.com/blog/salarios-en-software-testing-2022-colombia}{https://www.cooltesters.com/blog/salarios-en-software-testing-2022-colombia}.
+\item Computrabajo, ``Salarios para Tester QA en Colombia.'' Disponible en: \href{https://co.computrabajo.com/salarios/tester-qa}{https://co.computrabajo.com/salarios/tester-qa}.
+\item Ghost Foundation, ``Ghost Documentation -- Architecture Overview.'' Disponible en: \href{https://ghost.org/docs/architecture/}{https://ghost.org/docs/architecture/}.
+\item Draw.io, ``Diagrama de contexto.'' Disponible en: \href{https://drive.google.com/file/d/1QofhqIvnn91Cqoopb8ulOw9FOdHGMHI/view?usp=sharing}{https://drive.google.com/file/d/1QofhqIvnn91Cqoopb8ulOw9FOdHGMHI/view?usp=sharing}.
+\item Miro, ``Modelo GUI.'' Disponible en: \url{https://miro.com/app/board/uXjVLT4c5bQ=/?share_link_id=475695657223}.
+\item Comparador Precios instancias EC2. Disponible en: \href{https://instances.vantage.sh/}{https://instances.vantage.sh/}.
+\item EC2 spot instances. Disponible en: \href{https://aws.amazon.com/ec2/spot/}{https://aws.amazon.com/ec2/spot/}.
+\item Procesador. Disponible en: \href{https://www.intel.la/content/www/xl/es/products/sku/238777/intel-core-i5-processor-14401e-24m-cache-up-to-4-70-ghz/specifications.html}{https://www.intel.la/.../specifications.html}.
+\end{enumerate}
+
+\end{document}

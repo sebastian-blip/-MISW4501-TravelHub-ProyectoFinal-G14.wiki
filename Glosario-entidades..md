@@ -14,6 +14,8 @@ Gestiona las sesiones activas de usuarios con tokens de autenticación y registr
 ### audit_logs
 Registro completo de auditoría de todas las acciones importantes del sistema para cumplimiento de GDPR y LGPD.
 
+![Diagrama módulo Gestión de usuarios y autenticación](diagramas/modulo-01-auth.png)
+
 ---
 
 ## MÓDULO: HOTELES Y PROPIEDADES
@@ -29,6 +31,8 @@ Múltiples imágenes por hotel con orden de visualización y categorización por
 
 ### hotel_reviews
 Sistema de reseñas de huéspedes con ratings generales y específicos por categoría.
+
+![Diagrama módulo Hoteles y propiedades](diagramas/modulo-02-hoteles.png)
 
 ---
 
@@ -49,6 +53,8 @@ Tabla crítica que almacena disponibilidad y precio por día para cada tipo de h
 ### rate_plans
 Planes especiales de tarifas como ofertas de temporada, descuentos por reserva anticipada, promociones de fin de semana, etc.
 
+![Diagrama módulo Habitaciones e inventario](diagramas/modulo-03-habitaciones.png)
+
 ---
 
 ## MÓDULO: RESERVAS Y BOOKINGS
@@ -65,6 +71,8 @@ Auditoría de todos los cambios de estado de una reserva con usuario responsable
 ### check_ins
 Registra el check-in del cliente con QR code para check-in digital y asignación de habitación física.
 
+![Diagrama módulo Reservas y bookings](diagramas/modulo-04-reservas.png)
+
 ---
 
 ## MÓDULO: PAGOS Y TRANSACCIONES
@@ -78,6 +86,8 @@ Gestiona pagos cumpliendo PCI-DSS usando tokenización, nunca almacena datos de 
 ### payment_reconciliations
 Reportes periódicos de reconciliación con hoteles mostrando reservas, revenue, comisiones y pago neto.
 
+![Diagrama módulo Pagos y transacciones](diagramas/modulo-05-pagos.png)
+
 ---
 
 ## MÓDULO: NOTIFICACIONES Y COMUNICACIONES
@@ -87,6 +97,8 @@ Sistema unificado para enviar comunicaciones a usuarios por email, push notifica
 
 ### email_templates
 Plantillas reutilizables para emails automáticos con variables dinámicas para personalización.
+
+![Diagrama módulo Notificaciones y comunicaciones](diagramas/modulo-06-notificaciones.png)
 
 ---
 
@@ -98,6 +110,8 @@ Las aproximadamente 350 agencias de viaje asociadas con sus tasas de comisión y
 ### tour_operators
 Los aproximadamente 180 operadores turísticos con especialización y licencias.
 
+![Diagrama módulo Agencias y partners](diagramas/modulo-07-partners.png)
+
 ---
 
 ## MÓDULO: INTEGRACIÓN PMS Y SINCRONIZACIÓN
@@ -107,6 +121,8 @@ Registra cada sincronización con los sistemas PMS de los hoteles para debugging
 
 ### pms_webhooks
 Configuración de webhooks para sincronización en tiempo real con sistemas PMS de hoteles.
+
+![Diagrama módulo Integración PMS](diagramas/modulo-08-pms.png)
 
 ---
 
@@ -118,6 +134,8 @@ Analytics de búsquedas de usuarios para entender comportamiento y optimizar con
 ### ranking_factors
 Factores pre-calculados por hotel para ordenar resultados de búsqueda más allá del precio.
 
+![Diagrama módulo Búsqueda y ranking](diagramas/modulo-09-busqueda.png)
+
 ---
 
 ## MÓDULO: REPORTES Y ANALYTICS
@@ -128,6 +146,8 @@ Reportes pre-calculados de ingresos por hotel en diferentes períodos para anál
 ### occupancy_reports
 Reportes de ocupación física de habitaciones por hotel y tipo de habitación.
 
+![Diagrama módulo Reportes y analytics](diagramas/modulo-10-reportes.png)
+
 ---
 
 ## MÓDULO: CONFIGURACIÓN DEL SISTEMA
@@ -137,3 +157,5 @@ Configuración global del sistema que puede modificarse sin redesplegar código.
 
 ### currency_exchange_rates
 Tasas de cambio entre monedas actualizadas diariamente para conversión automática de precios.
+
+![Diagrama módulo Configuración del sistema](diagramas/modulo-11-config.png)

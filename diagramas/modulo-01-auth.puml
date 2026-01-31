@@ -1,0 +1,58 @@
+@startuml modulo-01-auth
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+title MÓDULO: GESTIÓN DE USUARIOS Y AUTENTICACIÓN
+
+class countries <<table>> {
+  id : PK
+  code : string
+  name : string
+  currency_code : string
+  created_at : timestamp
+  updated_at : timestamp
+  --
+  Países (6), códigos moneda
+}
+
+class users <<table>> {
+  id : PK
+  email : string
+  password_hash : string
+  role : enum (viajero|admin_hotel|agencia|admin_sistema)
+  country_id : FK
+  name : string
+  created_at : timestamp
+  updated_at : timestamp
+  --
+  Viajeros, adm. hoteles, agencias, adm. sistema
+}
+
+class user_sessions <<table>> {
+  id : PK
+  user_id : FK
+  token : string
+  ip_address : string
+  expires_at : timestamp
+  created_at : timestamp
+  --
+  Sesiones activas, tokens, IP auditoría
+}
+
+class audit_logs <<table>> {
+  id : PK
+  user_id : FK
+  action : string
+  entity_type : string
+  entity_id : bigint
+  ip_address : string
+  metadata : json
+  created_at : timestamp
+  --
+  Auditoría GDPR/LGPD
+}
+
+users --> countries : country_id
+user_sessions --> users : user_id
+audit_logs --> users : user_id
+@enduml

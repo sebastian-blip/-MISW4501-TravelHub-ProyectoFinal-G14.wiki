@@ -1,0 +1,61 @@
+@startuml modulo-04-reservas
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+title MÓDULO: RESERVAS Y BOOKINGS
+
+class reservations <<table>> {
+  id : PK
+  user_id : FK
+  hotel_id : FK
+  room_type_id : FK
+  check_in_date : date
+  check_out_date : date
+  status : enum
+  hold_until : timestamp
+  total_amount : decimal
+  currency : string
+  created_at : timestamp
+  updated_at : timestamp
+  --
+  Ciclo reserva, hold 15 min
+}
+
+class reservation_guests <<table>> {
+  id : PK
+  reservation_id : FK
+  name : string
+  document_type : string
+  document_number : string
+  created_at : timestamp
+  --
+  Huéspedes, check-in regulatorio
+}
+
+class reservation_status_history <<table>> {
+  id : PK
+  reservation_id : FK
+  from_status : string
+  to_status : string
+  user_id : FK
+  reason : text
+  created_at : timestamp
+  --
+  Auditoría cambios estado
+}
+
+class check_ins <<table>> {
+  id : PK
+  reservation_id : FK
+  qr_code : string
+  room_assignment : string
+  checked_at : timestamp
+  created_at : timestamp
+  --
+  Check-in QR, asignación habitación
+}
+
+reservation_guests --> reservations : reservation_id
+reservation_status_history --> reservations : reservation_id
+check_ins --> reservations : reservation_id
+@enduml
