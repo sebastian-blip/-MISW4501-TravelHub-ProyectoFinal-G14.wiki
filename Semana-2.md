@@ -370,7 +370,9 @@ Total del proyecto: 210 puntos de historia
 
 <img src="https://github.com/user-attachments/assets/374d378c-edbe-4c00-9bea-f831a1d0b8e6" width="600" height="400" alt="Descripción">
 
-[Diagrama completo](https://drive.google.com/file/d/1p1YDLqfnVEZawtysfYZCWxdhJQx5eD-m/view?usp=sharing)
+* [Diagrama completo](https://drive.google.com/file/d/1p1YDLqfnVEZawtysfYZCWxdhJQx5eD-m/view?usp=sharing)
+* [Glosario de entidades con detalle](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Glosario-entidades.)
+
 
 ## 4.6.3. Modelo de componentes.
 <img src="https://github.com/user-attachments/assets/8238b1c7-8daf-422a-85ea-ab56080c6082" width="600" height="400" alt="Descripción">
