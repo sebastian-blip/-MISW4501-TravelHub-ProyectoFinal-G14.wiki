@@ -28,21 +28,9 @@ Criterios de aceptación:
 
 ---
 
-### Historia A3 – Escalado independiente por dominio
-Como arquitecto del sistema  
-Quiero escalar pagos, búsqueda y reservas de forma independiente  
-Para que un fallo o pico en pagos no afecte otras funcionalidades  
-
-Criterios de aceptación:
-- Los servicios están desacoplados
-- La comunicación es asíncrona mediante eventos
-- El aislamiento de fallos está validado
-
----
-
 ## 3. Disponibilidad y Resiliencia
 
-### Historia A4 – Despliegues sin interrupción
+### Historia A3 – Despliegues sin interrupción
 Como equipo de operaciones  
 Quiero desplegar nuevas versiones sin downtime  
 Para evitar afectar reservas activas  
@@ -56,7 +44,7 @@ Criterios de aceptación:
 
 ## 4. Seguridad y Compliance
 
-### Historia A5 – Protección de datos de pago
+### Historia A4 – Protección de datos de pago
 Como responsable de cumplimiento  
 Quiero que los datos de tarjeta nunca se almacenen en nuestras bases de datos  
 Para cumplir PCI-DSS 3.2.1 y reducir riesgos legales  
@@ -68,7 +56,7 @@ Criterios de aceptación:
 
 ---
 
-### Historia A6 – Cumplimiento GDPR y LGPD
+### Historia A5 – Cumplimiento GDPR y LGPD
 Como usuario en Europa o Brasil  
 Quiero que mis datos personales sean tratados conforme a la ley  
 Para tener control sobre mi información  
@@ -82,7 +70,7 @@ Criterios de aceptación:
 
 ## 5. Consistencia de Datos
 
-### Historia A7 – Inventario en tiempo real
+### Historia A6 – Inventario en tiempo real
 Como hotel asociado  
 Quiero que la disponibilidad se actualice en segundos  
 Para evitar sobreventa y reclamos  
@@ -94,7 +82,7 @@ Criterios de aceptación:
 
 ---
 
-### Historia A8 – Prevención de overbooking
+### Historia A7 – Prevención de overbooking
 Como sistema de reservas  
 Quiero bloquear temporalmente una habitación durante el proceso de compra  
 Para evitar que dos usuarios reserven la misma habitación  
@@ -108,7 +96,7 @@ Criterios de aceptación:
 
 ## 6. Mantenibilidad y Evolución
 
-### Historia A9 – Integración rápida de proveedores de pago
+### Historia A8 – Integración rápida de proveedores de pago
 Como Product Owner  
 Quiero integrar un nuevo proveedor de pago en menos de 48 horas  
 Para responder rápidamente a cambios del mercado  
@@ -123,7 +111,7 @@ Criterios de aceptación:
 
 ## 7. Observabilidad y Operación
 
-### Historia A10 – Monitoreo integral del sistema
+### Historia A9 – Monitoreo integral del sistema
 Como equipo de operaciones  
 Quiero visibilidad completa de errores, latencia y transacciones  
 Para detectar problemas antes de que impacten al usuario  
