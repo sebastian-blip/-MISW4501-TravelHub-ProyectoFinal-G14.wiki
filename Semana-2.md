@@ -179,60 +179,71 @@ Criterios de calidad:
 5. Construcción de servicios móviles android con lenguaje de programación Kotlin t framework jetpack compose
 6. Servicios en la nube AWS (amazon web services)
 
-## 4.5 Estimación de esfuerzo y velocidad del equipo 
- 
-4.5.1. Contexto de la estimación
 
-El proyecto estará dividido en dos fases principales: Diseño de la arquitectura e Implementación de la solución.
+## 4.5 Estimación de esfuerzo y velocidad del equipo
 
-Cada fase tiene una duración estimada de 8 semanas, y el equipo de trabajo estará conformado por 5 integrantes.
+4.5.1 Contexto de la estimación
+
+El proyecto estará dividido en dos fases principales:
+
+Fase 1: Diseño de la arquitectura
+Fase 2: Implementación de la solución
+
+La Fase 1 tendrá una duración estimada de 7 semanas, mientras que la Fase 2 tendrá una duración de 8 semanas.
+El equipo de trabajo estará conformado por 5 integrantes.
 
 Dado que el proyecto inicia desde cero, no se cuenta con métricas históricas, por lo cual la estimación se realiza a partir de supuestos estándar y buenas prácticas de metodologías ágiles.
 
-4.5.2. Supuestos utilizados
+4.5.2 Supuestos utilizados
 
 Para la estimación del esfuerzo se tuvieron en cuenta los siguientes supuestos:
 
 * Dedicación promedio por integrante: 14 horas semanales
 * Enfoque de trabajo iterativo basado en metodologías ágiles
-* Duración de los sprints: 2 semanas
-* Número de sprints por fase: 4
-* Se designa un porcentaje de la capacidad total del 20% para actividades no productivas como:
+* Estimación realizada en función de semanas de trabajo.
+* Se designa un 20% de la capacidad total para actividades no productivas como:
   - Reuniones
   - Planeación
   - Revisión de entregables
   - Bloqueos técnicos
 
-4.5.3. Capacidad del equipo
+4.5.3 Capacidad del equipo
+Capacidad teórica semanal del equipo: 5 personas × 14 h/semana = 70 horas por semana
+Capacidad efectiva semanal (80% de aprovechamiento): 70 h × 80% = 56 horas efectivas por semana
 
-Capacidad teórica por fase: 5 personas × 14 h/semana × 8 semanas = 560 horas
-Capacidad efectiva (80% de aprovechamiento):560 h × 80% = 448 horas efectivas por fase
+4.5.4 Velocidad del equipo (estimación semanal)
 
-4.5.4. Velocidad del equipo
+Para la estimación de la velocidad del equipo se utiliza la siguiente equivalencia:
 
-Cada fase se divide en 4 sprints de 2 semanas, por lo tanto la capacidad efectiva por sprint: 448 h / 4 sprints = 112 horas por sprint
+1 punto de historia ≈ 4 horas efectivas
 
-Para la estimación de la velocidad del equipo se utiliza la equivalencia: _1 punto de historia ≈ 4 horas efectivas_
+Con base en lo anterior, la velocidad estimada del equipo por semana es: 56 h / 4 h ≈ 14 puntos de historia por semana
 
-Con base en lo anterior, la velocidad estimada del equipo es: 112 h / 4 h ≈ 28 puntos de historia por sprint
+4.5.5 Estimación del esfuerzo total
 
-4.5.5. Estimación del esfuerzo total
+Fase 1 – Diseño de la arquitectura (7 semanas): 14 puntos de historia/semana × 7 semanas = 98 puntos de historia
+Fase 2 – Implementación de la solución (8 semanas): 14 puntos de historia/semana × 8 semanas = 112 puntos de historia
 
-Esfuerzo por fase: 28 puntos de historia × 4 sprints = 112 puntos de historia
-Esfuerzo total del proyecto: 112 puntos (Fase 1) + 112 puntos (Fase 2)
+4.5.6 Esfuerzo total del proyecto
 
-Total: 224 puntos de historia
+Fase 1: 98 puntos de historia
+Fase 2: 112 puntos de historia
+
+Total del proyecto: 210 puntos de historia
+
 
 ## 4.6  Diagramas de Arquitectura 
 
 ## 4.6.1. Modelo de contexto.
 <img src="https://github.com/user-attachments/assets/d3eb09ad-a718-43d7-ab45-97cb34e767fc" width="600" height="400" alt="Descripción">
+
 [Diagrama completo](https://drive.google.com/file/d/1S5k2pIghp4NXMg-w3RwW4TNhHnx7jBZI/view?usp=sharing)
 
 ## 4.6.2. Modelo de dominio.
 
 <img src="https://github.com/user-attachments/assets/374d378c-edbe-4c00-9bea-f831a1d0b8e6" width="600" height="400" alt="Descripción">
-[`Diagrama completo`](https://drive.google.com/file/d/1p1YDLqfnVEZawtysfYZCWxdhJQx5eD-m/view?usp=sharing)
+
+[Diagrama completo](https://drive.google.com/file/d/1p1YDLqfnVEZawtysfYZCWxdhJQx5eD-m/view?usp=sharing)
 
 ## 4.6.3. Modelo de componentes.
 
