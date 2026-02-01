@@ -14,21 +14,9 @@ Criterios de aceptación:
 
 ---
 
-### Historia A2 – Rendimiento en historial de reservas
-Como usuario registrado  
-Quiero que el historial de mis reservas cargue en menos de 1 segundo  
-Para revisar y gestionar mis viajes sin frustración  
-
-Criterios de aceptación:
-- El percentil 95 de carga es menor a 1 segundo
-- Lecturas frecuentes están cacheadas
-- No existe dependencia directa del sistema de pagos
-
----
-
 ## 2. Escalabilidad
 
-### Historia A3 – Escalado automático en temporadas altas
+### Historia A2 – Escalado automático en temporadas altas
 Como responsable de infraestructura  
 Quiero que la plataforma escale automáticamente en picos de demanda  
 Para soportar eventos como Semana Santa o Navidad sin rechazar transacciones  
@@ -40,7 +28,7 @@ Criterios de aceptación:
 
 ---
 
-### Historia A4 – Escalado independiente por dominio
+### Historia A3 – Escalado independiente por dominio
 Como arquitecto del sistema  
 Quiero escalar pagos, búsqueda y reservas de forma independiente  
 Para que un fallo o pico en pagos no afecte otras funcionalidades  
@@ -54,7 +42,7 @@ Criterios de aceptación:
 
 ## 3. Disponibilidad y Resiliencia
 
-### Historia A5 – Despliegues sin interrupción
+### Historia A4 – Despliegues sin interrupción
 Como equipo de operaciones  
 Quiero desplegar nuevas versiones sin downtime  
 Para evitar afectar reservas activas  
@@ -68,7 +56,7 @@ Criterios de aceptación:
 
 ## 4. Seguridad y Compliance
 
-### Historia A6 – Protección de datos de pago
+### Historia A5 – Protección de datos de pago
 Como responsable de cumplimiento  
 Quiero que los datos de tarjeta nunca se almacenen en nuestras bases de datos  
 Para cumplir PCI-DSS 3.2.1 y reducir riesgos legales  
@@ -80,7 +68,7 @@ Criterios de aceptación:
 
 ---
 
-### Historia A7 – Cumplimiento GDPR y LGPD
+### Historia A6 – Cumplimiento GDPR y LGPD
 Como usuario en Europa o Brasil  
 Quiero que mis datos personales sean tratados conforme a la ley  
 Para tener control sobre mi información  
@@ -94,7 +82,7 @@ Criterios de aceptación:
 
 ## 5. Consistencia de Datos
 
-### Historia A8 – Inventario en tiempo real
+### Historia A7 – Inventario en tiempo real
 Como hotel asociado  
 Quiero que la disponibilidad se actualice en segundos  
 Para evitar sobreventa y reclamos  
@@ -106,7 +94,7 @@ Criterios de aceptación:
 
 ---
 
-### Historia A9 – Prevención de overbooking
+### Historia A8 – Prevención de overbooking
 Como sistema de reservas  
 Quiero bloquear temporalmente una habitación durante el proceso de compra  
 Para evitar que dos usuarios reserven la misma habitación  
@@ -120,7 +108,7 @@ Criterios de aceptación:
 
 ## 6. Mantenibilidad y Evolución
 
-### Historia A10 – Integración rápida de proveedores de pago
+### Historia A9 – Integración rápida de proveedores de pago
 Como Product Owner  
 Quiero integrar un nuevo proveedor de pago en menos de 48 horas  
 Para responder rápidamente a cambios del mercado  
@@ -135,7 +123,7 @@ Criterios de aceptación:
 
 ## 7. Observabilidad y Operación
 
-### Historia A11 – Monitoreo integral del sistema
+### Historia A10 – Monitoreo integral del sistema
 Como equipo de operaciones  
 Quiero visibilidad completa de errores, latencia y transacciones  
 Para detectar problemas antes de que impacten al usuario  
