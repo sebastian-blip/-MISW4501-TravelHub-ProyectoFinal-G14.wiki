@@ -373,7 +373,10 @@ Total del proyecto: 210 puntos de historia
 [Diagrama completo](https://drive.google.com/file/d/1p1YDLqfnVEZawtysfYZCWxdhJQx5eD-m/view?usp=sharing)
 
 ## 4.6.3. Modelo de componentes.
-<img width="600" height="400" alt="audit_logs-componentes drawio" src="https://drive.google.com/file/d/12gjiduG92s_FE2yu_i5OXqu-qlOVR5AZ/view?usp=sharing"/>
+<img src="https://github.com/user-attachments/assets/8238b1c7-8daf-422a-85ea-ab56080c6082" width="600" height="400" alt="Descripción">
+
+
+
 
 [diagrama completo](https://drive.google.com/file/d/12gjiduG92s_FE2yu_i5OXqu-qlOVR5AZ/view?usp=sharing)
 
