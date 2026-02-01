@@ -1,7 +1,7 @@
 # Entregable Semana 2
 
 # EDT
-[EDT - Travelhub.docx](https://github.com/user-attachments/files/24977569/EDT.-.Travelhub.docx)
+[EDT - Travelhub.docx](https://docs.google.com/document/d/1aFsL2Po5svG6X0eYjMUy1AwjIZN-K3s5/edit?usp=sharing&ouid=103348732838377989059&rtpof=true&sd=true)
 
 # Objetivos y Restricciones
 
