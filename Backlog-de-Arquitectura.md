@@ -1,5 +1,7 @@
 # Backlog de Historias de Arquitectura – TravelHub
 
+[Link al tablero](https://github.com/users/sebastian-blip/projects/14/views/1)
+
 ## 1. Performance (Rendimiento)
 
 ### Historia A1 – Tiempo de respuesta en búsquedas
