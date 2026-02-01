@@ -1,7 +1,7 @@
 # Estrategia de Pruebas #1 – Semana 2
 
 ### Documento de Estrategia
-[Estrategia de Pruebas (PDF)](Estrategia-pruebas-1-semana-2.pdf)
+[Estrategia de Pruebas (PDF)](https://drive.google.com/file/d/1PDH2ugDGSVY-CwBB6RfOEheTL13CHuYA/view?usp=sharing)
 
 ---
 
