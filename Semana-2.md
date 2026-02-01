@@ -383,6 +383,9 @@ Total del proyecto: 210 puntos de historia
 
 ## 4.6.4. Modelo de despliegue.
 
+<img src="https://github.com/user-attachments/assets/cd8cffa6-8abf-4741-a8e4-d76538892be4" width="600" height="400" alt="Descripción">
+
+[diagrama completo](https://drive.google.com/file/d/1roVvMbZbNBS1pyW9Cx2rdT2MKxFYTUJI/view?usp=sharing)
 ---
 
 # Estrategia de Pruebas
