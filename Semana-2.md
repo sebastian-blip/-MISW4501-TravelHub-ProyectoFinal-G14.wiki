@@ -20,6 +20,28 @@
 - Arquitectura cloud-agnostic, aunque inicialmente desplegada en AWS.
 - Migración gradual, el sistema actual debe seguir operativo durante la transformación.
 
+## Requisitos de Calidad
+
+### Rendimiento y Tiempo de Respuesta
+El sistema TravelHub debe garantizar tiempos de respuesta que permitan una experiencia de usuario fluida y competitiva frente a plataformas líderes del mercado.
+
+Criterios de calidad:
+- El 95% de las búsquedas de hospedaje debe responder en menos de 800 milisegundos.
+- Las consultas de disponibilidad en tiempo real deben responder en menos de 200 milisegundos (percentil 99).
+- El historial de reservas de un usuario debe cargar en menos de 1 segundo (percentil 95).
+- Los tiempos de respuesta deben mantenerse bajo carga estacional y picos de tráfico.
+
+---
+
+### Disponibilidad, Confiabilidad y Resiliencia
+El sistema TravelHub debe operar de forma continua y tolerante a fallos para asegurar la continuidad del negocio y la confianza de usuarios y hoteles.
+
+Criterios de calidad:
+- Disponibilidad mínima del sistema del 99.95% mensual.
+- Capacidad de recuperación ante fallos con un RTO menor o igual a 15 minutos.
+- Pérdida máxima de datos (RPO) menor o igual a 5 minutos.
+- Despliegues de nuevas versiones sin interrupción del servicio (zero-downtime).
+
 # Backlog de Architectura
 
 [Backlog Arquitectura](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Backlog-de-Arquitectura)
