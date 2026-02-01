@@ -22,7 +22,7 @@ Quiero que la plataforma escale automáticamente en picos de demanda
 Para soportar eventos como Semana Santa o Navidad sin rechazar transacciones  
 
 Criterios de aceptación:
-- El sistema soporta más de 400 transacciones por minuto en picos
+- Incrementar la capacidad de procesamiento de 150 TPM (transacciones por minuto) a un pico de 800 TPM sin degradación del servicio ni rechazo de peticiones durante temporadas altas
 - El autoescalado se activa por uso de CPU y latencia
 - Existen pruebas de estrés documentadas
 
