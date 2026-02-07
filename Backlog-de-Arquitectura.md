@@ -124,19 +124,6 @@ Criterios de aceptación:
 - Trazabilidad completa de reservas y pagos
 
 
----
 
-## 8. Detección y Fraude
-
-### Historia A10 – Detección temprana de fraude
-Como responsable de seguridad  
-Quiero detectar y alertar transacciones sospechosas en tiempo casi real  
-Para prevenir fraude financiero y proteger a los usuarios
-
-Criterios de aceptación:
-- El sistema debe detectar patrones de fraude y generar alertas
-- El tiempo de respuesta para la detección de anomalías debe ser menor a 2 segundos
-- Las alertas deben ser registradas y auditables
-- No se bloquean transacciones legítimas de forma masiva
 
 
