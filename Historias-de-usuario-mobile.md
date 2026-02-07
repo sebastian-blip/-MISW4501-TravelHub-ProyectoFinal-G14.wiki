@@ -25,4 +25,8 @@ MOB-F03 | [F03-HU03](F03-HU03)| Visualización del precio y condiciones | Como u
 MOB-F03 | [F03-HU04](F03-HU04)| Visualización de calificaciones y reseñas | Como usuario quiero ver calificaciones y reseñas de otros viajeros para evaluar la calidad del hospedaje. |   | Alejandra Pinzón
 MOB-F03 | [F03-HU05](F03-HU05)| Visualización de ubicación del hospedaje | Como usuario quiero ver la ubicación del hospedaje para evaluar su conveniencia respecto a mi destino. |   | Alejandra Pinzón
 MOB-F03 | [F03-HU06](F03-HU06)| Visualización del detalle desde datos almacenados localmente | Como usuario quiero acceder al detalle del hospedaje desde datos almacenados en caché cuando no tenga conexión a internet. |   | Alejandra Pinzón
+MOB-F04 | [F04-HU01](F04-HU01)| Visualización de amenidades del hospedaje | Como usuario quiero ver las amenidades disponibles para confirmar que el hospedaje cumple con mis necesidades. |   | Alejandra Pinzón
+MOB-F04 | [F04-HU02](F04-HU02)| Visualización de amenidades desde datos en caché | Como usuario quiero visualizar las amenidades desde datos almacenados localmente cuando no tenga conexión a internet. |   | Alejandra Pinzón
+MOB-F04 | [F04-HU03](F04-HU03)| Actualización automática de amenidades | Como sistema quiero sincronizar la información de amenidades cuando haya conexión para mantener los datos actualizados. |   | Alejandra Pinzón
+
 
