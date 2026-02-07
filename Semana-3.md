@@ -1,6 +1,5 @@
 # Entregable Semana 3 - Proyecto TravelHub
 
-
 ##  Hoja de trabajo - Escenarios de calidad
 
 ##  Requisito de Calidad 1: Rendimiento (Performance)
@@ -69,3 +68,7 @@ Medida de respuesta:
 - En caso de error, rollback automático en menos de 5 minutos  
 
 ---
+
+2. Documento historias de usuario (alto nivel funcional y detalladas arquitectura)
+
+[Historias de usuario](Historias-de-usuario)
