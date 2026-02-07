@@ -70,9 +70,6 @@ Medida de respuesta:
 ---
 
 
-
-# Requisitos de Calidad y Escenarios
-
 ## Requisito de Calidad: Disponibilidad (Availability)
 El sistema debe mantener su operación continua durante actualizaciones de código, minimizando interrupciones y garantizando recuperación rápida ante fallos de despliegue.
 
