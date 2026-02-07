@@ -100,13 +100,13 @@ Criterios de aceptación:
 
 ### Historia A8 – Integración rápida de proveedores de pago
 Como Product Owner  
-Quiero integrar un nuevo proveedor de pago en menos de 48 horas  
+Quiero integrar un nuevo proveedor de pago en menos de 40 horas  
 Para responder rápidamente a cambios del mercado  
 
 Criterios de aceptación:
 - APIs documentadas con OpenAPI
 - Cambios limitados al servicio de pagos
-- Cobertura de pruebas automatizadas mayor al 70%
+- Cobertura de pruebas automatizadas mayor al 80%
 
 ---
 
