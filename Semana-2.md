@@ -3,6 +3,19 @@
 # EDT
 [EDT - Travelhub.docx](https://docs.google.com/document/d/1aFsL2Po5svG6X0eYjMUy1AwjIZN-K3s5/edit?usp=sharing&ouid=103348732838377989059&rtpof=true&sd=true)
 
+# Experimentaciòn De Arquitectura
+
+* PoC-1 Búsquedas (latencia y rendimiento)
+* PoC-2 Autoescalado para temporadas altas
+* PoC-3 Despliegues sin interrupción (blue/green / canary)
+* PoC-4 Tokenización / protección de datos de pago
+* PoC-5 Cumplimiento GDPR / LGPD (eliminación y auditoría)
+* PoC-6 Integración rápida de proveedores de pago (adapter)
+* PoC-7 Observabilidad integral (métricas, logs, trazas)
+* PoC-8 Persistencia: pruebas de SQL vs NoSQL (consistencia y rendimiento)
+* PoC-9 Capa de caché (Redis / CDN)
+* PoC-10 Mensajería y broker (throughput y semántica de entrega)
+
 # Objetivos y Restricciones
 
 ## Objetivos de Negocio
