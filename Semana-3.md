@@ -69,6 +69,83 @@ Medida de respuesta:
 
 ---
 
+
+
+# Requisitos de Calidad y Escenarios
+
+## Requisito de Calidad: Disponibilidad (Availability)
+El sistema debe mantener su operación continua durante actualizaciones de código, minimizando interrupciones y garantizando recuperación rápida ante fallos de despliegue.
+
+---
+
+### Escenario de Calidad A3.1 – Despliegue de nueva versión en producción
+
+**Fuente del estímulo:** Equipo de operaciones/DevOps  
+**Estímulo:** Se despliega una nueva versión del servicio de reservas en producción  
+**Entorno:** Sistema en operación con reservas activas siendo procesadas  
+**Artefacto afectado:** Servicio de reservas y carrito de compra  
+**Respuesta:** El sistema mantiene ambas versiones activas temporalmente, redirige tráfico gradualmente a la nueva versión y mantiene la versión anterior disponible  
+**Medida de respuesta:**
+- 0% de downtime durante el despliegue
+- Health checks validados exitosamente antes de exponer tráfico
+- Reservas activas no son interrumpidas ni perdidas
+
+---
+
+### Escenario de Calidad A3.2 – Rollback automático por fallo detectado
+
+**Fuente del estímulo:** Sistema de monitoreo  
+**Estímulo:** La nueva versión desplegada presenta tasa de error superior al 5% en health checks  
+**Entorno:** Despliegue canary con 10% del tráfico en nueva versión  
+**Artefacto afectado:** Servicio de pagos  
+**Respuesta:** El sistema detecta la anomalía, detiene el tráfico a la nueva versión y revierte al 100% del tráfico a la versión anterior  
+**Medida de respuesta:**
+- Rollback completado en menos de 5 minutos
+- Menos del 10% de las transacciones afectadas durante la ventana de detección
+- Alertas automáticas enviadas al equipo de operaciones
+
+---
+
+## Requisito de Calidad: Seguridad (Security)
+El sistema debe proteger los datos sensibles de los usuarios, especialmente información de pago, cumpliendo con estándares internacionales y minimizando la exposición a riesgos de seguridad.
+
+---
+
+### Escenario de Calidad A4.1 – Procesamiento de pago con tokenización
+
+**Fuente del estímulo:** Usuario final  
+**Estímulo:** El usuario ingresa datos de tarjeta de crédito para completar una reserva  
+**Entorno:** Operación normal del sistema, comunicación con pasarela de pago  
+**Artefacto afectado:** Servicio de pagos, base de datos de transacciones  
+**Respuesta:** Los datos de tarjeta son enviados directamente a la pasarela de pago mediante TLS 1.2+, se recibe un token y solo este token se almacena en la base de datos  
+**Medida de respuesta:**
+- 0 instancias de PAN o CVV almacenados en base de datos
+- 100% de comunicaciones cifradas con TLS 1.2 o superior
+- Token recibido y almacenado en menos de 3 segundos
+- Cumplimiento verificable de PCI-DSS 3.2.1
+
+---
+
+### Escenario de Calidad A4.2 – Intento de acceso no autorizado a datos de pago
+
+**Fuente del estímulo:** Atacante externo  
+**Estímulo:** Un atacante intenta acceder directamente a la base de datos de transacciones mediante inyección SQL  
+**Entorno:** Sistema bajo ataque, operación normal para usuarios legítimos  
+**Artefacto afectado:** Base de datos de transacciones, servicio de pagos  
+**Respuesta:** El sistema bloquea la inyección SQL, registra el intento de intrusión, y al acceder a la base de datos solo encuentra tokens (no datos reales de tarjetas)  
+**Medida de respuesta:**
+- 0 datos sensibles de pago expuestos (solo tokens sin valor)
+- Intento de ataque registrado en logs de auditoría en menos de 2 segundos
+- Alerta de seguridad generada automáticamente
+- Sistema mantiene operación normal para usuarios legítimos
+
+---
+
 2. Documento historias de usuario (alto nivel funcional y detalladas arquitectura)
 
 [Historias de usuario](Historias-de-usuario)
+
+
+
+
+
