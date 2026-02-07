@@ -28,5 +28,6 @@ MOB-F03 | [F03-HU06](F03-HU06)| Visualización del detalle desde datos almacenad
 MOB-F04 | [F04-HU01](F04-HU01)| Visualización de amenidades del hospedaje | Como usuario quiero ver las amenidades disponibles para confirmar que el hospedaje cumple con mis necesidades. |   | Alejandra Pinzón
 MOB-F04 | [F04-HU02](F04-HU02)| Visualización de amenidades desde datos en caché | Como usuario quiero visualizar las amenidades desde datos almacenados localmente cuando no tenga conexión a internet. |   | Alejandra Pinzón
 MOB-F04 | [F04-HU03](F04-HU03)| Actualización automática de amenidades | Como sistema quiero sincronizar la información de amenidades cuando haya conexión para mantener los datos actualizados. |   | Alejandra Pinzón
+MOB-F08 | [F08-HU01](F04-HU01)| Permisos y opt‑in de notificaciones | Como usuario quiero que la aplicación solicite permiso para enviarme notificaciones push y que pueda activar o desactivar esta opción desde los ajustes, para controlar qué alertas recibo en mi dispositivo. |   | Sebastian Betancourth
 
 
