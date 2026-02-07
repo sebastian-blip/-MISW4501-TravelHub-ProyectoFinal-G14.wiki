@@ -141,6 +141,7 @@ El sistema debe proteger los datos sensibles de los usuarios, especialmente info
 2. Documento historias de usuario (alto nivel funcional y detalladas arquitectura)
 
 Componente WEB: [Historias de usuario Web](Historias-de-usuario-web)
+
 Componente MOBILE: [Historias de usuario Mobile](Historias-de-usuario-mobile)
 
 
