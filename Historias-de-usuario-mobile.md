@@ -19,3 +19,10 @@ MOB-F02 | [F02-HU03](F02-HU03)| Ordenamiento inteligente de resultados | Como us
 MOB-F02 | [F02-HU04](F02-HU04)| Visualización de resultados desde datos en caché | Como sistema quiero actualizar automáticamente el listado de resultados cuando haya conexión para mostrar información actualizada al usuario. |   | Alejandra Pinzón
 MOB-F02 | [F02-HU05](F02-HU05)| Actualización automática del listado de resultados | Como usuario quiero que mis búsquedas recientes se almacenen en el dispositivo para poder consultarlas nuevamente sin necesidad de repetir el proceso. |   | Alejandra Pinzón
 MOB-F02 | [F02-HU06](F02-HU06)| Navegación hacia el detalle del hospedaje | Como usuario quiero seleccionar un hospedaje desde el listado para ver su información completa. |   | Alejandra Pinzón
+MOB-F03 | [F03-HU01](F03-HU01)| Visualización completa de la información del hospedaje | Como usuario quiero ver el detalle completo del hospedaje para evaluar si cumple con mis necesidades. |   | Alejandra Pinzón
+MOB-F03 | [F03-HU02](F03-HU02)| Visualización de disponibilidad actualizada | Como usuario quiero ver la disponibilidad del hospedaje para confirmar que está disponible en mis fechas de viaje. |   | Alejandra Pinzón
+MOB-F03 | [F03-HU03](F03-HU03)| Visualización del precio y condiciones | Como usuario quiero ver el precio y las condiciones del hospedaje para tomar una decisión informada. |   | Alejandra Pinzón
+MOB-F03 | [F03-HU04](F03-HU04)| Visualización de calificaciones y reseñas | Como usuario quiero ver calificaciones y reseñas de otros viajeros para evaluar la calidad del hospedaje. |   | Alejandra Pinzón
+MOB-F03 | [F03-HU05](F03-HU05)| Visualización de ubicación del hospedaje | Como usuario quiero ver la ubicación del hospedaje para evaluar su conveniencia respecto a mi destino. |   | Alejandra Pinzón
+MOB-F03 | [F03-HU06](F03-HU06)| Visualización del detalle desde datos almacenados localmente | Como usuario quiero acceder al detalle del hospedaje desde datos almacenados en caché cuando no tenga conexión a internet. |   | Alejandra Pinzón
+
