@@ -1,8 +1,11 @@
 
 #  Listado de Historias de usuario TravelHub
 
+[Dashboard Backlog TravelHub](https://github.com/users/sebastian-blip/projects/13/views/1)
 
-Funcionalidad | Código | Nombre | Descripción | Atributo de Calidad | Responsable
+
+
+****Funcionalidad**** | Código | Nombre | Descripción | Atributo de Calidad | Responsable
 -- | -- | -- | -- | -- | --
 WEB-F08 | [F08-HU01](F08-HU01)| Autenticación de usuario con credenciales | Como usuario quiero iniciar sesión con mi correo electrónico y contraseña para acceder de forma segura a mi cuenta y gestionar mis reservas. |   | Alejandra Pinzón
 WEB-F08 | [F08-HU02](F08-HU02) | Validación de credenciales | Como sistema de autenticación quiero validar las credenciales ingresadas por el usuario para garantizar que solo usuarios autorizados accedan a la plataforma. |   | Alejandra Pinzón
@@ -22,3 +25,13 @@ WEB-F11 | [F11-HU04](F11-HU04) | Visualización del estado operativo de las rese
 WEB-F11 | [F11-HU05](F11-HU05) | Visualización de reporte operativo de ocupación | Como administrador de hotel quiero visualizar un reporte de ocupación basado en las reservas registradas para entender el nivel de utilización de mis habitaciones. |   | Alejandra Pinzón
 WEB-F11 | [F11-HU06](F11-HU06) | Visualización reporte financiero de reservas | Como administrador de un hotel quiero visualizar un reporte de ingresos asociado a las reservas para analizar los ingresos y el desempeño financiero de mi operación. |   | Alejandra Pinzón
 WEB-F11 | [F11-HU07](F11-HU07)| Acceso al detalle de una reserva desde el dashboard | Como administrador de hotel quiero acceder al detalle de una reserva desde el dashboard para consultar su información completa y tomar decisiones operativas. |   | Alejandra Pinzón
+WEB-F12 | [F12-HU01](F12-HU01)| Confirmación de reserva | Como administrador de un hotel quiero confirmar una reserva para garantizar la disponibilidad al cliente.|   | Alejandra Pinzón
+WEB-F12 | [F12-HU02](F12-HU02)| Rechazo de reserva | Como administrador de un hotel quiero rechazar una reserva cuando no haya disponibilidad o no cumpla condiciones.|   | Alejandra Pinzón
+WEB-F12 | [F12-HU03](F12-HU03)| Actualización de estado de reserva | Como sistema quiero actualizar el estado de la reserva cuando el hotel la confirme o rechace para mantener la información consistente.|   | Alejandra Pinzón
+WEB-F13 | [F13-HU01](F13-HU01)| Visualización de reporte de ingresos | Como administrador de un hotel quiero visualizar el reporte de ingresos mensual para analizar el desempeño financiero.|   | Alejandra Pinzón
+WEB-F14 | [F14-HU01](F14-HU01)| Configuración de tarifas | Como administrador de un hotel quiero configurar las tarifas de las habitaciones para definir los precios ofrecidos a los clientes.|   | Alejandra Pinzón
+WEB-F14 | [F14-HU02](F14-HU02)| Configuración de descuentos | Como administrador de un hotel quiero definir descuentos para ofrecer promociones a los clientes.|   | Alejandra Pinzón
+WEB-F14 | [F14-HU03](F14-HU03)| Configuración de políticas de cancelación | Como administrador de un hotel quiero configurar políticas de cancelación para automatizar el manejo de reservas canceladas.|   | Alejandra Pinzón
+WEB-F14 | [F14-HU04](F14-HU04)| Aplicación automática de reglas | Como sistema quiero aplicar automáticamente las reglas de tarifas, descuentos y cancelaciones para garantizar el correcto funcionamiento del proceso de reservas.|   | Alejandra Pinzón
+
+
