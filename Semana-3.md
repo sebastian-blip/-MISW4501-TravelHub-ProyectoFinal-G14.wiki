@@ -1,8 +1,9 @@
+# Entregable Semana 3 - Proyecto TravelHub
 
 
-# Hoja de trabajo - Escenarios de calidad
+##  Hoja de trabajo - Escenarios de calidad
 
-## Requisito de Calidad 1: Rendimiento (Performance)
+##  Requisito de Calidad 1: Rendimiento (Performance)
 
 El sistema debe responder de forma rápida y consistente bajo condiciones normales y de alta carga, garantizando una experiencia competitiva para el usuario.
 
