@@ -87,6 +87,37 @@ El sistema debe mantener su operación continua durante actualizaciones de códi
 - Health checks validados exitosamente antes de exponer tráfico
 - Reservas activas no son interrumpidas ni perdidas
 
+### Escenario de Calidad A10.1 – Check-in exitoso con QR en condiciones normales
+
+**Fuente del estímulo:** Huésped con reserva confirmada  
+**Estímulo:** El huésped escanea el código QR desde su aplicación móvil en el dispositivo del hotel  
+**Entorno:** Sistema en operación normal con conectividad estable  
+**Artefacto afectado:** Aplicación móvil, servicio de check-in, base de datos de reservas  
+**Respuesta:** El sistema valida el QR contra el backend, verifica la reserva, marca el check-in como completado y actualiza el estado de la habitación  
+**Medida de respuesta:**
+- Validación del QR completada en menos de 2 segundos
+- Estado de reserva actualizado en tiempo real
+- Código QR invalidado inmediatamente después del check-in exitoso
+- Notificación de confirmación enviada al huésped en menos de 3 segundos
+
+---
+
+### Escenario de Calidad A10.2 – Check-in con conectividad intermitente
+
+**Fuente del estímulo:** Huésped con reserva confirmada  
+**Estímulo:** El huésped escanea el código QR pero el dispositivo del hotel tiene conectividad intermitente con el backend  
+**Entorno:** Conectividad de red inestable o temporalmente no disponible  
+**Artefacto afectado:** Dispositivo de check-in del hotel, caché local, cola de sincronización  
+**Respuesta:** El sistema valida el QR contra datos en caché local, registra el check-in localmente y encola la operación para sincronización cuando se recupere la conectividad  
+**Medida de respuesta:**
+- Validación local del QR completada en menos de 1 segundo
+- Check-in registrado localmente con timestamp preciso
+- Sincronización automática con backend en menos de 30 segundos tras recuperar conectividad
+- Conflictos detectados y resueltos automáticamente o escalados si es necesario
+- 0 check-ins duplicados para la misma reserva
+
+---
+
 ---
 
 ### Escenario de Calidad A3.2 – Rollback automático por fallo detectado
