@@ -55,6 +55,16 @@ Criterios de calidad:
 - Pérdida máxima de datos (RPO) menor o igual a 5 minutos.
 - Despliegues de nuevas versiones sin interrupción del servicio (zero-downtime).
 
+### Seguridad
+
+El sistema TravelHub debe garantizar la protección de datos sensibles, el cumplimiento normativo y la detección temprana de amenazas, de modo que las anomalías se señalen con la rapidez necesaria para una respuesta operativa efectiva.
+
+Criterios de calidad:
+
+- El sistema debe alertar anomalías de detección de fraude en menos de 2 segundos.
+- Cumplimiento PCI-DSS para datos de pago (sin almacenamiento de datos de tarjeta en texto plano).
+- Encriptación end-to-end en la transmisión de datos de tarjeta.
+- Trazabilidad y auditoría de accesos a datos personales para cumplimiento GDPR/LGPD.
 # Backlog de Architectura
 
 [Backlog Arquitectura](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Backlog-de-Arquitectura)
