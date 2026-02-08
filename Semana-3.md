@@ -23,8 +23,8 @@ Componente MOBILE: [Historias de usuario Mobile](Historias-de-usuario-mobile)
 ## 4. Definición de frameworks y ambientes.
 
 ### Framework para pruebas
-- 
-
+- Playwright
+- Jmeter 
 
 ### Framework para el componente web 
 - Backend: fastapi, test: pytest + pytest-asyncio + httpx (unit/integración)  
