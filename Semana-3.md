@@ -41,6 +41,9 @@ Componente MOBILE: [Historias de usuario Mobile](Historias-de-usuario-mobile)
 - Deploy: kubectl  
 - Testing en CI: ejecutar pytest+httpx
 
+## 5. Tablero de actividades
+[Tablero actualizado semana 3](https://github.com/users/sebastian-blip/projects/10) 
+
 
 
 
