@@ -241,6 +241,46 @@ El sistema debe reflejar y mantener el inventario actualizado en tiempo real ant
   - El sistema debe ejecutar la estrategia de fallback en (reasignación, oferta alternativa o bloqueo).
   - El conflicto debe ser detectado en segundos desde que se recibe el segundo intento de venta.
 
+## Requisito de Calidad: Prevención de overbooking 
+
+### Escenario de Calidad A7.1 - Integridad del bloqueo - (Seguridad)  
+
+- Fuente: Usuario autenticado
+- Estímulo: Intenta modificar el identificador de habitación bloqueada mediante manipulación del request
+- Artefacto: Servicio de bloqueo de habitaciones
+- Ambiente: Sistema en operación normal
+- Respuesta: El sistema valida que el usuario solo pueda bloquear la habitación seleccionada y no permite manipulación
+- Medida de la respuesta: 100% de intentos de manipulación son rechazados
+
+### Escenario de Calidad A7.2 - Liberación automática ante una falla - (Disponibilidad)
+
+- Fuente: Falla del sistema o cierre inesperado del navegador del usuario
+- Estímulo: El usuario abandona el proceso de reserva sin completar el pago
+- Artefacto: Servicio de bloqueo temporal de habitaciones
+- Ambiente: Sistema en operación normal
+- Respuesta: El sistema libera automáticamente el bloqueo al expirar el tiempo
+- Medida de la respuesta: 100% de bloqueos expirados son liberados sin intervención manual 
+
+## Requisito de Calidad: Monitoreo integral del sistema
+
+### Escenario de Calidad A9.1 - Auditoría y trazabilidad completa de transacciones sensibles - (Seguridad)  
+
+- Fuente: Usuario autenticado o servicio interno autorizado
+- Estímulo: Realiza una operación sobre datos sensibles, como una reserva o pago  
+- Artefacto: Sistema de reservas
+- Ambiente: Operación normal en ambiente de producción con múltiples usuarios concurrentes
+- Respuesta: El sistema registra automáticamente el evento en el sistema centralizado de logs incluyendo id del usuario usuario o servicio, timestamp exacto del evento, dirección IP de origen, id de la transacción y servicio involucrado
+- Medida de la respuesta: El 100% de las transacciones sensibles deben quedar registradas
+
+### Escenario de Calidad A9.2 - Disponibilidad continua del sistema de monitoreo y trazabilidad - (Disponibilidad)  
+
+- Fuente:  Fallo de un componente del sistema de monitoreo
+- Estímulo: Un servicio de monitoreo o auditoria falla o deja de responder 
+- Artefacto: Sistema de observabilidad centralizado
+- Ambiente: Operación normal en ambiente de producción con múltiples servicios activos
+- Respuesta: Detecta automáticamente la falla del componente y continúa registrando logs, métricas y trazas sin pérdida de información.
+- Medida de la respuesta: El sistema debe mantener el 99.9% de disponibilidad del servicio de monitoreo o auditoria.
+
 ---
 
 2. Documento historias de usuario (alto nivel funcional y detalladas arquitectura)
