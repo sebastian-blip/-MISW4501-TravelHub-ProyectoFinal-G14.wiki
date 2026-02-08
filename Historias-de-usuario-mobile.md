@@ -28,13 +28,20 @@ MOB-F03 | [F03-HU06](F03-HU06)| Visualización del detalle desde datos almacenad
 MOB-F04 | [F04-HU01](F04-HU01)| Visualización de amenidades del hospedaje | Como usuario quiero ver las amenidades disponibles para confirmar que el hospedaje cumple con mis necesidades. |   | Alejandra Pinzón
 MOB-F04 | [F04-HU02](F04-HU02)| Visualización de amenidades desde datos en caché | Como usuario quiero visualizar las amenidades desde datos almacenados localmente cuando no tenga conexión a internet. |   | Alejandra Pinzón
 MOB-F04 | [F04-HU03](F04-HU03)| Actualización automática de amenidades | Como sistema quiero sincronizar la información de amenidades cuando haya conexión para mantener los datos actualizados. |   | Alejandra Pinzón
-
-MOB-F05 | [F05-HU01](F05-HU01)| Actualización automática de amenidades |   |   | Héctor López
-MOB-F05 | [F05-HU01](F05-HU01)| Actualización automática de amenidades |   |   | Héctor López
-MOB-F05 | [F05-HU01](F05-HU01)| Actualización automática de amenidades |   |   | Héctor López
-
-
-
+MOB-F05 | [F05-HU01](F05-HU01)| Agregar habitación al carrito en app |   |   | Héctor López
+MOB-F05 | [F05-HU02](F05-HU02)| Persistencia del carrito en la app |   |   | Héctor López
+MOB-F05 | [F05-HU03](F05-HU03)| Bloqueo de 15 minutos desde la app |   |   | Héctor López
+MOB-F05 | [F05-HU04](F05-HU04)| Liberación del bloqueo al expirar o cancelar |   |   | Héctor López
+MOB-F06 | [F06-HU01](F06-HU01)| Formulario de pago en app con tokenización |   |   | Héctor López
+MOB-F06 | [F06-HU02](F06-HU02)| Integración con pasarela desde la app |   |   | Héctor López
+MOB-F06 | [F06-HU03](F06-HU03)| Procesamiento de pago con token |   |   | Héctor López
+MOB-F06 | [F06-HU04](F06-HU04)| Respuesta de pago en la app |   |   | Héctor López
+MOB-F06 | [F06-HU05](F06-HU05)| Manejo de errores y reintento en app |   |   | Héctor López
+MOB-F07 | [F07-HU01](F07-HU01)| Cálculo de tarifa en la app |   |   | Héctor López
+MOB-F07 | [F07-HU02](F07-HU02)| Creación de reserva desde la app |   |   | Héctor López
+MOB-F07 | [F07-HU03](F07-HU03)| Actualización de inventario al confirmar |   |   | Héctor López
+MOB-F07 | [F07-HU04](F07-HU04)| Confirmación y voucher en la app |   |   | Héctor López
+MOB-F07 | [F07-HU05](F07-HU05)| Consulta de mis reservas en la app |   |   | Héctor López
 MOB-F08 | [F08-HU01](F08-HU01)| Permisos y opt‑in de notificaciones | Como usuario quiero que la aplicación solicite permiso para enviarme notificaciones push y que pueda activar o desactivar esta opción desde los ajustes, para controlar qué alertas recibo en mi dispositivo. |   | Sebastian Betancourth
 MOB-F08 | [F08-HU02](F08-HU02)|Registro y gestión de token de dispositivo en backend  | Como usuario quiero que mi dispositivo registre automáticamente el token de notificaciones en el sistema cuando habilito las notificaciones o inicio sesión, para recibir las alertas dirigidas a mi cuenta y dispositivo. |  | Sebastian Betancourth
 MOB-F08 | [F08-HU03](F08-HU03)| Opción de desactivar notificaciones (opt‑out) | Como usuario quiero poder desactivar las notificaciones desde la app, para dejar de recibir alertas que no deseo.|  | Sebastian Betancourth
