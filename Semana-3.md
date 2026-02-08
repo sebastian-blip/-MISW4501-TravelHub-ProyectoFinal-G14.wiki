@@ -10,9 +10,20 @@ Componente WEB: [Historias de usuario Web](Historias-de-usuario-web)
 
 Componente MOBILE: [Historias de usuario Mobile](Historias-de-usuario-mobile)
 
+2.1. Velocidad del equipo
+[Cálculo velocidad del equipo](https://docs.google.com/spreadsheets/d/1uWcuWVEGXjOsC_XFV3nvtGAxTVsmVTRj/edit?usp=sharing&ouid=110940871958111483412&rtpof=true&sd=true)
+
+2.2. Historias de usuario priorizadas (MVP)
+[Backlog priorizado](https://github.com/users/sebastian-blip/projects/13/views/1?visibleFields=%5B%22Title%22%2C253502360%2C%22Status%22%2C253502362%2C%22Assignees%22%2C%22Linked+pull+requests%22%2C253502361%2C%22Sub-issues+progress%22%2C253502363%2C253502364%2C253502365%5D)
+
+## 3. Estrategia de pruebas
+
+[Documento estrategia](https://drive.google.com/file/d/1E-ZR-114dhUZ3fDIEiN5UkXw7eyJtVIn/view?usp=sharing)
 
 ## 4. Definición de frameworks y ambientes.
 
+### Framework para pruebas
+- 
 
 
 ### Framework para el componente web 
