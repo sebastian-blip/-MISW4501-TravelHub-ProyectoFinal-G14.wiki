@@ -127,7 +127,7 @@ Criterios de aceptación:
 
 ## 8. Detección y Fraude
 
-Historia A10 – Detección temprana de fraude
+### Historia A10 – Detección temprana de fraude
 Como responsable de seguridad
 Quiero detectar y alertar transacciones sospechosas en tiempo casi real
 Para prevenir fraude financiero y proteger a los usuarios
