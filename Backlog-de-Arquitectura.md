@@ -127,7 +127,21 @@ Criterios de aceptación:
 
 ## 8. Detección y Fraude
 
-### Historia A10 – Detección temprana de fraude
+### Historia A10 – QR Check-in para aplicación móvil
+
+**Como** equipo de arquitectura  
+**Quiero** diseñar un sistema de check-in mediante código QR que funcione de manera segura y confiable  
+**Para** permitir que los huéspedes realicen check-in sin depender de agentes en el lobby y reducir tiempos de espera
+
+### Criterios de aceptación:
+* Generación de código QR único y temporal por reserva confirmada
+* Validación del QR en el dispositivo del hotel con verificación contra backend
+* Expiración automática del código QR después del check-in exitoso
+* Capacidad de funcionar con conectividad limitada (validación con cache y sincronización posterior)
+* Logs de auditoría completos de cada operación de check-in
+
+
+### Historia A11 – Detección temprana de fraude
 Como responsable de seguridad
 Quiero detectar y alertar transacciones sospechosas en tiempo casi real
 Para prevenir fraude financiero y proteger a los usuarios
