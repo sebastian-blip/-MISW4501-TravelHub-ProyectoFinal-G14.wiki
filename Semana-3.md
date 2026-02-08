@@ -21,8 +21,8 @@ Componente MOBILE: [Historias de usuario Mobile](Historias-de-usuario-mobile)
 - i18n: next-intl (Next) 
 
 ### Framework para el componente móvil
-- kotlin multiplaforma, test: kotlin.test (common) + kotlinx-coroutines-test; 
-- i18n: recursos nativos (strings.xml / Localizable.strings) 
+- kotlin, test: kotlin.test (common) + kotlinx-coroutines-test; 
+- i18n
 
 ### Ambiente cloud para backend y herramientas de test (AWS: Kubernetes, RDS)
 - Infra: contenedores desplegados en Kubernetes (EKS); DB: RDS (Postgres)  
