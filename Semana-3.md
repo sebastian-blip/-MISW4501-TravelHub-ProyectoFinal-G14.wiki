@@ -192,6 +192,16 @@ El sistema debe proteger los datos sensibles de los usuarios, especialmente info
   - Registro en audit log.
 
 
+### A5.3— Registro auditado de accesos a datos
+- Fuente: Equipo de cumplimiento / auditor  
+- Estímulo: Solicitud de revisión de accesos a datos personales.  
+- Entorno: Operación normal.  
+- Artefacto afectado: Audit logs y registros de acceso.  
+- Respuesta: Proveer logs inmutables y buscables que muestren accesos con trazabilidad.  
+- Medidas:
+  - Respuesta a consulta de auditoría con evidencia completa.
+
+
 ---
 
 2. Documento historias de usuario (alto nivel funcional y detalladas arquitectura)
