@@ -167,6 +167,31 @@ El sistema debe proteger los datos sensibles de los usuarios, especialmente info
 - Alerta de seguridad generada automáticamente
 - Sistema mantiene operación normal para usuarios legítimos
 
+## Requisito de Calidad: Privacidad y Protección de Datos
+
+### A5.1 — Derecho al olvido (solicitud de eliminación)
+- Fuente: Usuario final  
+- Estímulo: Solicitud de eliminación definitiva de datos personales.  
+- Entorno: Producción con datos distribuidos (BD principal, caches, backups, logs).  
+- Artefacto afectado: Datos personales en bases de datos y sistemas secundarios.  
+- Respuesta: Iniciar flujo de eliminación/anonimización y registrar el evento.  
+- Medidas:
+  - Eliminación/anonimización en sistemas activos ≤ 30 días (o plazo legal aplicable).
+  - APIs y listados dejan de retornar datos identificables.
+  - Registro en audit log inmutable.
+
+
+### A5.2 — Gestión inmediata de consentimientos
+- Fuente: Usuario / UI de ajustes  
+- Estímulo: Aceptación o revocación de consentimientos .  
+- Entorno: App/web en producción.  
+- Artefacto afectado: Módulo de consentimientos.  
+- Respuesta: Actualizar estado de consentimiento y respetar la preferencia de forma inmediata.  
+- Medidas:
+  - Cambio efectivo en el sistema principal.
+  - Registro en audit log.
+
+
 ---
 
 2. Documento historias de usuario (alto nivel funcional y detalladas arquitectura)
