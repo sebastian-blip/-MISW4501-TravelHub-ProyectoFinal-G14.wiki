@@ -1,5 +1,9 @@
 # Entregable Semana 3 - Proyecto TravelHub
 
+## EDT Corregido
+
+[EDT Semana 3](https://docs.google.com/document/d/1PDwwSuhd6lkw-RL5pbLOHuhtDl5aLUuf/edit?usp=sharing&ouid=103348732838377989059&rtpof=true&sd=true)
+
 ## 1. Escenarios de calidad
 
 Se define por cada Requisito de calidad al menos dos escenarios [Hoja de trabajo](Hoja-de-trabajo)
