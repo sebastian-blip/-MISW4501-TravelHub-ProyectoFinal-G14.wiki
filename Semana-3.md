@@ -26,7 +26,7 @@ Componente MOBILE: [Historias de usuario Mobile](Historias-de-usuario-mobile)
 ### Ambiente cloud para backend y herramientas de test (AWS: Kubernetes, RDS)
 - Infra: contenedores desplegados en Kubernetes (EKS); DB: RDS (Postgres)  
 - Registro/CI-CD: ECR + GitHub Actions (pipelines: lint → tests → build image → push → deploy)  
-- Deploy: Helm / kubectl / ArgoCD (GitOps)  
+- Deploy: kubectl  
 - Testing en CI: ejecutar pytest+httpx
 
 
