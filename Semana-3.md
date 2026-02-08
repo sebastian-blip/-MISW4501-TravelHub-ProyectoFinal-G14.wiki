@@ -169,6 +169,8 @@ El sistema debe proteger los datos sensibles de los usuarios, especialmente info
 
 ## Requisito de Calidad: Privacidad y Protección de Datos
 
+El sistema debe garantizar derechos de los titulares (eliminación, portabilidad, control de consentimientos), detección y respuesta ante brechas, y ofrecer auditoría/integridad de accesos conforme a GDPR/LGPD.
+
 ### A5.1 — Derecho al olvido (solicitud de eliminación)
 - Fuente: Usuario final  
 - Estímulo: Solicitud de eliminación definitiva de datos personales.  
@@ -201,6 +203,43 @@ El sistema debe proteger los datos sensibles de los usuarios, especialmente info
 - Medidas:
   - Respuesta a consulta de auditoría con evidencia completa.
 
+
+## Requisito de Calidad: Inventario en tiempo real (Consistencia y Disponibilidad de Inventario)
+
+
+El sistema debe reflejar y mantener el inventario actualizado en tiempo real ante eventos externos, picos de actualizaciones y fallos parciales de partners, garantizando consistencia, idempotencia y reconciliación.
+
+### A6.1 — Recepción y normalización de webhooks 
+- Fuente del estímulo: Partner / PMS (webhook)  
+- Estímulo: El partner envía un webhook indicando un cambio de disponibilidad/tarifa/estado para un resource_id (habitación/SKU).  
+- Entorno: Producción / staging con partners que envían webhooks.  
+- Artefacto afectado: Webhook handler (adaptador), pipeline de colas, servicio de disponibilidad.  
+- Respuesta: El adaptador valida firma/schema, responde ACK, normaliza payload y encola el evento para procesamiento.  
+- Medidas de respuesta:
+  - ACK (HTTP 200) al partner en < 2 s para webhooks válidos (medible).  
+  - Inicio de procesamiento (T2): 95% de eventos comienzan a procesarse < 5 s desde recepción por el adaptador.  
+  - > 98% de webhooks válidos normalizados y encolados sin error.  
+  - 100% de webhooks con firma inválida o schema roto rechazados y registrados.
+
+### A6.2 — Conversión de tarifas a múltiples monedas
+- Fuente del estímulo: Sistema / partner / cambio de tarifa  
+- Estímulo: Cambio de tarifa en moneda local del hotel o solicitud de cálculo de tarifa para mostrarse en la moneda del usuario.  
+- Entorno: Producción con múltiples monedas (USD, ARS, CLP, PEN, COP, MXN, etc.) y fluctuación de tipo de cambio.  
+- Artefacto afectado: Servicio de precios / motor de conversión de moneda (apis de cotizaciòn)
+- Respuesta: El sistema convierte tarifas usando cotizaciones válidas usando apis de cotizaciòn
+- Medidas de respuesta:
+  - Latencia de conversión: 95% de conversiones completadas < 200 ms
+  - Consistencia E2E: precio mostrado en búsqueda = precio aplicado en checkout.  
+
+### A6.3 — Estrategia de resolución de conflictos
+- Fuente del estímulo: Sistema
+- Estímulo: Sistema detecta que una habitación está siendo vendida simultáneamente en dos canales
+- Entorno: Producción .
+- Artefacto afectado: Servicio de resolución de conflictos / inventario, reconciliador.
+- Respuesta: El Sistema debe implementar estrategias de fallback (ofrecer habitación similar, avisar al cliente, etc.).
+- Medidas de respuesta:
+  - El sistema debe ejecutar la estrategia de fallback en (reasignación, oferta alternativa o bloqueo).
+  - El conflicto debe ser detectado en segundos desde que se recibe el segundo intento de venta.
 
 ---
 
