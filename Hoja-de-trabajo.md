@@ -1,5 +1,39 @@
 Fuente de trabajo: [Backlog de arquitectura](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Backlog-de-Arquitectura)
 
+```mermaid
+graph TD
+    A[Atributos de Calidad<br/>TravelHub] --> B[NIVEL 1 - CRÍTICOS]
+    A --> C[NIVEL 2 - IMPORTANTES]
+    A --> D[NIVEL 3 - DESEABLES]
+    
+    B --> B1[Availability<br/>Uptime ≥99.95%<br/>RTO ≤15 min<br/>RPO ≤5 min]
+    B --> B2[Security<br/>PCI-DSS 3.2.1<br/>Tokenización 100%<br/>TLS 1.2+ / AES-256]
+    
+    C --> C1[Performance<br/>Búsqueda ≤800ms<br/>Reserva ≤1.5s<br/>Pago ≤3s]
+    C --> C2[Scalability<br/>150→800 TPM<br/>Autoescalado<br/>Horizontal]
+    C --> C3[Modifiability<br/>Nuevo pago ≤40h<br/>Microservicios<br/>APIs REST]
+    
+    D --> D1[Interoperability<br/>Sync PMS real-time<br/>Webhooks<br/>6 monedas]
+    D --> D2[Testability<br/>Cobertura ≥80%<br/>CI/CD<br/>Auto-rollback]
+    D --> D3[Observability<br/>Health checks 10s<br/>Logs/Métricas<br/>Alertas <2s]
+    D --> D4[Usability<br/>Abandono 8-10%<br/>Hold 15min<br/>Web + Mobile]
+    
+    style B fill:#ffebee,stroke:#c53030,stroke-width:3px
+    style B1 fill:#ffebee,stroke:#c53030,stroke-width:2px
+    style B2 fill:#ffebee,stroke:#c53030,stroke-width:2px
+    
+    style C fill:#fff3e0,stroke:#dd6b20,stroke-width:3px
+    style C1 fill:#fff3e0,stroke:#dd6b20,stroke-width:2px
+    style C2 fill:#fff3e0,stroke:#dd6b20,stroke-width:2px
+    style C3 fill:#fff3e0,stroke:#dd6b20,stroke-width:2px
+    
+    style D fill:#e8f5e9,stroke:#2f855a,stroke-width:3px
+    style D1 fill:#e8f5e9,stroke:#2f855a,stroke-width:2px
+    style D2 fill:#e8f5e9,stroke:#2f855a,stroke-width:2px
+    style D3 fill:#e8f5e9,stroke:#2f855a,stroke-width:2px
+    style D4 fill:#e8f5e9,stroke:#2f855a,stroke-width:2px
+```
+
 ##  Requisito de Calidad 1: Rendimiento (Performance)
 
 El sistema debe responder de forma rápida y consistente bajo condiciones normales y de alta carga, garantizando una experiencia competitiva para el usuario.
