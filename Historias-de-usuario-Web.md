@@ -26,6 +26,7 @@ WEB-F08 | [F08-HU01](F08-HU01)| Autenticación de usuario con credenciales | Com
 WEB-F08 | [F08-HU02](F08-HU02) | Validación de credenciales | Como sistema de autenticación quiero validar las credenciales ingresadas por el usuario para garantizar que solo usuarios autorizados accedan a la plataforma. |   | Alejandra Pinzón
 WEB-F08 | [F08-HU03](F08-HU03) | Cierre de sesión usuario | Como usuario quiero cerrar sesión de forma segura para proteger el acceso a mi cuenta en dispositivos compartidos.|   | Alejandra Pinzón
 WEB-F08 | [F08-HU04](F08-HU04) | Gestión de sesión autenticada | Como usuario quiero que el sistema mantenga mi sesión activa después de autenticarme para poder navegar sin tener que iniciar sesión nuevamente en cada acción. |   | Alejandra Pinzón
+WEB-F08 | [F08-HU05](F08-HU05) | Registrar usuario | Como viajero quiero registrarme en el portal de TravelHub para reservar mis hospedajes |   | Alejandra Pinzón 
 WEB-F09 | [F09-HU01](F09-HU01) | Visualización de reservas del usuario | Como usuario quiero visualizar la lista de mis reservas realizadas para conocer el estado y detalle de cada una. |   | Alejandra Pinzón
 WEB-F09 | [F09-HU02](F09-HU02) | Visualización del estado de la reserva | Como usuario quiero ver el estado actual de mis reservas para saber si está confirmada, pendiente o cancelada. |   | Alejandra Pinzón
 WEB-F09 | [F09-HU03](F09-HU03) | Consulta de detalle de reserva | Como usuario quiero consultar el detalle completo de una reserva para conocer la información del hotel, fechas, tarifas y condiciones. |   | Alejandra Pinzón
