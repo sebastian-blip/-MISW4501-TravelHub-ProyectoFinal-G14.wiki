@@ -15,4 +15,20 @@ Componente MOBILE: [Historias de usuario Mobile](Historias-de-usuario-mobile)
 
 
 
+2) Framework para el componente web 
+- Backend: fastapi, test: pytest + pytest-asyncio + httpx (unit/integración)  
+- Frontend: next.js test : Jest + @testing-library/react (unit)   
+- i18n: next-intl (Next) y/o i18next) 
+
+3) Framework para el componente móvil
+- kotlin multiplaforma, test:
+
+4) Ambiente cloud para backend y herramientas de test (AWS: EC2, Kubernetes, RDS)
+- Infra: contenedores desplegados en Kubernetes (EKS) o EC2 (si no usas EKS); DB: RDS (Postgres/MySQL)  
+- Registro/CI-CD: ECR + GitHub Actions (pipelines: lint → tests → build image → push → deploy)  
+- Deploy: Helm / kubectl / ArgoCD (GitOps)  
+- Testing en CI: ejecutar pytest+httpx
+
+
+
 
