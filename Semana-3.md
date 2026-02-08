@@ -24,7 +24,7 @@ Componente MOBILE: [Historias de usuario Mobile](Historias-de-usuario-mobile)
 - kotlin multiplaforma, test:
 
 ### Ambiente cloud para backend y herramientas de test (AWS: EC2, Kubernetes, RDS)
-- Infra: contenedores desplegados en Kubernetes (EKS) o EC2 (si no usas EKS); DB: RDS (Postgres/MySQL)  
+- Infra: contenedores desplegados en Kubernetes (EKS) o EC2; DB: RDS (Postgres)  
 - Registro/CI-CD: ECR + GitHub Actions (pipelines: lint → tests → build image → push → deploy)  
 - Deploy: Helm / kubectl / ArgoCD (GitOps)  
 - Testing en CI: ejecutar pytest+httpx
