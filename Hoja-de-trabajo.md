@@ -85,6 +85,20 @@ El sistema debe mantener su operación continua durante actualizaciones de códi
 - Health checks validados exitosamente antes de exponer tráfico
 - Reservas activas no son interrumpidas ni perdidas
 
+## Requisito de Calidad: Seguridad (Latencia)
+
+El sistema debe incluir la métrica de tiempo de respuesta para detección de fraude, de modo que las anomalías se señalen con la rapidez necesaria para una respuesta operativa efectiva.
+
+---
+
+### Escenario de Calidad A4.3 – Alerta de anomalías de detección de fraude
+
+**Fuente del estímulo:** Sistema de detección de fraude / transacción sospechosa**Estímulo:** El sistema identifica un evento o patrón anómalo asociado a posible fraude (p. ej. transacción inusual, uso de tarjeta en múltiples países en corto tiempo)**Entorno:** Operación normal en producción, con transacciones en curso**Artefacto afectado:** Servicio de detección de anomalías, sistema de alertas, logs de auditoría**Respuesta:** El sistema genera y envía la alerta de anomalía a los canales configurados (equipo de seguridad, dashboard, etc.)**Medida de respuesta:**
+
+- La alerta de anomalía de detección de fraude se emite en menos de 2 segundos desde la identificación del evento
+- El evento queda registrado en logs de auditoría con timestamp
+- Los operadores pueden consultar el detalle de la alerta sin degradar el servicio para usuarios legítimos
+
 ### Escenario de Calidad A10.1 – Check-in exitoso con QR en condiciones normales
 
 **Fuente del estímulo:** Huésped con reserva confirmada  
