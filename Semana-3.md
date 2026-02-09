@@ -19,7 +19,7 @@ Componente MOBILE: [Historias de usuario Mobile](Historias-de-usuario-mobile)
 2.3. Historias de usuario Arquitectura priorizadas (MVP)
 [Backlog Arquitectura](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Backlog-de-Arquitectura)
 
-2.3. EDT Actualizado
+2.4. EDT Actualizado
 [EDT Semana 3](https://docs.google.com/document/d/1PDwwSuhd6lkw-RL5pbLOHuhtDl5aLUuf/edit?usp=sharing&ouid=103348732838377989059&rtpof=true&sd=true)
 
 ## 3. Estrategia de pruebas
