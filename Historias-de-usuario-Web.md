@@ -7,21 +7,6 @@
 
 ****Funcionalidad**** | Código | Nombre | Descripción | Atributo de Calidad | Responsable
 -- | -- | -- | -- | -- | --
-WEB-F05 | [F05-HU01](F05-HU01)| Agregar habitación al carrito |   |   | Héctor López
-WEB-F05 | [F05-HU02](F05-HU02)| Persistencia del carrito en el navegador |   |   | Héctor López
-WEB-F05 | [F05-HU03](F05-HU03)| Bloqueo temporal de 15 minutos |   |   | Héctor López
-WEB-F05 | [F05-HU04](F05-HU04)| Liberación del bloqueo al expirar o cancelar |   |   | Héctor López
-WEB-F05 | [F05-HU05](F05-HU05)| Mostrar tiempo restante de bloqueo |   |   | Héctor López
-WEB-F06 | [F06-HU01](F06-HU01)| Formulario de pago con tokenización |   |   | Héctor López
-WEB-F06 | [F06-HU02](F06-HU02)| Integración con pasarela (Stripe o similar) |   |   | Héctor López
-WEB-F06 | [F06-HU03](F06-HU03)| Procesamiento de pago con token |   |   | Héctor López
-WEB-F06 | [F06-HU04](F06-HU04)| Respuesta de pago (éxito / rechazo / error) |   |   | Héctor López
-WEB-F06 | [F06-HU05](F06-HU05)| Manejo de errores y reintento |   |   | Héctor López
-WEB-F07 | [F07-HU01](F07-HU01)| Cálculo automático de tarifa |   |   | Héctor López
-WEB-F07 | [F07-HU02](F07-HU02)| Creación del registro de reserva |   |   | Héctor López
-WEB-F07 | [F07-HU03](F07-HU03)| Actualización de inventario |   |   | Héctor López
-WEB-F07 | [F07-HU04](F07-HU04)| Confirmación y voucher al usuario |   |   | Héctor López
-WEB-F07 | [F07-HU05](F07-HU05)| Detalle de reserva confirmada |   |   | Héctor López
 WEB-F08 | [F08-HU01](F08-HU01)| Autenticación de usuario con credenciales | Como usuario quiero iniciar sesión con mi correo electrónico y contraseña para acceder de forma segura a mi cuenta y gestionar mis reservas. |   | Alejandra Pinzón
 WEB-F08 | [F08-HU02](F08-HU02) | Validación de credenciales | Como sistema de autenticación quiero validar las credenciales ingresadas por el usuario para garantizar que solo usuarios autorizados accedan a la plataforma. |   | Alejandra Pinzón
 WEB-F08 | [F08-HU03](F08-HU03) | Cierre de sesión usuario | Como usuario quiero cerrar sesión de forma segura para proteger el acceso a mi cuenta en dispositivos compartidos.|   | Alejandra Pinzón
@@ -49,5 +34,19 @@ WEB-F14 | [F14-HU01](F14-HU01)| Crear tarifas | Como administrador de un hotel q
 WEB-F14 | [F14-HU02](F14-HU02)| Configuración de descuentos | Como administrador de un hotel quiero definir descuentos para ofrecer promociones a los clientes.|   | Alejandra Pinzón
 WEB-F14 | [F14-HU03](F14-HU03)| Configuración de políticas de cancelación | Como administrador de un hotel quiero configurar políticas de cancelación para automatizar el manejo de reservas canceladas.|   | Alejandra Pinzón
 WEB-F14 | [F14-HU04](F14-HU04)| Aplicación automática de reglas | Como sistema quiero aplicar automáticamente las reglas de tarifas, descuentos y cancelaciones para garantizar el correcto funcionamiento del proceso de reservas.|   | Alejandra Pinzón
-
+WEB-F05 | [F05-HU01](F05-HU01)| Agregar habitación al carrito |   |   | Héctor López
+WEB-F05 | [F05-HU02](F05-HU02)| Persistencia del carrito en el navegador |   |   | Héctor López
+WEB-F05 | [F05-HU03](F05-HU03)| Bloqueo temporal de 15 minutos |   |   | Héctor López
+WEB-F05 | [F05-HU04](F05-HU04)| Liberación del bloqueo al expirar o cancelar |   |   | Héctor López
+WEB-F05 | [F05-HU05](F05-HU05)| Mostrar tiempo restante de bloqueo |   |   | Héctor López
+WEB-F06 | [F06-HU01](F06-HU01)| Formulario de pago con tokenización |   |   | Héctor López
+WEB-F06 | [F06-HU02](F06-HU02)| Integración con pasarela (Stripe o similar) |   |   | Héctor López
+WEB-F06 | [F06-HU03](F06-HU03)| Procesamiento de pago con token |   |   | Héctor López
+WEB-F06 | [F06-HU04](F06-HU04)| Respuesta de pago (éxito / rechazo / error) |   |   | Héctor López
+WEB-F06 | [F06-HU05](F06-HU05)| Manejo de errores y reintento |   |   | Héctor López
+WEB-F07 | [F07-HU01](F07-HU01)| Cálculo automático de tarifa |   |   | Héctor López
+WEB-F07 | [F07-HU02](F07-HU02)| Creación del registro de reserva |   |   | Héctor López
+WEB-F07 | [F07-HU03](F07-HU03)| Actualización de inventario |   |   | Héctor López
+WEB-F07 | [F07-HU04](F07-HU04)| Confirmación y voucher al usuario |   |   | Héctor López
+WEB-F07 | [F07-HU05](F07-HU05)| Detalle de reserva confirmada |   |   | Héctor López
 
