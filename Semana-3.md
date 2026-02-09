@@ -16,6 +16,9 @@ Componente MOBILE: [Historias de usuario Mobile](Historias-de-usuario-mobile)
 2.2. Historias de usuario priorizadas (MVP)
 [Backlog priorizado](https://github.com/users/sebastian-blip/projects/13/views/1?visibleFields=%5B%22Title%22%2C253502360%2C%22Status%22%2C253502362%2C%22Assignees%22%2C%22Linked+pull+requests%22%2C253502361%2C%22Sub-issues+progress%22%2C253502363%2C253502364%2C253502365%5D)
 
+2.3. Historias de usuario Arquitectura priorizadas (MVP)
+[Backlog Arquitectura](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Backlog-de-Arquitectura)
+
 2.3. EDT Actualizado
 [EDT Semana 3](https://docs.google.com/document/d/1PDwwSuhd6lkw-RL5pbLOHuhtDl5aLUuf/edit?usp=sharing&ouid=103348732838377989059&rtpof=true&sd=true)
 
