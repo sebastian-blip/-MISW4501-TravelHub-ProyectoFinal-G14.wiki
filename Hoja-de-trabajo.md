@@ -102,11 +102,6 @@ Medida de respuesta:
 ---
 
 
-## Requisito de Calidad: Disponibilidad (Availability)
-El sistema debe mantener su operación continua durante actualizaciones de código, minimizando interrupciones y garantizando recuperación rápida ante fallos de despliegue.
-
----
-
 ### Escenario de Calidad A3.1 – Despliegue de nueva versión en producción
 
 **Fuente del estímulo:** Equipo de operaciones/DevOps  
