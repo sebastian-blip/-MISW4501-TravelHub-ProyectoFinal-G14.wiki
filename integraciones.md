@@ -2,8 +2,7 @@
 
 **Contexto — Diagrama completo de la app (core, apoyo y servicios externos):**
 
-![TravelHub - App completa (core, apoyo, externos)](image/Externo-diagrama/1771179003448.png)
-
+<img width="600" height="400" alt="correcciondiagramadrawio drawio" src="https://github.com/user-attachments/assets/544639a1-1909-46be-b83d-653cf359d86f" />
 Este documento se centra en los **servicios externos** (naranja) y su integración con TravelHub.
 
 ---
