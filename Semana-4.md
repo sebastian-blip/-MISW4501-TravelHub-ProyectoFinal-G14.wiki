@@ -36,15 +36,11 @@ Incluir diagramas y decisiones de arquitectura (ej. vistas C4, componentes, desp
 
 Hipótesis, setup, métricas, resultados y conclusiones del experimento.
 
-| Elemento | Contenido |
-|----------|------------|
-| Objetivo / hipótesis | *Qué se quiere validar* |
-| Setup del experimento | *Condiciones, herramientas, entorno* |
-| Métricas | *Qué se mide y cómo* |
-| Resultados | *Datos o hallazgos* |
-| Conclusiones | *Interpretación y decisiones* |
+| Elemento | Contenido | Enlace |
+|----------|------------|-------|
+| PoC-1 Búsquedas (latencia y rendimiento)  | Descripcion objetivo | [Ver detalle](Experimento-busquedas)|
+| PoC-5 Cumplimiento GDPR / LGPD (eliminación y auditoría) |Descripción objetivo  | [Ver detalle](Experimento-derecho-olvido)|
 
-**Documento completo:** [Hoja de trabajo - Arquitectura, patrones y experimento](enlace)
 
 ---
 
