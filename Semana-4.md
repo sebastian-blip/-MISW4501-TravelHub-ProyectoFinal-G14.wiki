@@ -64,10 +64,10 @@ NO APLICA
 
 ## Checklist de entrega
 
-- [ ] Hoja de trabajo con modelos de arquitectura (20 pts)
-- [ ] Diseño detallado de arquitectura / patrones (30 pts)
-- [ ] Diseño del experimento de arquitectura (28 pts)
-- [ ] Refinamiento estrategia de pruebas (2 pts)
-- [ ] Plan de trabajo y tablero actualizados (10 pts)
+- [x] Hoja de trabajo con modelos de arquitectura (20 pts)
+- [x] Diseño detallado de arquitectura / patrones (30 pts)
+- [x] Diseño del experimento de arquitectura (28 pts)
+- [x] Refinamiento estrategia de pruebas (2 pts)
+- [x] Plan de trabajo y tablero actualizados (10 pts)
 - [ ] Video con evidencias (10 pts)
 
