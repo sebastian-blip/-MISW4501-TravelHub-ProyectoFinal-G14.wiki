@@ -25,8 +25,9 @@ Incluir diagramas y decisiones de arquitectura (ej. vistas C4, componentes, desp
 
 | Elemento | Contenido / Enlace |
 |----------|--------------------|
-| Diagramas de arquitectura | *Enlace o sección (doc/wiki)* |
-| Decisiones y justificación | *Descripción o enlace* |
+| Vista funcional | [Link acceso](vista-funcional) |
+| Vista de información | [Link acceso](vista-información) |
+| Vista de despliegue | [Link acceso](vista-despliegue) |
 
 ---
 
