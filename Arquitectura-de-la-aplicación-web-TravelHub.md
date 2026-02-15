@@ -57,3 +57,5 @@ Abstracción de API | La capa API Client desacopla la lógica de comunicación d
 ## Aspectos relevantes del diseño
 
 La arquitectura definida para la capa web del MVP TravelHub fue diseñada aplicando principios de separación de responsabilidades, bajo acoplamiento y alta cohesión, con el objetivo de garantizar mantenibilidad, escalabilidad y seguridad, sin introducir complejidad o costos innecesarios para el contexto del proyecto. La adopción del patrón MVVM y la arquitectura basada en componentes permite desacoplar la lógica de negocio de la interfaz de usuario, facilitando la evolución y prueba independiente de cada módulo. La incorporación de un API Client centralizado y el uso del patrón Backend for Frontend (BFF) aseguran una comunicación desacoplada, segura y controlada con los microservicios, evitando dependencias directas y facilitando cambios futuros en el backend sin afectar la capa de presentación. Así mismo, la implementación de un módulo de gestión de estado con capacidades de caché mejora el rendimiento y reduce la carga sobre los servicios backend, mientras que el uso de interceptores y protección de rutas refuerza la seguridad del sistema.
+***
+
