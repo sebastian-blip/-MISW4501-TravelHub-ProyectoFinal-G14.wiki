@@ -36,9 +36,9 @@ Patrones aplicados, descomposición de componentes y detalles técnicos.
 
 | Elemento | Contenido / Enlace |
 |----------|--------------------|
-| Patrones detallados | *Ej. contenedor/presentación, composición, estado; enlace o sección* |
-| Descomposición y responsabilidades | *Descripción o enlace* |
-| Detalles técnicos por componente | *Descripción o enlace* |
+| Core     |                    |
+| Apoyo    |                    |
+| Externo  |                    |
 
 ---
 
