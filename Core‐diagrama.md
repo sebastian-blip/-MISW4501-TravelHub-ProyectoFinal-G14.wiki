@@ -99,6 +99,165 @@
 - **Business rules centralizadas**: Lógica de negocio encapsulada en cada estado
 
 
+## estructura Codigo.
+
+# TravelHub - Estructura de Carpetas Core Services
+
+```
+travelhub-core/
+│
+├── search-service/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   ├── routes/
+│   │   │   ├── __init__.py
+│   │   │   └── search_routes.py
+│   │   ├── services/
+│   │   │   ├── __init__.py
+│   │   │   ├── search_indexer.py
+│   │   │   ├── filter_engine.py
+│   │   │   └── ranking_algorithm.py
+│   │   ├── repositories/
+│   │   │   ├── __init__.py
+│   │   │   └── elasticsearch_repo.py
+│   │   └── schemas/
+│   │       ├── __init__.py
+│   │       └── search_schemas.py
+│   ├── requirements.txt
+│   └── tests/
+│
+├── inventory-service/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   └── inventory.py
+│   │   ├── services/
+│   │   │   ├── __init__.py
+│   │   │   ├── pms_sync_manager.py
+│   │   │   ├── availability_engine.py
+│   │   │   └── pricing_engine.py
+│   │   ├── repositories/
+│   │   │   ├── __init__.py
+│   │   │   └── inventory_repository.py
+│   │   └── schemas/
+│   │       ├── __init__.py
+│   │       └── inventory_schemas.py
+│   ├── requirements.txt
+│   └── tests/
+│
+├── reservation-service/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   ├── reservation.py
+│   │   │   └── cart.py
+│   │   ├── services/
+│   │   │   ├── __init__.py
+│   │   │   ├── cart_manager.py
+│   │   │   ├── booking_engine.py
+│   │   │   └── modification_handler.py
+│   │   ├── repositories/
+│   │   │   ├── __init__.py
+│   │   │   └── reservation_repository.py
+│   │   ├── schemas/
+│   │   │   ├── __init__.py
+│   │   │   └── reservation_schemas.py
+│   │   └── clients/
+│   │       ├── __init__.py
+│   │       ├── inventory_client.py
+│   │       ├── payment_client.py
+│   │       └── user_client.py
+│   ├── state-machine/
+│   │   ├── __init__.py
+│   │   ├── context.py
+│   │   ├── base_state.py
+│   │   └── states/
+│   │       ├── __init__.py
+│   │       ├── searching_state.py
+│   │       ├── cart_created_state.py
+│   │       ├── inventory_checked_state.py
+│   │       ├── payment_pending_state.py
+│   │       ├── payment_processing_state.py
+│   │       ├── confirmed_state.py
+│   │       ├── cancelled_state.py
+│   │       └── modified_state.py
+│   ├── requirements.txt
+│   └── tests/
+│
+├── payment-service/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   └── payment.py
+│   │   ├── services/
+│   │   │   ├── __init__.py
+│   │   │   ├── gateway_adapter.py
+│   │   │   ├── tokenization_service.py
+│   │   │   └── fraud_detection.py
+│   │   ├── repositories/
+│   │   │   ├── __init__.py
+│   │   │   └── payment_repository.py
+│   │   └── schemas/
+│   │       ├── __init__.py
+│   │       └── payment_schemas.py
+│   ├── requirements.txt
+│   └── tests/
+│
+├── user-service/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   └── user.py
+│   │   ├── services/
+│   │   │   ├── __init__.py
+│   │   │   ├── auth_manager.py
+│   │   │   └── profile_manager.py
+│   │   ├── repositories/
+│   │   │   ├── __init__.py
+│   │   │   └── user_repository.py
+│   │   └── schemas/
+│   │       ├── __init__.py
+│   │       └── user_schemas.py
+│   ├── requirements.txt
+│   └── tests/
+│
+└── hotel-service/
+    ├── app/
+    │   ├── __init__.py
+    │   ├── main.py
+    │   ├── config.py
+    │   ├── models/
+    │   │   ├── __init__.py
+    │   │   └── hotel.py
+    │   ├── services/
+    │   │   ├── __init__.py
+    │   │   ├── hotel_crud_manager.py
+    │   │   └── amenities_manager.py
+    │   ├── repositories/
+    │   │   ├── __init__.py
+    │   │   └── hotel_repository.py
+    │   └── schemas/
+    │       ├── __init__.py
+    │       └── hotel_schemas.py
+    ├── requirements.txt
+    └── tests/
+```
+
+
 
 ## Conclusión
 
