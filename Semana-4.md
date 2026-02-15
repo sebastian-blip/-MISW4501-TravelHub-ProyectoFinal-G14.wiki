@@ -1,4 +1,4 @@
-# Entregable Semana 4 - Proyecto [Nombre del Proyecto]
+# Entregable Semana 4 - Proyecto TravelHub
 
 ## Instrucciones
 
