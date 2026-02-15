@@ -19,7 +19,7 @@ Realizar la entrega de la semana de acuerdo a las indicaciones del video y tenie
 
 ## 1. Hoja de trabajo: modelos de arquitectura, patrones detallados y experimento (78 puntos)
 
-### 1.1. Modelos de arquitectura (20 puntos)
+### 1.1. Modelos de arquitectura / Patrones de diseño (20 puntos / 30 puntos)
 
 Incluir diagramas y decisiones de arquitectura (ej. vistas C4, componentes, despliegue).
 
