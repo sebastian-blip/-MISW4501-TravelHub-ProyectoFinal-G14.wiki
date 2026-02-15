@@ -5,7 +5,6 @@ A continuación se detalla la arquitectura del sistema y sus principales compone
 
 | Diagrama | Enlace |
 | ---------|--------|
-|API Gateway Service Mesh | [Ver diagrama](API-Gateway)|
 |Microservicio Core | [Ver diagrama](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Core%E2%80%90diagrama)|
 |Microservicio de Apoyo | [Ver diagrama](microservicio-soporte)|
 |Servicios externos | [Ver diagrama](integraciones)|
