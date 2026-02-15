@@ -45,7 +45,11 @@ Hipótesis, setup, métricas, resultados y conclusiones del experimento.
 ---
 
 ## 2. Refinamiento estrategia de pruebas (2 puntos)
-NO APLICA
+
+* Se agrega al documento un TNT que apunta a las pruebas de internacionalización. 
+* Se actualizan los diagramas de arquitectura de acuerdo a las últimas modificaciones realizadas. 
+
+[Refinamiento estrategia de pruebas](https://drive.google.com/file/d/1-liPwp4v5Ldvt4dav2msdLmpDg_yhk53/view?usp=sharing)
 
 ---
 
