@@ -98,11 +98,11 @@ support-services/
 
 La arquitectura propuesta para la capa de apoyo combina patrones probados para cumplir los requisitos funcionales y no funcionales de TravelHub. Cada patrón se seleccionó por ventajas técnicas concretas y con objetivos medibles para el negocio y la operación.
 
-- Performance — CQRS (Analytics / Read Models): separar modelos de escritura y lectura para proyecciones y consultas analíticas; objetivo operativo: consultas analíticas y dashboards < 800 ms mediante proyecciones optimizadas y caches.
-- Resiliencia — Event‑Driven Architecture (Message Broker): desacopla core y servicios de apoyo, permite reintentos, DLQ y escalado independiente; reduce riesgo de cascadas por fallos en servicios morados.
-- Consistencia — SAGA (Orchestration): coordina pipelines multi‑paso (p. ej. Storage/Media) y define compensaciones cuando un paso falla, ofreciendo consistencia eventual sin bloqueos distribuidos.
-- Mantenibilidad — Hexagonal (Ports & Adapters) + API Gateway: aisla lógica de dominio, facilita tests y sustitución de proveedores
-- Gestión de flujo — State Pattern para procesos con ciclo de vida complejo (Checkin, pipelines de media): máquinas de estado explícitas validan transiciones, simplifican retries y mejoran trazabilidad.
+- CQRS (Analytics / Read Models): separar modelos de escritura y lectura para proyecciones y consultas analíticas; objetivo operativo: consultas analíticas y dashboards < 800 ms mediante proyecciones optimizadas y caches.
+- Event‑Driven Architecture (Message Broker): desacopla core y servicios de apoyo, permite reintentos, DLQ y escalado independiente; reduce riesgo de cascadas por fallos en servicios morados.
+- SAGA (Orchestration): coordina pipelines multi‑paso (p. ej. Storage/Media) y define compensaciones cuando un paso falla, ofreciendo consistencia eventual sin bloqueos distribuidos.
+- Hexagonal (Ports & Adapters) + API Gateway: aisla lógica de dominio, facilita tests y sustitución de proveedores
+- State Pattern para procesos con ciclo de vida complejo (Checkin, pipelines de media): máquinas de estado explícitas validan transiciones, simplifican retries y mejoran trazabilidad.
 
 Beneficio global
 ----------------
