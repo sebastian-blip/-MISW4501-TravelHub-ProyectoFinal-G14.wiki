@@ -67,16 +67,6 @@ Patrones seleccionados
    Alternativa descartada
    - Integración síncrona punto a punto para todo: rechazada por acoplamiento y baja tolerancia a fallos.
 
-4. API Gateway Pattern
-
-   Decisión
-   - Mantener un punto de entrada único para clientes (cuando los servicios de apoyo exponen APIs públicas) que centralice routing y cross‑cutting concerns (auth, rate limiting, logging).
-
-   Justificación técnica
-   - Centraliza políticas de seguridad y operacionales, simplifica clientes y permite response aggregation cuando se requiere.
-
-   Nota
-   - El ADR asume que la capa morada usa el gateway ya existente en la arquitectura general para exposición externa.
 
 5. State Pattern (Behavioral) para Batch / Scheduler
 
