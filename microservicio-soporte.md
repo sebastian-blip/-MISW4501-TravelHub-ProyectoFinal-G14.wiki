@@ -1,7 +1,7 @@
 ## Diagrama de Arquitectura
 
 
-https://drive.google.com/file/d/1_M-HFRHQdSLFVsxvCLuBl6d82EyZiUm4/view?usp=sharing
+[Diagrama completo](https://drive.google.com/file/d/1_M-HFRHQdSLFVsxvCLuBl6d82EyZiUm4/view?usp=sharing)
 
 
 ## Patrones seleccionados
