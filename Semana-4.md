@@ -25,7 +25,6 @@ Incluir diagramas y decisiones de arquitectura (ej. vistas C4, componentes, desp
 
 | Elemento | Contenido / Enlace |
 |----------|--------------------|
-| Arquitectura Móvil | [Link acceso](Arquitectura-de-la-aplicaci%C3%B3n-m%C3%B3vil-TravelHub) |
 | Vista funcional | [Link acceso](Vista-Funcional-TravelHub) |
 | Vista de información | [Link acceso](vista-información) |
 | Vista de despliegue | [Link acceso](vista-despliegue) |
