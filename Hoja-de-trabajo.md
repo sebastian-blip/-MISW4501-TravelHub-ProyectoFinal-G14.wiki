@@ -322,4 +322,40 @@ El sistema debe incluir la métrica de tiempo de respuesta para detección de fr
 - La alerta de anomalía de detección de fraude se emite en menos de 2 segundos desde la identificación del evento
 - El evento queda registrado en logs de auditoría con timestamp
 - Los operadores pueden consultar el detalle de la alerta sin degradar el servicio para usuarios legítimos
+
+---
+
+## Requisito de Calidad: Mantenibilidad (Modifiability)
+
+El sistema debe permitir realizar modificaciones acotadas en tiempo (menos de x horas/hombre) sin impactar el resto de la plataforma, mediante arquitectura desacoplada, APIs documentadas y cambios localizados, de modo que se puedan validar los ASR de mantenibilidad del proyecto (p. ej. [Historia A8](Backlog-de-Arquitectura)).
+
+---
+
+### Escenario de Calidad A8.1 – Integración de un nuevo proveedor de pago en menos de 40 H/H
+
+**Fuente del estímulo:** Product Owner / equipo de producto  
+**Estímulo:** Se requiere integrar un nuevo proveedor de pago (p. ej. PayPal para un país nuevo o pasarela local) para responder a demanda del mercado.  
+**Entorno:** Sistema en producción con al menos un proveedor de pago ya integrado; APIs del nuevo proveedor disponibles y documentadas.  
+**Artefacto afectado:** Servicio de pagos, adaptadores (puertos y adaptadores), configuración; no se modifica el núcleo de reservas ni otros microservicios.  
+**Respuesta:** Un desarrollador con conocimiento del dominio de pagos implementa el nuevo adaptador, lo registra en configuración, ejecuta pruebas automatizadas y despliega el cambio; el resto del sistema permanece sin cambios.  
+**Medida de respuesta:**
+- Tiempo total de implementación (diseño del adaptador, código, pruebas unitarias/integración, documentación OpenAPI y despliegue) menor o igual a 40 horas/hombre.
+- Cambios limitados al servicio de pagos y al nuevo adaptador (sin modificar servicios de búsqueda, reservas ni otros módulos).
+- Cobertura de pruebas automatizadas del nuevo adaptador mayor o igual al 80%.
+- Cumplimiento verificable con los criterios de aceptación de la [Historia A8](Backlog-de-Arquitectura).
+
+---
+
+### Escenario de Calidad A8.2 – Modificación de regla de negocio o política en un módulo acotado en menos de 24 H/H
+
+**Fuente del estímulo:** Product Owner / negocio  
+**Estímulo:** Se requiere cambiar una regla de negocio localizada (p. ej. política de cancelación, umbral de comisión, o plantilla de notificación) que está encapsulada en un solo servicio o módulo.  
+**Entorno:** Operación normal; la regla está documentada y el cambio no afecta contratos de API públicos entre servicios.  
+**Artefacto afectado:** Un único microservicio o módulo (reservas, notificaciones o configuración); no se modifican otros servicios.  
+**Respuesta:** Un desarrollador localiza la regla, realiza el cambio, actualiza pruebas y despliega; el resto de la plataforma no requiere cambios.  
+**Medida de respuesta:**
+- Tiempo total de implementación (análisis, cambio de código, pruebas y despliegue) menor o igual a 24 horas/hombre para cambios que no alteran contratos entre servicios.
+- Cambios limitados a un único servicio o módulo; sin cambios en otros microservicios.
+- Regresión detectada por suite de pruebas automatizadas existente; cero incidentes en producción atribuibles al cambio en la ventana de validación definida.
+- Permite validar el ASR de mantenibilidad: modificaciones localizadas realizables en menos de x H/H según tipo de cambio (en este escenario, ≤ 24 H/H para reglas acotadas).
 ---
