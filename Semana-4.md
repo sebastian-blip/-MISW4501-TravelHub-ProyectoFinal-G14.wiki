@@ -45,14 +45,7 @@ Hipótesis, setup, métricas, resultados y conclusiones del experimento.
 ---
 
 ## 2. Refinamiento estrategia de pruebas (2 puntos)
-
-Ajustes realizados sobre la estrategia de pruebas definida previamente.
-
-| Área | Refinamiento | Justificación |
-|------|--------------|---------------|
-| *Ej: Cobertura, niveles, herramientas* | *Cambio realizado* | *Motivo* |
-
-**Documento estrategia (actualizado):** [Enlace](enlace)
+NO APLICA
 
 ---
 
