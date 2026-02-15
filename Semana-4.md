@@ -31,17 +31,6 @@ Incluir diagramas y decisiones de arquitectura (ej. vistas C4, componentes, desp
 
 ---
 
-### 1.2. Diseño detallado de arquitectura (30 puntos)
-
-Patrones aplicados, descomposición de componentes y detalles técnicos.
-
-| Elemento | Contenido / Enlace |
-|----------|--------------------|
-| Core     |       [link acceso](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Core%E2%80%90diagrama) |            |
-| Apoyo    |                    |
-| Externo  |                    |
-
----
 
 ### 1.3. Diseño del experimento de arquitectura (28 puntos)
 
