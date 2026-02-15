@@ -2,11 +2,14 @@
 
 ## Diagrama de Arquitectura
 
-<img width="800" height="600" alt="core" src="https://github.com/user-attachments/assets/10b019f0-bea1-4ef8-92c7-0c926e2b6bd4" />
 
-[Diagrama completo](https://drive.google.com/file/d/1wRTPy4z3iuG9tzW7DHMmJKL3Li9ohRqt/view?usp=drive_link)
+<img width="800" height="600" alt="componentescore drawio" src="https://github.com/user-attachments/assets/424ce26a-15c0-420d-9943-f5a27d9f7503" />
+
+[Diagrama completo](https://drive.google.com/file/d/1Pl9_Zq7I12SrJYNpvIj0tlagUbPXAlWl/view?usp=sharing)
 
 ---
+
+
 
 ## Patrones Arquitectónicos Seleccionados
 
