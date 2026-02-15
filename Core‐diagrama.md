@@ -2,10 +2,8 @@
 
 ## Diagrama de Arquitectura
 
-<!-- Inserta aquí la imagen del diagrama -->
-![Diagrama de Componentes Core y Máquina de Estados]()
-
----
+<img width="800" height="600" alt="core" src="https://github.com/user-attachments/assets/10b019f0-bea1-4ef8-92c7-0c926e2b6bd4" />
+[diagrama completo](https://drive.google.com/file/d/1wRTPy4z3iuG9tzW7DHMmJKL3Li9ohRqt/view?usp=drive_link)
 
 ## Patrones Arquitectónicos Seleccionados
 
