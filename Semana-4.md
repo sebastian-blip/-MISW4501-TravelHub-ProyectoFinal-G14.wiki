@@ -54,23 +54,11 @@ NO APLICA
 ### 3.1. Actualización del plan de trabajo y tablero (10 puntos)
 
 - **Plan de trabajo (EDT u otro):** [EDT Actualizado - Semana 4](https://docs.google.com/document/d/1PDwwSuhd6lkw-RL5pbLOHuhtDl5aLUuf/edit?usp=sharing&ouid=103348732838377989059&rtpof=true&sd=true).
-- **Tablero de actividades:** [Tablero actualizado Semana 4](enlace-al-tablero)
-
-*Incluir evidencia de que el plan y el tablero están actualizados según el avance de la semana.*
+- **Tablero de actividades:** [Tablero actualizado Semana 4](https://github.com/users/sebastian-blip/projects/10)
 
 ---
 
 ## 4. Video con evidencias (10 puntos)
-
-Video que muestre el cumplimiento de los entregables y el avance del proyecto.
-
-| Evidencia | Descripción | Enlace al video (o minuto) |
-|-----------|-------------|----------------------------|
-| Hoja de trabajo / arquitectura | *Recorrido por modelos, patrones y experimento* | *URL o timestamp* |
-| Estrategia de pruebas (refinamiento) | *Si se muestra en video* | *URL o timestamp* |
-| Plan de trabajo y tablero | *Tablero actualizado, tareas, estado* | *URL o timestamp* |
-
-**Enlace al video:** [URL del video](enlace)
 
 ---
 
@@ -83,6 +71,3 @@ Video que muestre el cumplimiento de los entregables y el avance del proyecto.
 - [ ] Plan de trabajo y tablero actualizados (10 pts)
 - [ ] Video con evidencias (10 pts)
 
----
-
-*Sustituir los enlaces y celdas marcados con *por los correspondientes al proyecto. Entregar según indicaciones del video del curso.*
