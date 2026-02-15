@@ -53,7 +53,7 @@ NO APLICA
 
 ### 3.1. Actualización del plan de trabajo y tablero (10 puntos)
 
-- **Plan de trabajo (EDT u otro):** [EDT Semana 4](enlace-al-documento-EDT)
+- **Plan de trabajo (EDT u otro):** [EDT Actualizado - Semana 4](https://docs.google.com/document/d/1PDwwSuhd6lkw-RL5pbLOHuhtDl5aLUuf/edit?usp=sharing&ouid=103348732838377989059&rtpof=true&sd=true).
 - **Tablero de actividades:** [Tablero actualizado Semana 4](enlace-al-tablero)
 
 *Incluir evidencia de que el plan y el tablero están actualizados según el avance de la semana.*
