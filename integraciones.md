@@ -4,9 +4,9 @@
 
 <img width="600" height="400" alt="correcciondiagramadrawio drawio" src="https://github.com/user-attachments/assets/544639a1-1909-46be-b83d-653cf359d86f" />
 
+---
 Este documento se centra en los **servicios externos** (naranja) y su integración con TravelHub.
 
----
 
 ## 1. Explicación de las tácticas aplicadas en el diagrama
 
