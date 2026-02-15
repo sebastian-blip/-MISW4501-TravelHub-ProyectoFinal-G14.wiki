@@ -74,6 +74,7 @@ https://drive.google.com/file/d/1_M-HFRHQdSLFVsxvCLuBl6d82EyZiUm4/view?usp=shari
 
 **Estructura de código sugerida**
 ---------------------------------------
+```
 support-services/
 ├── notification-service/
 │   ├── app/
@@ -91,6 +92,7 @@ support-services/
 └── shared/
     ├── messaging-contracts/
     └── observability/
+```
 
 # Conclusión — (Microservicios de Apoyo)
 
@@ -104,6 +106,6 @@ La arquitectura propuesta para la capa de apoyo combina patrones probados para c
 
 Beneficio global
 ----------------
-La combinación de estos patrones dota a la capa morada de: escalabilidad independiente por servicio, tolerancia a fallos, capacidad de recuperación ante errores, y claridad para realizar pruebas y cambios. Las decisiones priorizan la resiliencia operacional y la separación de responsabilidades, manteniendo la flexibilidad para sustituir adaptadores infra sin tocar la lógica de negocio.
+La combinación de estos patrones dota a la capa de apoyo: escalabilidad independiente por servicio, tolerancia a fallos, capacidad de recuperación ante errores, y claridad para realizar pruebas y cambios. Las decisiones priorizan la resiliencia operacional y la separación de responsabilidades, manteniendo la flexibilidad para sustituir adaptadores infra sin tocar la lógica de negocio.
 
 
