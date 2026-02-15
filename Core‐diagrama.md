@@ -100,20 +100,25 @@
 
 
 ## estructura Codigo.
-
-# TravelHub - Estructura de Carpetas Core Services
-
 ```
 travelhub-core/
+│
+├── requirements.txt
+│
+├── routes/
+│   ├── __init__.py
+│   ├── search_routes.py
+│   ├── inventory_routes.py
+│   ├── reservation_routes.py
+│   ├── payment_routes.py
+│   ├── user_routes.py
+│   └── hotel_routes.py
 │
 ├── search-service/
 │   ├── app/
 │   │   ├── __init__.py
 │   │   ├── main.py
 │   │   ├── config.py
-│   │   ├── routes/
-│   │   │   ├── __init__.py
-│   │   │   └── search_routes.py
 │   │   ├── services/
 │   │   │   ├── __init__.py
 │   │   │   ├── search_indexer.py
@@ -125,7 +130,6 @@ travelhub-core/
 │   │   └── schemas/
 │   │       ├── __init__.py
 │   │       └── search_schemas.py
-│   ├── requirements.txt
 │   └── tests/
 │
 ├── inventory-service/
@@ -147,7 +151,6 @@ travelhub-core/
 │   │   └── schemas/
 │   │       ├── __init__.py
 │   │       └── inventory_schemas.py
-│   ├── requirements.txt
 │   └── tests/
 │
 ├── reservation-service/
@@ -167,29 +170,9 @@ travelhub-core/
 │   │   ├── repositories/
 │   │   │   ├── __init__.py
 │   │   │   └── reservation_repository.py
-│   │   ├── schemas/
-│   │   │   ├── __init__.py
-│   │   │   └── reservation_schemas.py
-│   │   └── clients/
+│   │   └── schemas/
 │   │       ├── __init__.py
-│   │       ├── inventory_client.py
-│   │       ├── payment_client.py
-│   │       └── user_client.py
-│   ├── state-machine/
-│   │   ├── __init__.py
-│   │   ├── context.py
-│   │   ├── base_state.py
-│   │   └── states/
-│   │       ├── __init__.py
-│   │       ├── searching_state.py
-│   │       ├── cart_created_state.py
-│   │       ├── inventory_checked_state.py
-│   │       ├── payment_pending_state.py
-│   │       ├── payment_processing_state.py
-│   │       ├── confirmed_state.py
-│   │       ├── cancelled_state.py
-│   │       └── modified_state.py
-│   ├── requirements.txt
+│   │       └── reservation_schemas.py
 │   └── tests/
 │
 ├── payment-service/
@@ -211,7 +194,6 @@ travelhub-core/
 │   │   └── schemas/
 │   │       ├── __init__.py
 │   │       └── payment_schemas.py
-│   ├── requirements.txt
 │   └── tests/
 │
 ├── user-service/
@@ -232,28 +214,51 @@ travelhub-core/
 │   │   └── schemas/
 │   │       ├── __init__.py
 │   │       └── user_schemas.py
-│   ├── requirements.txt
 │   └── tests/
 │
-└── hotel-service/
+├── hotel-service/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   └── hotel.py
+│   │   ├── services/
+│   │   │   ├── __init__.py
+│   │   │   ├── hotel_crud_manager.py
+│   │   │   └── amenities_manager.py
+│   │   ├── repositories/
+│   │   │   ├── __init__.py
+│   │   │   └── hotel_repository.py
+│   │   └── schemas/
+│   │       ├── __init__.py
+│   │       └── hotel_schemas.py
+│   └── tests/
+│
+└── state-machine-service/
     ├── app/
     │   ├── __init__.py
     │   ├── main.py
     │   ├── config.py
-    │   ├── models/
+    │   ├── context.py
+    │   ├── base_state.py
+    │   ├── states/
     │   │   ├── __init__.py
-    │   │   └── hotel.py
-    │   ├── services/
-    │   │   ├── __init__.py
-    │   │   ├── hotel_crud_manager.py
-    │   │   └── amenities_manager.py
-    │   ├── repositories/
-    │   │   ├── __init__.py
-    │   │   └── hotel_repository.py
-    │   └── schemas/
+    │   │   ├── searching_state.py
+    │   │   ├── cart_created_state.py
+    │   │   ├── inventory_checked_state.py
+    │   │   ├── payment_pending_state.py
+    │   │   ├── payment_processing_state.py
+    │   │   ├── confirmed_state.py
+    │   │   ├── cancelled_state.py
+    │   │   └── modified_state.py
+    │   └── clients/
     │       ├── __init__.py
-    │       └── hotel_schemas.py
-    ├── requirements.txt
+    │       ├── inventory_client.py
+    │       ├── payment_client.py
+    │       ├── reservation_client.py
+    │       └── user_client.py
     └── tests/
 ```
 
