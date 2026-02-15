@@ -3,25 +3,14 @@
 ## Diagrama de Arquitectura
 
 <img width="800" height="600" alt="core" src="https://github.com/user-attachments/assets/10b019f0-bea1-4ef8-92c7-0c926e2b6bd4" />
+
 [diagrama completo](https://drive.google.com/file/d/1wRTPy4z3iuG9tzW7DHMmJKL3Li9ohRqt/view?usp=drive_link)
 
 ## Patrones Arquitectónicos Seleccionados
 
-### 1. Microservices Architecture
 
-**Decisión**: Descomponer el sistema monolítico en 6 microservicios core independientes.
 
-**Justificación Técnica**:
-- **Escalabilidad independiente**: Search Service puede escalar a 10 instancias mientras Payment Service mantiene 3
-- **Despliegues independientes**: Actualizar Payment Service sin afectar Search o Inventory
-- **Aislamiento de fallos**: Fallo en Notification Service no impacta el flujo crítico de reservas
-- **Stack tecnológico heterogéneo**: Elasticsearch para búsquedas, PostgreSQL para transacciones
-
-**Tradeoff aceptado**: Mayor complejidad operacional vs beneficios de escalabilidad y mantenibilidad
-
----
-
-### 2. Database per Service Pattern
+### 1. Database per Service Pattern
 
 **Decisión**: Cada microservicio tiene su propia base de datos, sin acceso directo entre servicios.
 
@@ -35,7 +24,7 @@
 
 ---
 
-### 3. SAGA Pattern (Orchestration-based)
+### 2. SAGA Pattern (Orchestration-based)
 
 **Decisión**: Gestionar transacciones distribuidas mediante orquestación con compensaciones.
 
@@ -51,7 +40,7 @@
 
 ---
 
-### 4. CQRS (Command Query Responsibility Segregation)
+### 3. CQRS (Command Query Responsibility Segregation)
 
 **Decisión**: Separar modelos de escritura (Commands) y lectura (Queries).
 
@@ -71,7 +60,7 @@
 
 ---
 
-### 5. Event-Driven Architecture
+### 4. Event-Driven Architecture
 
 **Decisión**: Comunicación asíncrona vía Message Broker (RabbitMQ/Kafka) para operaciones no críticas.
 
@@ -86,21 +75,9 @@
 
 ---
 
-### 6. Event Sourcing
 
-**Decisión**: Almacenar todos los eventos que modifican el estado de una reserva.
 
-**Justificación Técnica**:
-- **Compliance PCI-DSS**: Requiere audit trail completo de transacciones financieras
-- **Debugging**: Reconstruir estado exacto en cualquier momento
-- **Análisis de negocio**: ¿Cuántas reservas se cancelan después de payment failure?
-- **Rollback quirúrgico**: Revertir estados específicos sin afectar otros datos
-
-**Implementación**: Tabla `reservation_events` con event sourcing + snapshot cada 100 eventos
-
----
-
-### 7. API Gateway Pattern
+### 6. API Gateway Pattern
 
 **Decisión**: Punto de entrada único para todos los clientes (Web, Mobile, Hotel Portal, Agency Portal).
 
