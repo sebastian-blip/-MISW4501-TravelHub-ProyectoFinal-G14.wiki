@@ -1,19 +1,19 @@
-# PoC-5 Cumplimiento GDPR / LGPD (eliminación y auditoría)
+# PoC-5 Cumplimiento GDPR / LGPD (derecho al olvido en red distribuida)
 
-**Diseño del experimento de arquitectura (28 puntos)** — Según plantilla: hipótesis de diseño, componentes, patrones, tácticas, conectores, tecnología y distribución por integrante; resultados y conclusiones.
+**Diseño del experimento de arquitectura** — Hipótesis de diseño arquitectónico, componentes, patrones, tácticas, conectores, tecnología, métrica de consistencia eventual y distribución por integrante; resultados y conclusiones.
 
 ---
 
 ## Descripción objetivo
 
-Validar que la arquitectura permite cumplir el **derecho al olvido** y la **auditoría** requeridos por GDPR/LGPD (Historias A5 y requisitos de Semana 2): eliminación o anonimización de datos personales a petición del usuario y registro auditado de accesos y eliminaciones. El experimento verifica que el diseño de datos, eventos y logs soporta estos requisitos antes del desarrollo completo.
+Validar que la arquitectura permite cumplir el **derecho al olvido** y la **auditoría** requeridos por GDPR/LGPD ([Historia A5](Backlog-de-Arquitectura) – Cumplimiento GDPR y LGPD, y [requisitos de Semana 2](Semana-2)): eliminación o anonimización de datos personales a petición del usuario y registro auditado de accesos y eliminaciones. El experimento verifica que el diseño de datos, eventos y logs soporta estos requisitos antes del desarrollo completo.
 
 ---
 
-## Hipótesis
+## Hipótesis (arquitectónica)
 
-- **H1:** Con un modelo de datos y flujos definidos (eliminación/anonymización en tablas clave, eventos de auditoría, retención de logs), es posible (1) eliminar o anonimizar los datos personales de un usuario en un tiempo acotado (RTO) y (2) generar un registro de auditoría trazable (quién, qué, cuándo).
-- **H0:** Sin decisiones explícitas de diseño (tablas de auditoría, flujos de eliminación, propagación a sistemas downstream), no se cumple el derecho al olvido ni la trazabilidad en el tiempo requerido.
+- **H1:** Con un diseño explícito de **propagación distribuida** (eventos de "usuario olvidado", consumidores en modelo de lectura, analytics y reservas) y una **estrategia de integridad referencial** (anonimizar PII manteniendo reservas históricas), es posible (1) que los datos personales del usuario desaparezcan o se anonicen en **todos** los sistemas involucrados (writer, reader, analytics) en un tiempo acotado y (2) medir ese tiempo de olvido end-to-end como **métrica de consistencia eventual**.
+- **H0:** Si solo se implementa borrado/anonymización en el User Service (una sola BD relacional), no se responde al riesgo real del derecho al olvido en una arquitectura distribuida: el dato seguiría visible en lecturas desnormalizadas, reportes y réplicas, y no se valida la consistencia eventual.
 
 ---
 
@@ -21,16 +21,45 @@ Validar que la arquitectura permite cumplir el **derecho al olvido** y la **audi
 
 | Punto de sensibilidad | Historia de arquitectura asociada | Nivel de incertidumbre |
 |------------------------|-----------------------------------|-------------------------|
-| Derecho al olvido y trazabilidad de accesos | **A5** (Cumplimiento GDPR y LGPD), requisitos Semana 2 | Medio: alcance de datos y propagación a sistemas downstream |
+| Consistencia del derecho al olvido en red distribuida (reader, analytics, integridad referencial de reservas) | [Historia A5](Backlog-de-Arquitectura) (Cumplimiento GDPR y LGPD), [Semana 2](Semana-2) | Alto: propagación, tiempo de convergencia y no romper referencias históricas |
 
 ---
 
 ## Listado de componentes (Microservicios) involucrados en el experimento
 
-| Microservicio | Propósito y comportamiento esperado | Tecnología asociada |
-|---------------|--------------------------------------|---------------------|
-| User Service | Gestiona usuarios; expone flujo de eliminación/anonymización y registro de auditoría de accesos | Python/FastAPI, BD relacional |
-| Módulo de auditoría | Registra eventos de acceso a datos sensibles, eliminaciones y exportaciones (quién, qué, cuándo) | Tabla de auditoría o almacén de eventos; BD o log agregado |
+| Microservicio / componente | Propósito y comportamiento esperado | Tecnología asociada |
+|----------------------------|--------------------------------------|---------------------|
+| User Service (writer) | Origen: anonimiza/elimina PII del usuario, emite evento "UsuarioOlvidado" y registra en auditoría. No es solo CRUD en una BD: dispara la propagación. | Python/FastAPI, BD relacional |
+| Modelo de lectura (Reader / CQRS) | Consumidor: al recibir "UsuarioOlvidado", invalida o actualiza vistas desnormalizadas (búsquedas, listados) para que el usuario ya no aparezca. | Índice de búsqueda, proyecciones, BD de lectura |
+| Servicio de reservas | Consumidor: mantiene integridad referencial; anonimiza la referencia al usuario en reservas históricas (ej. user_id → anónimo o pseudónimo) sin borrar la reserva. | BD reservas, eventos |
+| Analytics / reportes | Consumidor: elimina o anonimiza datos del usuario en agregados, reportes y copias analíticas para que no quede PII en BI. | Data warehouse, pipelines, cachés de reportes |
+| Módulo de auditoría | Registra quién solicitó olvido, cuándo, y (opcional) cuándo cada consumidor completó la anonimización; permite medir tiempo end-to-end. | Tabla de auditoría, almacén de eventos |
+
+---
+
+## Métrica de validación: consistencia eventual ("tiempo hasta olvido completo")
+
+Para validar el diseño se debe **medir y reportar**:
+
+- **Tiempo hasta olvido completo (TFO):** tiempo transcurrido desde la solicitud de derecho al olvido hasta el momento en que **todos** los microservicios involucrados (User Service, Reader, Reservas, Analytics) han aplicado la anonimización/eliminación y ya no exponen PII de ese usuario.
+- **Criterio de éxito:** TFO acotado (ej. &lt; X minutos u horas según política) y verificable mediante consultas/checks en cada sistema (reader, reportes, reservas con usuario anonimizado).
+
+*(En el experimento se definirá un valor objetivo para TFO y se documentará cómo se mide en cada componente.)*
+
+### Cómo hacer el TFO medible
+
+Para que el experimento entregue un **valor numérico** (ej. “TFO = 47 s”), se propone:
+
+| Paso | Acción | Origen del dato |
+|------|--------|------------------|
+| **T0** | Registrar el instante en que se acepta la solicitud de derecho al olvido y se publica el evento (o se persiste en auditoría). | Timestamp en BD de auditoría o en el mensaje "UsuarioOlvidado" (epoch ms o ISO 8601). |
+| **Completado por consumidor** | Cada consumidor (Reader, Reservas, Analytics) registra cuándo terminó de anonimizar a ese usuario (ej. escribe en tabla de auditoría o publica evento "UsuarioOlvidadoCompletado" con `consumer_id` + `user_id` + `timestamp`). | Tabla de auditoría o cola de eventos; permite saber T1, T2, T3 por sistema. |
+| **TFO** | TFO = *max*(T1, T2, T3, …) − T0 (tiempo hasta que el **último** consumidor termina). | Consulta a auditoría o agregación de eventos de completado. |
+| **Verificación** | Opcional: script o prueba que tras TFO consulte cada sistema (reader, reservas, reportes) por ese usuario y verifique ausencia de PII; si algo sigue visible, TFO no es válido y hay que investigar. | Queries de verificación + resultado pass/fail. |
+
+Con esto el experimento puede reportar, por ejemplo: *“TFO medido: 45 s (User Service 0 s, Reader 12 s, Reservas 28 s, Analytics 45 s)”* y comparar contra un objetivo (ej. TFO &lt; 2 min).
+
+> **Incertidumbre retadora.** Medir el TFO en una red distribuida es difícil; por eso se explicitan T0, eventos de completado y la fórmula TFO = max(completados) − T0. El objetivo de la hipótesis de diseño es reducir esa incertidumbre: que el experimento **produzca una medición** y permita decidir si el diseño es aceptable o hay que ajustarlo.
 
 ---
 
@@ -38,8 +67,9 @@ Validar que la arquitectura permite cumplir el **derecho al olvido** y la **audi
 
 | Patrón | Descripción |
 |--------|-------------|
-| Auditoría explícita | Todo acceso a datos personales y toda eliminación se registran en un almacén de auditoría inmutable (timestamp, actor, recurso, resultado). |
-| Flujo de eliminación en cascada | Procedimiento definido que anonimiza/elimina en tablas clave (usuarios, reservas, pagos, logs) y propaga a copias o servicios downstream. |
+| Propagación por eventos | El User Service publica un evento "UsuarioOlvidado" (ej. en cola o bus); Reader, Reservas y Analytics lo consumen y aplican anonimización local. Permite consistencia eventual y desacoplamiento. |
+| Integridad referencial sin PII | En reservas históricas se mantiene la reserva pero se anonimiza la referencia al usuario (id anónimo o pseudónimo) para no romper claves foráneas ni borrar historial de negocio. |
+| Auditoría explícita | Registro inmutable de solicitud de olvido y, si aplica, de confirmación por consumidor; permite medir TFO y cumplimiento de la [Historia A5](Backlog-de-Arquitectura). |
 
 ---
 
@@ -49,8 +79,8 @@ Validar que la arquitectura permite cumplir el **derecho al olvido** y la **audi
 
 | Táctica | Atributo | Descripción |
 |---------|----------|-------------|
-| Registro de auditoría | Seguridad | **Detección** y **Recuperación**: tabla o log dedicado para eventos de acceso a datos sensibles y eliminaciones; retención según política GDPR/LGPD; permite análisis post-incidente y cumplimiento A5. |
-| Eliminación/anonymización en cascada | Seguridad | **Resistencia**: orden definido de anonimización/borrado en entidades relacionadas (usuario → reservas → pagos → logs) para no dejar PII residual y cumplir derecho al olvido. |
+| Registro de auditoría | Seguridad | **Detección** y **Recuperación**: tabla o log dedicado para eventos de acceso a datos sensibles y eliminaciones; retención según política GDPR/LGPD; permite análisis post-incidente y cumplimiento de la [Historia A5](Backlog-de-Arquitectura). |
+| Propagación distribuida del olvido | Seguridad | **Resistencia**: evento "UsuarioOlvidado" consumido por Reader, Reservas y Analytics; anonimización en cada uno sin dejar PII residual; integridad referencial en reservas (usuario anonimizado, reserva conservada). |
 | Credenciales y acceso a datos sensibles solo en capa autorizada | Seguridad | **Resistencia**: reducir superficie de ataque; solo los componentes que necesitan PII acceden bajo registro de auditoría. |
 | Proceso de eliminación asíncrono o acotado en tiempo | Disponibilidad | Evitar que una solicitud de derecho al olvido bloquee el sistema; ejecución en background o con timeouts para no degradar disponibilidad. |
 
@@ -60,8 +90,10 @@ Validar que la arquitectura permite cumplir el **derecho al olvido** y la **audi
 
 | Conector | Comportamiento deseado en el experimento | Tecnología asociada |
 |----------|------------------------------------------|---------------------|
-| API → User Service | Petición de derecho al olvido; respuesta con confirmación y/o ticket de auditoría | REST/HTTP |
-| User Service → BD / eventos | Escritura en tabla de auditoría en cada acceso crítico y en cada eliminación | Driver BD, cliente de mensajería si aplica |
+| API → User Service | Petición de derecho al olvido; respuesta con confirmación y/o ticket; inicio del cronómetro para TFO | REST/HTTP |
+| User Service → Bus/Cola de eventos | Publicación de evento "UsuarioOlvidado" (user_id, timestamp) para que Reader, Reservas y Analytics lo consuman | RabbitMQ, Kafka, o cola en BD |
+| User Service → Auditoría | Registro de solicitud de olvido (quién, cuándo) y, si se implementa, de confirmación por consumidor | Driver BD, log |
+| Bus → Reader / Reservas / Analytics | Consumo del evento; cada consumidor aplica anonimización y puede registrar "completado" para medir TFO | Cliente de mensajería, workers |
 
 ---
 
@@ -84,29 +116,30 @@ Validar que la arquitectura permite cumplir el **derecho al olvido** y la **audi
 
 | Integrante | Tareas a realizar | Esfuerzo estimado |
 |------------|-------------------|-------------------|
-| Sebastian Betancourth Zapata | Definir alcance de datos (tablas/entidades) y flujo de eliminación en cascada | 6 h |
-| Mayra Alejandra Pinzón Suárez | Diseñar e implementar tabla de auditoría y registro de accesos/eliminaciones | 8 h |
-| Miguel Angel Moreno Paez | Implementar endpoint de derecho al olvido y pruebas de eliminación/anonymización | 6 h |
-| Héctor López | Validación de ausencia de PII tras eliminación y revisión de trazabilidad | 4 h |
-| Juan Jose Peña Delgado | Documentar resultados (evidencias, consultas antes/después) y conclusiones | 4 h |
+| Sebastian Betancourth Zapata | Definir alcance distribuido (writer, reader, reservas, analytics) y flujo de evento "UsuarioOlvidado" + estrategia de integridad referencial en reservas | 6 h |
+| Mayra Alejandra Pinzón Suárez | Diseñar auditoría (solicitud de olvido + confirmaciones por consumidor) y soporte para medir TFO | 8 h |
+| Miguel Angel Moreno Paez | Implementar publicación del evento desde User Service y consumidores (Reader y/o Reservas/Analytics) con anonimización | 6 h |
+| Héctor López | Validar ausencia de PII en reader y reportes; verificar integridad de reservas históricas; medir y documentar TFO | 4 h |
+| Juan Jose Peña Delgado | Documentar resultados (TFO, evidencias por sistema, consultas antes/después) y conclusiones sobre consistencia eventual | 4 h |
 
 ---
 
 ## Resultados
 
-*(Espacio para documentar los resultados una vez ejecutado el experimento: evidencia de eliminación/anonymización, extractos del registro de auditoría, tiempos medidos.)*
+*(Documentar tras ejecutar el experimento.)*
 
-- Resultados de la ejecución: *pendiente de ejecución*.
-- Evidencias: capturas de registros de auditoría, consultas antes/después de eliminación.
+- **Tiempo hasta olvido completo (TFO):** valor medido desde la solicitud hasta que User Service, Reader, Reservas y Analytics han aplicado la anonimización (en segundos o minutos).
+- **Evidencias:** consultas antes/después en cada sistema (writer, reader, reportes, reservas); registro de auditoría; capturas que muestren ausencia de PII en modelo de lectura y en reportes; integridad de reservas históricas con usuario anonimizado.
 
 ---
 
 ## Conclusiones
 
-*(Espacio para redactar conclusiones tras el experimento: si el diseño cumple GDPR/LGPD en el alcance definido, si se requiere ampliar alcance o retención, ajustes recomendados.)*
+*(Redactar tras el experimento.)*
 
-- Conclusión: *pendiente de ejecución del experimento*.
+- Si el TFO medido cumple el objetivo acordado y no queda PII en reader ni analytics ni se rompe la integridad referencial de reservas, el diseño valida la hipótesis de consistencia eventual del derecho al olvido en la red distribuida.
+- Si no: identificar cuellos de botella (ej. consumidor lento, cola saturada) y proponer ajustes (timeouts, reintentos, monitoreo de TFO).
 
 ---
 
-[← Volver a Semana 4](Semana-4) | [Diseño del experimento de arquitectura](Semana-4#13-diseño-del-experimento-de-arquitectura-28-puntos)
+[← Volver a Semana 4](Semana-4) | [Semana 5 – Diseño final experimentos](Semana-5#2-diseño-final-de-los-experimentos-38-puntos)
