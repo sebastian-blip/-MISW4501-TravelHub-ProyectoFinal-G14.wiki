@@ -1,110 +1,94 @@
-# PoC-1 Búsquedas (latencia y rendimiento)
+# PoC-1 de Arquitectura: CQRS y Consistencia Eventual en Búsquedas de Hospedaje
 
-**Diseño del experimento de arquitectura (28 puntos)** — Según plantilla: hipótesis de diseño, componentes, patrones, tácticas, conectores, tecnología y distribución por integrante; resultados y conclusiones.
+## 1. Objetivo del experimento
 
----
-
-## Descripción objetivo
-
-Validar que la arquitectura de búsqueda (p. ej. CQRS, índice Elasticsearch/OpenSearch) cumple el requisito de calidad de Semana 2: **el 95% de las búsquedas de hospedaje debe responder en menos de 800 ms**. El experimento permite verificar la viabilidad técnica antes del desarrollo completo.
+Validar el impacto para el usuario de la consistencia eventual al separar los modelos de escritura (writer) y lectura (reader) mediante CQRS en la búsqueda de hospedaje. Se busca cuantificar la ventana de inconsistencia (delay de propagación) y determinar si se generan errores o experiencias negativas para el usuario final bajo carga representativa.
 
 ---
 
-## Hipótesis
+## 2. Hipótesis
 
-- **H1:** Con un índice de búsqueda (Elasticsearch/OpenSearch) y consultas acotadas (filtros, paginación), el percentil 95 de latencia de búsqueda es ≤ 800 ms bajo carga representativa (N consultas concurrentes).
-- **H0:** Sin las decisiones de arquitectura (CQRS, índice dedicado), la latencia supera 800 ms en el P95 bajo la misma carga.
+**H1 (aceptación):**  
+La latencia de propagación del evento de reserva (del Writer al Read Model) es suficientemente baja , por lo que un usuario no experimenta problemas de inconsistencia (por ejemplo: ver disponibilidad cuando ya no existe, intentar reservar y fallar, etc.).
 
----
-
-## Hipótesis de diseño
-
-| Punto de sensibilidad | Historia de arquitectura asociada | Nivel de incertidumbre |
-|------------------------|-----------------------------------|-------------------------|
-| Latencia P95 de búsquedas de hospedaje | **A1** (Tiempo de respuesta en búsquedas &lt;800 ms), requisitos Semana 2 | Medio: depende del volumen de datos y carga concurrente |
+**H0 (rechazo):**  
+La latencia y ventana de inconsistencia generada por CQRS permite a usuarios ver o intentar operaciones sobre datos desactualizados, generando errores o una mala experiencia.
 
 ---
 
-## Listado de componentes (Microservicios) involucrados en el experimento
+## 3. Diseño del experimento
 
-| Microservicio | Propósito y comportamiento esperado | Tecnología asociada |
-|---------------|--------------------------------------|---------------------|
-| Search Service | Expone API de búsqueda; consulta índice dedicado; responde en &lt;800 ms P95 bajo carga definida | Python/FastAPI, Elasticsearch u OpenSearch |
-| Repositorio de índice | Almacena hoteles, room types, inventario indexados para consultas rápidas | Elasticsearch / OpenSearch |
+### Componentes involucrados
 
----
+| Componente       | Rol                                                                             | Tecnología           |
+|------------------|---------------------------------------------------------------------------------|----------------------|
+| Writer Service   | Procesa comandos de reserva/actualización (inserta o elimina disponibilidad)    | Python/FastAPI, DB   |
+| Bus de eventos   | Propaga los cambios hacia el modelo de lectura                                  | Kafka, RabbitMQ      |
+| Read Model       | Expone la API de búsqueda de hospedajes, responde únicamente a consultas de lectura | Postgresql |
+| Search Service   | API para los usuarios finales/funcional de búsqueda                             | Python/FastAPI       |
 
-## Patrones de arquitectura asociados al experimento
+### Escenario experimental
 
-| Patrón | Descripción |
-|--------|-------------|
-| CQRS | Separación lectura/escritura: las búsquedas leen de un índice optimizado (read model) en lugar de consultar directamente el modelo transaccional; permite cumplir latencia &lt;800 ms en lecturas. |
+1. Usuario A realiza una reserva (&rarr; Writer Service, se dispara evento de "Reserva Exitosa").
+2. Captura el timestamp de este evento.
+3. Usuario B (inmediatamente, o a intervalos muy cortos) consulta disponibilidad desde el Search Service (que consume del Read Model).
+4. Capturar:
+   - ¿Todavía aparece la opción disponible para Usuario B?
+   - ¿Cuánto tiempo tardó el modelo de lectura (Read Model) en actualizarse?
+   - ¿Qué porcentaje de las pruebas presenta inconsistencia observable?
+   - ¿Genera errores y cómo afecta la experiencia de usuario?
+5. Ejecutar este flujo bajo cargas crecientes y en ráfaga (simulación concurrente).
+6. Mide latencia de propagación del Writer al Read Model.
 
----
+### Métricas a recolectar
 
-## Tácticas de arquitectura asociadas al experimento
-
-*(Las tácticas favorecen los atributos de calidad **Disponibilidad** y **Seguridad**; en este experimento se enfatiza Disponibilidad para que el servicio de búsqueda siga respondiendo bajo carga.)*
-
-| Táctica | Atributo | Descripción |
-|---------|----------|-------------|
-| Índice dedicado para búsquedas | Disponibilidad | Evita saturación del modelo transaccional; lecturas en índice optimizado mantienen tiempos de respuesta estables y previenen degradación del servicio. |
-| Caché de resultados (opcional) | Disponibilidad | Reduce carga en el índice y latencia en consultas repetidas; contribuye a estabilidad y a cumplir &lt;800 ms P95. |
-| Timeouts y límites de consulta | Disponibilidad | Evita que consultas pesadas monopolice recursos; favorece detección de fallas y recuperación (no propagar bloqueos). |
-
----
-
-## Listado de conectores involucrados en el experimento
-
-| Conector | Comportamiento deseado en el experimento | Tecnología asociada |
-|----------|------------------------------------------|---------------------|
-| Search Service → Índice | Consultas con timeouts acotados; paginación y límites para no saturar | HTTP/REST, cliente Elasticsearch/OpenSearch |
-| Carga → Search Service | Tráfico simulado con mix de consultas (ubicación, fechas, filtros) para medir P95 | k6, Artillery o similar |
+- **Latencia de propagación:** Tiempo entre el evento de escritura y su reflejo en el modelo de lectura.
+- **Tasa de inconsistencia observable:** % de veces que Usuario B ve datos desactualizados inmediatamente después de la operación.
+- **Ventana temporal de inconsistencia:** Tiempo promedio y máximo de “ventana” inconsistente.
+- **Errores usuario:** Cuántas veces un usuario intenta reservar algo mostrado (pero en realidad ya no está disponible).
 
 ---
 
-## Tecnología asociada con el experimento (desarrollo, infraestructura, almacenamiento)
+## 4. Tácticas y patrones
 
-| Tecnología asociada con el experimento | Justificación |
-|----------------------------------------|---------------|
-| Lenguajes de programación | Python: alineado con el stack de TravelHub (travelhub-core). |
-| Plataforma de despliegue | Contenedores (Docker) en entorno aislado; opcionalmente AWS/cloud para el experimento. |
-| Bases de datos / almacenamiento | Elasticsearch u OpenSearch: índice de búsqueda para cumplir latencia &lt;800 ms. |
-| Herramientas de análisis | k6 o Artillery: pruebas de carga; métricas de latencia P50/P95/P99 y throughput. |
-| Librerías | Cliente Elasticsearch/OpenSearch (ej. elasticsearch-py), cliente HTTP para el servicio. |
-| Frameworks de desarrollo | FastAPI para el Search Service; permite exponer API REST y medir latencia de extremo a extremo. |
+| Táctica/Patrón    | Objetivo              | Riesgo Validado                    |
+|-------------------|----------------------|-------------------------------------|
+| CQRS              | Escalabilidad/Desacople | ¿Hasta qué punto impacta la consistencia eventual la experiencia? |
+| Eventual Consistency | Escalabilidad        | “Lag” ¿es manejable o produce problemas reales en producción?     |
 
 ---
 
-## Distribución de actividades por integrante
+## 5. Herramientas y Tecnologías
 
-*(Integrantes según [Equipo de Trabajo](Home#equipo-de-trabajo) en el Home de la wiki.)*
+- **Orquestador de pruebas/concurrencia:** Python Locust, k6, custom scripts.
+- **Instrumentación:** logs/timestamp en servicios, correlación con IDs.
+- **Monitoreo:** Dashboards de latencia (Prometheus, Grafana).
+- **Persistencia y bus:** PostgreSQL (modelo de lectura) + RabbitMQ/Kafka (bus de eventos).
 
-| Integrante | Tareas a realizar | Esfuerzo estimado |
-|------------|-------------------|-------------------|
-| Sebastian Betancourth Zapata | Preparar entorno (contenedores, índice con datos de prueba) | 6 h |
-| Mayra Alejandra Pinzón Suárez | Implementar/ajustar Search Service y consultas al índice | 8 h |
-| Miguel Angel Moreno Paez | Definir escenarios de carga (k6/Artillery) y ejecutar pruebas | 6 h |
-| Héctor López | Apoyo en implementación y validación de métricas (P50/P95/P99) | 4 h |
-| Juan Jose Peña Delgado | Documentar resultados (métricas, gráficas) y conclusiones | 4 h |
 
 ---
 
-## Resultados
+## 6. Distribución de tareas
 
-*(Espacio para documentar los resultados una vez ejecutado el experimento: gráficas de latencia, tablas P50/P95/P99, throughput observado.)*
-
-- Resultados de la ejecución: *pendiente de ejecución*.
-- Evidencias: capturas o export de la herramienta de carga y del monitoreo.
+| Integrante                 | Tareas                                    | Esfuerzo estimado |
+|----------------------------|-------------------------------------------|-------------------|
+| Sebastián B. Zapata        | Orquestar entorno, instrumentar Writer/Read Model, scripts de monitoreo | 6 h               |
+| Mayra Alejandra Pinzón     | Implementar Search Service, medición de métricas de consistencia         | 8 h               |
+| Miguel Angel Moreno        | Diseñar y ejecutar pruebas concurrentes                              | 6 h               |
+| Héctor López               | Validación de datos, análisis de logs                                 | 4 h               |
+| Juan Jose Peña Delgado     | Documentar resultados y elaborar conclusiones                        | 4 h               |
 
 ---
 
-## Conclusiones
+## 7. Resultados (pendiente de ejecución)
 
-*(Espacio para redactar conclusiones tras el experimento: si se acepta o rechaza la hipótesis, si el diseño (CQRS, índice de búsqueda) es viable para cumplir &lt;800 ms P95, riesgos o ajustes recomendados.)*
+(Espacio para llenar tras la ejecución: incluir tablas, ventanas de inconsistencia, métricas y evidencias —capturas/logs— de las pruebas.)
 
-- Conclusión: *pendiente de ejecución del experimento*.
+---
 
+## 8. Conclusiones (pendiente)
+
+(Espacio para determinar si la arquitectura CQRS cumple, condiciones de riesgo aceptable o mitigaciones requeridas.)
 ---
 
 [← Volver a Semana 4](Semana-4) | [Diseño del experimento de arquitectura](Semana-4#13-diseño-del-experimento-de-arquitectura-28-puntos)
