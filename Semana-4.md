@@ -38,7 +38,7 @@ Hipótesis, setup, métricas, resultados y conclusiones del experimento.
 
 | Elemento | Contenido | Enlace |
 |----------|------------|-------|
-| PoC-1 Búsquedas (latencia y rendimiento)  | Descripcion objetivo | [Ver detalle](Experimento-busquedas)|
+|PoC-1 de Arquitectura: CQRS y Consistencia Eventual en Búsquedas de Hospedaje | Descripcion objetivo | [Ver detalle](Experimento-busquedas)|
 | PoC-5 Cumplimiento GDPR / LGPD (eliminación y auditoría) |Descripción objetivo  | [Ver detalle](Experimento-derecho-olvido)|
 
 
