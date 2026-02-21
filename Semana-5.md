@@ -10,68 +10,100 @@ Realizar la entrega de la semana de acuerdo a las indicaciones del video y tenie
 
 | # | Criterio | Puntos |
 |---|----------|--------|
-| 1 | Hoja de trabajo con modelos de arquitectura, patrones detallados y experimento | **78** |
-| 2 | Refinamiento estrategia de pruebas | **2** |
-| 3 | Plan de trabajo y tablero | **10** |
-| 4 | Video con evidencias | **10** |
+| 1 | Documento de arquitectura refinado y detallado (vista funcional, despliegue, información, patrones) | **40** |
+| 2 | Diseño final de los experimentos (propósito, respuesta esperada, interpretación, tecnologías, esfuerzos) | **38** |
+| 3 | Documento versión 3 de la estrategia de pruebas | **2** |
+| 4 | Plan de trabajo y tablero actualizados | **10** |
+| 5 | Video con evidencias | **10** |
 
 ---
 
-## 1. Hoja de trabajo: modelos de arquitectura, patrones detallados y experimento (78 puntos)
+## 1. Documento de arquitectura refinado y detallado (40 puntos)
 
-### 1.1. Modelos de arquitectura / Patrones de diseño (20 puntos / 30 puntos)
+### 1.1. Vista funcional (10 puntos)
 
-Incluir diagramas y decisiones de arquitectura (ej. vistas C4, componentes, despliegue).
+Se incluye la vista funcional con los **modelos de componentes**, **flujo de control** y **conectores** con responsabilidades definidas.
 
 | Elemento | Contenido / Enlace |
 |----------|--------------------|
 | Vista funcional | [Link acceso](Vista-Funcional-TravelHub) |
-| Vista de información | [Link acceso](vista-información) |
+
+---
+
+### 1.2. Vista de despliegue (10 puntos)
+
+Se incluye la vista de despliegue con los **modelos de componentes** y **asignación de componentes y conectores a nodos de ejecución**.
+
+| Elemento | Contenido / Enlace |
+|----------|--------------------|
 | Vista de despliegue | [Link acceso](vista-despliegue) |
 
 ---
 
+### 1.3. Vista de información (10 puntos)
 
-### 1.3. Diseño del experimento de arquitectura (28 puntos)
+Se incluye la vista de información con los **modelos de datos**, **flujos de control**, **estructuras de datos** y **estrategia de replicación**.
 
-Hipótesis, setup, métricas, resultados y conclusiones del experimento.
-
-| Elemento | Contenido | Enlace |
-|----------|------------|-------|
-| PoC-1 Búsquedas (latencia y rendimiento)  | Descripcion objetivo | [Ver detalle](Experimento-busquedas)|
-| PoC-5 Cumplimiento GDPR / LGPD (eliminación y auditoría) |Descripción objetivo  | [Ver detalle](Experimento-derecho-olvido)|
-
+| Elemento | Contenido / Enlace |
+|----------|--------------------|
+| Vista de información | [Link acceso](vista-información) |
 
 ---
 
-## 2. Refinamiento estrategia de pruebas (2 puntos)
+### 1.4. Patrones de diseño detallado (10 puntos)
 
-* Se agrega al documento un TNT que apunta a las pruebas de internacionalización. 
-* Se actualizan los diagramas de arquitectura de acuerdo a las últimas modificaciones realizadas. 
+Se incluyen los **patrones de diseño detallado** con el **razonamiento para la selección** de dichos patrones y su **relación con los ASRs** del proyecto.
 
-[Refinamiento estrategia de pruebas](https://drive.google.com/file/d/1-liPwp4v5Ldvt4dav2msdLmpDg_yhk53/view?usp=sharing)
+| Elemento | Contenido / Enlace |
+|----------|--------------------|
+| Patrones (Core, integraciones, soporte, componentes) | [Vista funcional](Vista-Funcional-TravelHub), [Core](Core‐diagrama), [integraciones](integraciones), [microservicio soporte](microservicio-soporte), [componentes generales](componentes-generales) |
 
 ---
 
-## 3. Plan de trabajo y tablero (10 puntos)
+## 2. Diseño final de los experimentos (38 puntos)
 
-### 3.1. Actualización del plan de trabajo y tablero (10 puntos)
+Se incluye el **diseño final** de los experimentos con la siguiente información sobre **cada uno**: propósito, respuesta esperada, interpretación de los resultados, tecnologías y esfuerzos asociados.
+
+| Experimento | Enlace |
+|-------------|--------|
+| PoC-1 Búsquedas (latencia y rendimiento) | [Ver detalle](Experimento-busquedas) |
+| PoC-5 Cumplimiento GDPR / LGPD (eliminación y auditoría) | [Ver detalle](Experimento-derecho-olvido) |
+
+---
+
+## 3. Estrategia de pruebas versión 3 (2 puntos)
+
+Se incluye el documento con la **versión 3** de la estrategia de pruebas.
+
+*(Enlace al documento actualizado)*
+
+---
+
+## 4. Plan de trabajo y tablero (10 puntos)
+
+Se evidencia **actualización del plan de trabajo y tablero** en la plataforma seleccionada por el equipo (Azure DevOps, Jira, GitHub Projects, u otra).
 
 - **Plan de trabajo (EDT u otro):** [EDT Actualizado - Semana 5](https://docs.google.com/document/d/1PDwwSuhd6lkw-RL5pbLOHuhtDl5aLUuf/edit?usp=sharing&ouid=103348732838377989059&rtpof=true&sd=true).
 - **Tablero de actividades:** [Tablero actualizado Semana 5](https://github.com/users/sebastian-blip/projects/10)
 
 ---
 
-## 4. Video con evidencias (10 puntos)
+## 5. Video con evidencias (10 puntos)
+
+Se entrega **video con evidencias**.
+
+*(Enlace Voicethread o similar)*
 
 ---
 
 ## Checklist de entrega
 
-- [ ] Hoja de trabajo con modelos de arquitectura (20 pts)
-- [ ] Diseño detallado de arquitectura / patrones (30 pts)
-- [ ] Diseño del experimento de arquitectura (28 pts)
-- [ ] Refinamiento estrategia de pruebas (2 pts)
+- [ ] Vista funcional: componentes, flujo de control, conectores, responsabilidades (10 pts)
+- [ ] Vista de despliegue: componentes y asignación a nodos (10 pts)
+- [ ] Vista de información: modelos de datos, flujos, estructuras, replicación (10 pts)
+- [ ] Patrones de diseño detallado: razonamiento y relación con ASRs (10 pts)
+- [ ] Diseño final experimentos: propósito, respuesta esperada, interpretación, tecnologías, esfuerzos (38 pts)
+- [ ] Estrategia de pruebas versión 3 (2 pts)
 - [ ] Plan de trabajo y tablero actualizados (10 pts)
 - [ ] Video con evidencias (10 pts)
 
