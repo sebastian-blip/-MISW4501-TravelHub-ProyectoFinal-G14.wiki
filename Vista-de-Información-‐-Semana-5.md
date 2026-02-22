@@ -541,7 +541,7 @@ erDiagram
 
 Detalle de las entidades por módulo, con descripción de cada tabla y diagramas Mermaid que ilustran las relaciones dentro de cada ámbito: catálogo y geografía, gestión de usuarios y autenticación, hoteles y propiedades, habitaciones e inventario, reservas y carritos, pagos y transacciones, notificaciones y comunicaciones, configuración del sistema, búsqueda y analytics, e integración PMS.
 
-
+[Glosario de Entidades](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Glosario-de-Entidades-%E2%80%90-Semana-5)
 
 ---
 
