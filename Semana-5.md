@@ -46,7 +46,7 @@ Se incluye la vista de información con los **modelos de datos**, **flujos de co
 
 | Elemento | Contenido / Enlace |
 |----------|--------------------|
-| Vista de información | [Link acceso](vista-información) |
+| Vista de información | [Link acceso](Vista-de-Información-‐-Semana-5) |
 
 ---
 
