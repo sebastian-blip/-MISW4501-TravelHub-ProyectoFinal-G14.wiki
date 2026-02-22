@@ -50,16 +50,6 @@ Se incluye la vista de información con los **modelos de datos**, **flujos de co
 
 ---
 
-### 1.4. Patrones de diseño detallado (10 puntos)
-
-Se incluyen los **patrones de diseño detallado** con el **razonamiento para la selección** de dichos patrones y su **relación con los ASRs** del proyecto.
-
-| Elemento | Contenido / Enlace |
-|----------|--------------------|
-| Patrones (Core, integraciones, soporte, componentes) | [Vista funcional](Vista-Funcional-TravelHub), [Core](Core‐diagrama), [integraciones](integraciones), [microservicio soporte](microservicio-soporte), [componentes generales](componentes-generales) |
-
----
-
 ## 2. Diseño final de los experimentos (38 puntos)
 
 Se incluye el **diseño final** de los experimentos con la siguiente información sobre **cada uno**: propósito, respuesta esperada, interpretación de los resultados, tecnologías y esfuerzos asociados.
