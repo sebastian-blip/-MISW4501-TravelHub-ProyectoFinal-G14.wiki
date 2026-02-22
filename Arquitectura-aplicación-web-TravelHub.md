@@ -49,6 +49,8 @@ Dado que la intenacionalización es parte de la visión arquitectónica del nuev
 
 La autenticación y autorización se concentran en el Session & Security Management Module, desacoplado de la UI y de la lógica de negocio, lo que permite control centralizado de credenciales, validación de sesión y renovación de tokens, dando mayor fuerza e impacto al ASR de Seguridad. 
 
+## Patrones de diseño aplicados
+
 |Patrón de Diseño | Aplicación en el Sistema | ASRs asociados
 |-- | -- | --|
 Front Controller Pattern | Aplicado mediante la división de la aplicación en módulos independientes (Routing, Presentation, Application, Session, State y API Client), donde cada módulo tiene responsabilidades específicas claramente definidas. |  Mantenibilidad, Escalabilidad.
