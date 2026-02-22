@@ -4,9 +4,9 @@ La capa de presentación de TravelHub incluye los clientes que consumen el API G
 
 | Diagrama | Enlace |
 |----------|--------|
-| Capa web | [Ver diagrama](Arquitectura-capa-web-TravelHub)|
+| Capa web | [Ver diagrama](Arquitectura-de-la-aplicación-web-TravelHub)|
 | Capa móvil | [Ver diagrama](Arquitectura-de-la-aplicación-móvil-TravelHub) |
 
 ---
 
-[← Vista funcional](Vista-Funcional-TravelHub) | [Semana 5](Semana-5)
+[← Vista funcional](Vista-Funcional-TravelHub) | [Semana 4](Semana-4)
