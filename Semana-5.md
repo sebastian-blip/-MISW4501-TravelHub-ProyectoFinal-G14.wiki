@@ -83,7 +83,7 @@ Se incluye el documento con la **versión 3** de la estrategia de pruebas.
 
 Se evidencia **actualización del plan de trabajo y tablero** en la plataforma seleccionada por el equipo (Azure DevOps, Jira, GitHub Projects, u otra).
 
-- **Plan de trabajo (EDT u otro):** [EDT Actualizado - Semana 5](https://docs.google.com/document/d/1PDwwSuhd6lkw-RL5pbLOHuhtDl5aLUuf/edit?usp=sharing&ouid=103348732838377989059&rtpof=true&sd=true).
+- **Plan de trabajo (EDT u otro):** [EDT Actualizado - Semana 5](https://docs.google.com/document/d/1peRxRxuNbilakKLSZQisAem_WQo-TN_f/edit?usp=sharing&ouid=110940871958111483412&rtpof=true&sd=true).
 - **Tablero de actividades:** [Tablero actualizado Semana 5](https://github.com/users/sebastian-blip/projects/10)
 
 ---
