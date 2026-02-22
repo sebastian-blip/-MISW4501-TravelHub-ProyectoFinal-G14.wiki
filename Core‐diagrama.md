@@ -2,38 +2,94 @@
 
 ## Diagrama de Arquitectura
 
+<img width="1243" height="651" alt="fainal drawio" src="https://github.com/user-attachments/assets/6425f205-c3de-4a2a-bcf1-436e7f60aa60" />
 
-<img width="800" height="600" alt="componentescore drawio" src="https://github.com/user-attachments/assets/424ce26a-15c0-420d-9943-f5a27d9f7503" />
 
-[Diagrama completo](https://drive.google.com/file/d/1Pl9_Zq7I12SrJYNpvIj0tlagUbPXAlWl/view?usp=sharing)
+
+
+
+### Maquina de estados.
+
+
+<img width="512" height="442" alt="maquina drawio" src="https://github.com/user-attachments/assets/26c36eae-0f0c-4470-817d-b57e775d1fad" />
+
+<img width="999" height="931" alt="maquina2 drawio" src="https://github.com/user-attachments/assets/87b852df-5b79-4558-919c-4ec1ee659de3" />
+
+
+Se determina el manejo diferenciado entre máquina de estados y consultas directas basándose en la naturaleza de las operaciones. Las consultas de inventarios y hoteles desde la capa de presentación van directamente a los servicios sin pasar por la máquina de estados, ya que esta información es predominantemente fija (descripciones, amenidades, ubicaciones, políticas) y no requiere coordinación entre múltiples servicios ni validaciones complejas, permitiendo tiempos de respuesta óptimos para las operaciones de solo lectura que representan el 85% del tráfico total. Por otro lado, toda acción transaccional que requiere verificación previa de inventario, procesamiento de pagos y creación de reservaciones debe pasar obligatoriamente por las etapas definidas en la máquina de estados, ya que estas operaciones necesitan coordinar múltiples servicios en secuencia específica (validar disponibilidad en inventario, retener habitación temporalmente, procesar pago, confirmar reservación), garantizar consistencia transaccional mediante rollbacks automáticos ante fallos en cualquier etapa, y mantener trazabilidad completa para cumplimiento regulatorio (PCI-DSS). Esta separación evita que consultas simples de información estática sufran el overhead de orquestación innecesaria, mientras asegura que operaciones críticas que modifican el estado del sistema (crear, modificar, cancelar reservas) pasen por un flujo controlado que garantiza integridad de datos y manejo adecuado de errores.
+
+## Ejemplos de Operaciones
+
+| **Flujo Directo (sin State Machine)** | **Flujo vía State Machine** |
+|----------------------------------------|-----------------------------|
+| **GET /hotels** | **POST /reservations** |
+| Consultar listado de hoteles disponibles | Crear nueva reservación |
+| API → Handler → Hotel Service → Repository → DB | API → Handler → **State Machine** → User/Inventory/Payment/Reservation Services |
+| Retorna: Lista de hoteles con información estática | Ejecuta: User State → Query State → Create State → Payment State → Confirmed State |
+| Tiempo: ~200-300ms | Tiempo: ~2-3s |
+| | |
+| **GET /hotels/{id}** | **PUT /reservations/{id}** |
+| Ver detalles de un hotel específico | Modificar reservación existente |
+| API → Handler → Hotel Service → Repository → DB | API → Handler → **State Machine** → Inventory/Reservation Services |
+| Retorna: Nombre, ubicación, amenidades, fotos, políticas | Ejecuta: Query State → Modified State → Confirmed State |
+| Tiempo: ~150-250ms | Tiempo: ~1.5-2s |
+| | |
+| **GET /inventory?hotel_id=123&dates=...** | **DELETE /reservations/{id}** |
+| Consultar disponibilidad de habitaciones | Cancelar reservación |
+| API → Handler → Inventory Service → Repository → DB | API → Handler → **State Machine** → Payment/Inventory/Reservation Services |
+| Retorna: Habitaciones disponibles, precios, restricciones | Ejecuta: Cancelled State (procesa reembolso, libera inventario) |
+| Tiempo: ~300-400ms | Tiempo: ~1-2s |
 
 ---
 
 
+# Patrones Arquitectónicos Seleccionados - TravelHub
 
-## Patrones Arquitectónicos Seleccionados
+## 1. State Pattern con Orquestación de Servicios
 
-### 1. SAGA Pattern (Orchestration-based)
+**Decisión**: Implementar máquina de estados que orquesta llamadas a microservicios según el estado actual.
 
-**Decisión**: Gestionar transacciones distribuidas mediante orquestación con compensaciones.
+### Justificación Técnica
 
-**Justificación Técnica**:
-- **Problema**: Crear reserva requiere coordinación de 3+ servicios (Reservation, Inventory, Payment)
-- **Solución**: Reservation Service actúa como orquestador
-- **Flujo normal**: Create Reservation → Hold Inventory → Process Payment → Confirm All
-- **Flujo compensatorio**: Payment Fails → Release Inventory → Cancel Reservation
+- **Problema**: El flujo de reserva requiere coordinar múltiples servicios (User, Search, Inventory, Hotel, Reservation, Payment) en secuencia específica
+- **Solución**: State Machine con contexto compartido que orquesta servicios
 
-**Alternativa descartada**: Two-Phase Commit (2PC) - rechazada por bloqueos distribuidos y bajo rendimiento
+### Arquitectura
 
-**Beneficio clave**: Consistencia eventual sin bloqueos, mejor performance que transacciones distribuidas tradicionales
+- **User State** → Valida usuario vía User Service
+- **Query State** → Consulta Search, Inventory, Hotel, Reservation Services en paralelo
+- **Create State** → Crea reserva vía Reservation Service
+- **Payment State** → Procesa pago vía Payment Service
+- **Confirmed/Cancelled States** → Estados finales
+
+### Flujo de datos
+
+```
+Context (ReservationContext)
+├─ user (desde User State)
+├─ selected_hotel (desde Query State) 
+├─ reservation (desde Create State)
+└─ payment_result (desde Payment State)
+```
+
+### Beneficios clave
+
+- **No re-consultas**: Context acumula información, evita llamadas redundantes
+- **Transiciones explícitas**: Cada estado define qué servicios invocar
+- **Desacoplamiento**: Servicios independientes, orquestados por la máquina de estados
+- **Trazabilidad**: Historial completo de transiciones para auditoría
+
+### Alternativa descartada
+
+SAGA Pattern tradicional - innecesariamente complejo para flujo lineal
 
 ---
 
-### 2. CQRS (Command Query Responsibility Segregation)
+## 2. CQRS (Command Query Responsibility Segregation)
 
 **Decisión**: Separar modelos de escritura (Commands) y lectura (Queries).
 
-**Justificación Técnica**:
+### Justificación Técnica
 
 **Write Model**:
 - Reservation Service → PostgreSQL (ACID transactions)
@@ -43,66 +99,157 @@
 - Search Service → Elasticsearch (optimizado para queries complejas)
 - Cache Layer → Redis (consultas frecuentes)
 
+### Integración con State Machine
+
+- **Query State** consulta Read Model (Elasticsearch/Redis) para búsquedas rápidas
+- **Create/Payment States** escriben en Write Model (PostgreSQL) para consistencia
+
 **Sincronización**: Write Model publica eventos → Read Model se actualiza asíncronamente
 
-**Beneficio medible**: Búsquedas <800ms (vs 3-5s actuales) usando índices especializados
+### Beneficio medible
+
+Búsquedas <800ms (vs 3-5s actuales) usando índices especializados
 
 ---
 
-### 3. Event-Driven Architecture
+## 3. Event-Driven Architecture
 
-**Decisión**: Comunicación asíncrona vía Message Broker (RabbitMQ/Kafka) para operaciones no críticas.
+**Decisión**: Comunicación asíncrona vía Message Broker para operaciones no críticas.
 
-**Justificación Técnica**:
+### Justificación Técnica
+
 - **Desacoplamiento temporal**: Notification Service puede estar caído sin bloquear reservas
 - **Escalabilidad**: Procesar eventos en paralelo (múltiples consumers)
 - **Auditabilidad**: Event log completo para compliance (PCI-DSS requirement)
-- **Resiliencia**: Retry automático con Dead Letter Queue
 
-**Eventos principales**:
-- `ReservationCreated`, `PaymentProcessed`, `InventoryUpdated`, `BookingConfirmed`
+### Integración con State Machine
 
----
+Cada transición de estado publica evento:
+- `user → query`: Publica `UserValidated`
+- `query → create`: Publica `HotelSelected`
+- `create → payment`: Publica `ReservationCreated`
+- `payment → confirmed`: Publica `PaymentProcessed`
 
-### 4. API Gateway Pattern
+### Eventos principales
 
-**Decisión**: Punto de entrada único para todos los clientes (Web, Mobile, Hotel Portal, Agency Portal).
+`UserValidated`, `HotelSelected`, `ReservationCreated`, `PaymentProcessed`, `BookingConfirmed`, `BookingCancelled`
 
-**Justificación Técnica**:
-- **Routing centralizado**: `/api/search` → Search Service, `/api/reservations` → Reservation Service
-- **Cross-cutting concerns**: Authentication, Rate Limiting, Logging en un solo punto
-- **Response aggregation**: Combinar datos de Hotel + Inventory + Reviews en un solo response
-- **Seguridad centralizada**: Un único punto para aplicar políticas de seguridad y validación
+### Beneficio
 
-**Tecnología**: Kong/AWS API Gateway
+Observabilidad completa del flujo sin acoplar servicios
 
 ---
 
-### 5. State Pattern (Behavioral Design Pattern)
+## 4. API Gateway Pattern
 
-**Decisión**: Implementar máquina de estados para gestionar el ciclo de vida de las reservas.
+**Decisión**: Punto de entrada único para todos los clientes.
 
-**Justificación Técnica**:
-- **Problema**: Una reserva puede estar en múltiples estados (SEARCHING, CART_CREATED, PAYMENT_PENDING, CONFIRMED, etc.) con transiciones complejas
-- **Solución**: Cada estado es un objeto independiente que define comportamiento y transiciones válidas
-- **Estados implementados**:
-  - `SEARCHING` → Usuario buscando propiedades
-  - `CART_CREATED` → Carrito temporal (hold 15 minutos)
-  - `INVENTORY_CHECKED` → Disponibilidad verificada
-  - `PAYMENT_PENDING` → Esperando procesamiento de pago
-  - `PAYMENT_PROCESSING` → Pago en proceso
-  - `CONFIRMED` → Reserva confirmada exitosamente
-  - `CANCELLED` → Reserva cancelada
-  - `MODIFIED` → Reserva modificada
+### Justificación Técnica
 
-**Beneficios**:
-- **Validación de transiciones**: Previene cambios de estado inválidos (ej: de CANCELLED a CONFIRMED)
-- **Código mantenible**: Agregar nuevo estado no afecta estados existentes
-- **Trazabilidad**: Cada cambio de estado se registra para auditoría
-- **Business rules centralizadas**: Lógica de negocio encapsulada en cada estado
+- **Routing**: `/api/reservations/state-machine` → Inicia flujo de máquina de estados
+- **Cross-cutting concerns**: Authentication, Rate Limiting, Logging
+- **Response aggregation**: Retorna estado actual + contexto acumulado
+
+### Flujo típico
+
+```
+Client → API Gateway → State Machine Service
+                           ├─ User Service
+                           ├─ Search Service
+                           ├─ Inventory Service
+                           ├─ Hotel Service
+                           ├─ Reservation Service
+                           └─ Payment Service
+```
+
+
+## 5. Context Object Pattern
+
+**Decisión**: Objeto compartido (ReservationContext) que viaja entre estados acumulando información.
+
+### Justificación Técnica
+
+- **Problema**: Sin contexto compartido, cada estado debe re-consultar servicios
+- **Solución**: Context Object que persiste datos entre transiciones
+
+### Estructura
+
+```python
+ReservationContext:
+  ├─ user (User State)
+  ├─ search_criteria (Query State)
+  ├─ selected_hotel (Query State)
+  ├─ selected_room (Query State)
+  ├─ reservation (Create State)
+  └─ payment_result (Payment State)
+```
+
+### Beneficios
+
+- **Performance**: Elimina consultas redundantes
+- **Consistencia**: Mismos datos a través de todo el flujo
+- **Simplicidad**: Estados no necesitan conocer estados anteriores
+
+### Alternativa descartada
+
+Base de datos compartida - introduce acoplamiento y latencia
+
+---
+
+## Cambios Principales vs Propuesta Original
+
+| Aspecto | Original | Actualizado |
+|---------|----------|-------------|
+| **Orquestación** | SAGA Pattern separado | State Machine orquesta directamente |
+| **Coordinación** | Reservation Service orquesta | State Machine Service orquesta |
+| **Compensaciones** | Flujo compensatorio SAGA | Transiciones a Cancelled State |
+| **Contexto** | Implícito en SAGA | Explícito en ReservationContext |
+| **Servicios** | Llamadas punto-a-punto | Orquestadas por estado actual |
+
+---
+
+## Matriz de Decisión: Patrones vs Atributos de Calidad
+
+| Patrón | Performance | Scalability | Availability | Security | Modifiability |
+|--------|-------------|-------------|--------------|----------|---------------|
+| State Pattern + Orquestación | ✓✓✓ | ✓✓ | ✓✓✓ | ✓✓ | ✓✓✓ |
+| CQRS | ✓✓✓ | ✓✓✓ | ✓✓ | ✓ | ✓✓ |
+| Event-Driven | ✓✓ | ✓✓✓ | ✓✓✓ | ✓✓ | ✓✓✓ |
+| API Gateway | ✓✓ | ✓✓✓ | ✓✓ | ✓✓✓ | ✓✓ |
+| Context Object | ✓✓✓ | ✓✓ | ✓✓ | ✓✓ | ✓✓✓ |
+
+**Leyenda**: ✓ = Bajo impacto, ✓✓ = Impacto medio, ✓✓✓ = Alto impacto
+
+---
+
+## Escenarios de Calidad Soportados
+
+### Performance
+- **Escenario**: Usuario busca hoteles en Bogotá para próximo fin de semana
+- **Estímulo**: Búsqueda con 5 filtros (ubicación, fechas, precio, amenidades, rating)
+- **Respuesta**: Query State consulta Search Service (Elasticsearch) y retorna resultados
+- **Medida**: <800ms para 100+ resultados
+- **Patrón aplicado**: CQRS (Read Model optimizado)
+
+### Availability
+- **Escenario**: Payment Service está caído durante creación de reserva
+- **Estímulo**: Usuario intenta confirmar reserva
+- **Respuesta**: State Machine detecta falla, ejecuta transición a Cancelled State, libera recursos
+- **Medida**: Sistema sigue disponible, usuario recibe notificación clara
+- **Patrón aplicado**: State Pattern (transiciones de compensación)
+
+### Modifiability
+- **Escenario**: Agregar nuevo estado "PENDING_APPROVAL" para reservas corporativas
+- **Estímulo**: Nuevo requerimiento de negocio
+- **Respuesta**: Crear nuevo estado, definir transiciones, sin modificar estados existentes
+- **Medida**: <8 horas de desarrollo
+- **Patrón aplicado**: State Pattern (Open/Closed Principle)
 
 
 ## estructura Codigo.
+
+# TravelHub - Estructura de Carpetas Core Services
+
 ```
 travelhub-core/
 │
@@ -264,7 +411,6 @@ travelhub-core/
     │       └── user_client.py
     └── tests/
 ```
-
 
 
 ## Conclusión
