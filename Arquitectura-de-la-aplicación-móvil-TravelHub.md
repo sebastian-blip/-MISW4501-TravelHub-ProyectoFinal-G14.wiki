@@ -3,13 +3,13 @@
 
 ![Diagrama en blanco (1)](https://github.com/user-attachments/assets/298c69bc-4d15-467b-ad07-538fe0e07011)
 
-
 ---
 
 ## Visión general
 
 La arquitectura de la aplicación móvil **TravelHub** fue diseñada siguiendo principios de **arquitectura limpia**, **desacoplamiento** y **orientación a dominios**, apoyándose en **patrones de diseño ampliamente aceptados en Android/Kotlin**.  
-El objetivo es garantizar **mantenibilidad, escalabilidad, testabilidad y soporte offline**, cumpliendo los requerimientos funcionales del sistema.
+
+El objetivo es garantizar **mantenibilidad, escalabilidad, testabilidad, resiliencia y soporte offline**, cumpliendo los requerimientos funcionales y no funcionales del sistema.
 
 ---
 
@@ -19,7 +19,7 @@ A continuación se describen los **patrones de diseño clave** aplicados en la a
 
 ---
 
-## 1. Clean Architecture
+### 1. Clean Architecture
 
 **Propósito:**  
 Separar el sistema en capas concéntricas, donde las reglas de negocio no dependen de frameworks ni de detalles de infraestructura.
@@ -35,7 +35,7 @@ Permite modificar tecnologías (por ejemplo, cambiar Retrofit o Room) sin afecta
 
 ---
 
-## 2. MVVM (Model–View–ViewModel)
+### 2. MVVM (Model–View–ViewModel)
 
 **Propósito:**  
 Separar la lógica de presentación de la interfaz de usuario.
@@ -50,7 +50,7 @@ Facilita el manejo del ciclo de vida y evita lógica compleja en la UI.
 
 ---
 
-## 3. Dependency Injection (Inyección de dependencias)
+### 3. Dependency Injection (Inyección de dependencias)
 
 **Patrón:** Dependency Injection  
 **Framework:** Dagger Hilt
@@ -68,7 +68,7 @@ Reduce el acoplamiento, mejora la testabilidad y centraliza la configuración de
 
 ---
 
-## 4. Repository Pattern
+### 4. Repository Pattern
 
 **Propósito:**  
 Proveer una abstracción única para acceder a los datos, ocultando su origen.
@@ -84,7 +84,7 @@ Permite cambiar la estrategia de acceso a datos sin afectar los casos de uso.
 
 ---
 
-## 5. Data Source Pattern (Local / Remote)
+### 5. Data Source Pattern (Local / Remote)
 
 **Propósito:**  
 Separar claramente el acceso a datos locales y remotos.
@@ -98,7 +98,7 @@ Habilita una estrategia **offline-first** y simplifica la sincronización.
 
 ---
 
-## 6. Use Case / Interactor Pattern
+### 6. Use Case / Interactor Pattern
 
 **Propósito:**  
 Encapsular cada acción del negocio en una unidad independiente.
@@ -117,7 +117,7 @@ Facilita el testing, la reutilización y la trazabilidad de la lógica de negoci
 
 ---
 
-## 7. Observer / Reactive Pattern
+### 7. Observer / Reactive Pattern
 
 **Propósito:**  
 Permitir que la UI reaccione automáticamente a cambios de estado.
@@ -131,7 +131,7 @@ Elimina sincronización manual y mejora la consistencia del estado de la UI.
 
 ---
 
-## 8. Offline-First Pattern
+### 8. Offline-First Pattern
 
 **Propósito:**  
 Garantizar que la aplicación funcione incluso sin conexión a internet.
@@ -146,7 +146,7 @@ Mejora la experiencia del usuario y la resiliencia del sistema.
 
 ---
 
-## 9. Background Worker Pattern
+### 9. Background Worker Pattern
 
 **Framework:** WorkManager
 
@@ -163,7 +163,7 @@ Garantiza ejecución incluso si la app se cierra o el dispositivo se reinicia.
 
 ---
 
-## 10. DTO / Mapper Pattern
+### 10. DTO / Mapper Pattern
 
 **Propósito:**  
 Separar los modelos de red, base de datos y dominio.
@@ -179,19 +179,141 @@ Evita el acoplamiento entre capas y mantiene el dominio limpio.
 
 ---
 
+## Relación entre los ASRs del proyecto y los patrones arquitectónicos seleccionados
+
+### ASRs identificados en TravelHub
+
+Los siguientes requerimientos fueron considerados **Architecturally Significant Requirements (ASRs)**:
+
+1. Soporte Offline  
+2. Mantenibilidad  
+3. Escalabilidad  
+4. Testabilidad  
+5. Resiliencia  
+6. Desempeño  
+7. Desacoplamiento  
+8. Evolución tecnológica futura  
+
+---
+
+### ASR: Soporte Offline
+
+**Patrones relacionados:**
+- Offline-First Pattern  
+- Repository Pattern  
+- Data Source Pattern  
+- Background Worker Pattern  
+
+**Razonamiento:**  
+La separación entre fuentes de datos locales y remotas permite funcionamiento sin conectividad.  
+El Repository coordina la estrategia de acceso y WorkManager asegura sincronización diferida.
+
+---
+
+### ASR: Mantenibilidad
+
+**Patrones relacionados:**
+- Clean Architecture  
+- MVVM  
+- Use Case Pattern  
+- DTO / Mapper Pattern  
+
+**Razonamiento:**  
+La separación por capas reduce el impacto de cambios tecnológicos y encapsula reglas de negocio.
+
+---
+
+### ASR: Escalabilidad
+
+**Patrones relacionados:**
+- Clean Architecture  
+- Use Case Pattern  
+- Repository Pattern  
+- Dependency Injection  
+
+**Razonamiento:**  
+Nuevas funcionalidades se agregan mediante nuevos Use Cases sin afectar el código existente.
+
+---
+
+### ASR: Testabilidad
+
+**Patrones relacionados:**
+- Dependency Injection  
+- Clean Architecture  
+- Repository Interfaces  
+- Use Case Pattern  
+
+**Razonamiento:**  
+Las dependencias pueden ser reemplazadas por mocks, permitiendo pruebas unitarias aisladas.
+
+---
+
+### ASR: Resiliencia
+
+**Patrones relacionados:**
+- Offline-First Pattern  
+- Background Worker Pattern  
+- Observer Pattern  
+
+**Razonamiento:**  
+Las operaciones fallidas se reintentan automáticamente y la UI se mantiene consistente.
+
+---
+
+### ASR: Desempeño
+
+**Patrones relacionados:**
+- Data Source Pattern  
+- Observer Pattern  
+- Background Worker Pattern  
+
+**Razonamiento:**  
+El acceso a cache local reduce latencia y el procesamiento en segundo plano evita bloqueos.
+
+---
+
+### ASR: Desacoplamiento
+
+**Patrones relacionados:**
+- Clean Architecture  
+- Repository Pattern  
+- Dependency Injection  
+- DTO / Mapper Pattern  
+
+**Razonamiento:**  
+El dominio no depende de frameworks ni de implementaciones concretas.
+
+---
+
+### ASR: Evolución Tecnológica
+
+**Patrones relacionados:**
+- Clean Architecture  
+- Repository Interfaces  
+- DTO / Mapper Pattern  
+
+**Razonamiento:**  
+Las dependencias apuntan hacia el dominio, permitiendo reemplazo tecnológico sin impacto funcional.
+
+---
+
+## Tabla resumen ASRs vs Patrones
+
+| ASR | Patrones Arquitectónicos |
+|-----|--------------------------|
+| Soporte Offline | Offline-First, Repository, Data Source, WorkManager |
+| Mantenibilidad | Clean Architecture, MVVM, Use Cases |
+| Escalabilidad | Clean Architecture, Use Cases, DI |
+| Testabilidad | DI, Interfaces, Clean Architecture |
+| Resiliencia | Offline-First, WorkManager, Observer |
+| Desempeño | Cache local, Observer, Background |
+| Desacoplamiento | Clean Architecture, Repository, DI |
+| Evolución tecnológica | Interfaces, DTO/Mapper |
+
+---
+
 ## Conclusión
 
-La arquitectura de TravelHub combina de manera coherente los siguientes patrones:
-
-- Clean Architecture
-- MVVM
-- Dependency Injection
-- Repository
-- Data Source (Local/Remote)
-- Use Case
-- Observer / Reactive
-- Offline-First
-- Background Worker
-- DTO / Mapper
-
-Esta combinación permite construir una aplicación **robusta, escalable, mantenible y preparada para entornos móviles reales**, alineada con las mejores prácticas de Android moderno y con los requerimientos del proyecto académico.
+La selección de patrones arquitectónicos en TravelHub responde directamente a los **ASRs del proyecto**.  
+Cada patrón fue elegido para garantizar mantenibilidad, escalabilidad, resiliencia y soporte offline, alineándose con las mejores prácticas de desarrollo móvil moderno.
