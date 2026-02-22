@@ -75,7 +75,7 @@ Se incluye el **diseño final** de los experimentos con la siguiente informació
 
 Se incluye el documento con la **versión 3** de la estrategia de pruebas.
 
-*(Enlace al documento actualizado)*
+*([Enlace al documento actualizado](https://drive.google.com/file/d/1-ae82x6znorkeMlsSvOIwsytA9FHqrQr/view?usp=sharing))*
 
 ---
 
