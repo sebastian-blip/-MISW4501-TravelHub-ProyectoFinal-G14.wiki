@@ -73,7 +73,9 @@ Se incluye el **diseño final** de los experimentos con la siguiente informació
 
 ## 3. Estrategia de pruebas versión 3 (2 puntos)
 
-Se incluye el documento con la **versión 3** de la estrategia de pruebas.
+Se incluye el documento con la **versión 5** de la estrategia de pruebas.
+
+Se agrega al documento dos objetivos que se encuentran alienados con los experimentos planteados y su correspondiente TNT. Además se actualiza  la distribución de esfuerzo. 
 
 *([Enlace al documento actualizado](https://drive.google.com/file/d/1-ae82x6znorkeMlsSvOIwsytA9FHqrQr/view?usp=sharing))*
 
