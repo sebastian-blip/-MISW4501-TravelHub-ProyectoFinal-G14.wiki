@@ -110,17 +110,7 @@ SAGA Pattern tradicional - innecesariamente complejo para flujo lineal
 
 Búsquedas <800ms (vs 3-5s actuales) usando índices especializados
 
----
 
-## 3. Event-Driven Architecture
-
-**Decisión**: Comunicación asíncrona vía Message Broker para operaciones no críticas.
-
-### Justificación Técnica
-
-- **Desacoplamiento temporal**: Notification Service puede estar caído sin bloquear reservas
-- **Escalabilidad**: Procesar eventos en paralelo (múltiples consumers)
-- **Auditabilidad**: Event log completo para compliance (PCI-DSS requirement)
 
 ### Integración con State Machine
 
