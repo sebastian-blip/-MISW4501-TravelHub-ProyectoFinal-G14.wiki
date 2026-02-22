@@ -208,42 +208,32 @@ Base de datos compartida - introduce acoplamiento y latencia
 
 ---
 
-## Matriz de Decisión: Patrones vs Atributos de Calidad
+## Atributos de Calidad Favorecidos
 
-| Patrón | Performance | Scalability | Availability | Security | Modifiability |
-|--------|-------------|-------------|--------------|----------|---------------|
-| State Pattern + Orquestación | ✓✓✓ | ✓✓ | ✓✓✓ | ✓✓ | ✓✓✓ |
-| CQRS | ✓✓✓ | ✓✓✓ | ✓✓ | ✓ | ✓✓ |
-| Event-Driven | ✓✓ | ✓✓✓ | ✓✓✓ | ✓✓ | ✓✓✓ |
-| API Gateway | ✓✓ | ✓✓✓ | ✓✓ | ✓✓✓ | ✓✓ |
-| Context Object | ✓✓✓ | ✓✓ | ✓✓ | ✓✓ | ✓✓✓ |
+| Atributo de Calidad | Flujo Directo (READ) | Flujo State Machine (WRITE) | Justificación |
+|---------------------|----------------------|------------------------------|---------------|
+| **Disponibilidad** | ✓✓✓ Alto | ✓✓ Medio | **Flujo Directo**: Al no depender de orquestación compleja, las consultas tienen menos puntos de fallo. Si un servicio cae, solo afecta ese tipo de consulta específica. Permite réplicas de lectura y cachés que aumentan disponibilidad. **State Machine**: Requiere coordinación de múltiples servicios, pero fallas en un servicio pueden ser manejadas mediante transiciones a estados de compensación (Cancelled State). |
+| **Seguridad** | ✓✓ Medio | ✓✓✓ Alto | **Flujo Directo**: Autenticación y autorización básica suficiente para operaciones de solo lectura. Sin riesgo de modificación de datos. **State Machine**: Validaciones de seguridad en cada transición de estado, auditoría completa de operaciones, cumplimiento PCI-DSS para manejo de pagos, tokenización de datos sensibles, detección de fraude integrada en estados críticos. |
+| **Performance** | ✓✓✓ Alto | ✓✓ Medio | **Flujo Directo**: Latencia mínima (200-500ms) al eliminar overhead de orquestación. **State Machine**: Latencia mayor (1.5-3s) pero aceptable para operaciones transaccionales que requieren múltiples validaciones. |
+| **Integridad de Datos** | ✓ Bajo | ✓✓✓ Alto | **Flujo Directo**: Solo lectura, no modifica datos. **State Machine**: Garantiza consistencia mediante transacciones ACID, rollbacks automáticos, y validación en cada estado antes de proceder. |
+| **Auditabilidad** | ✓ Bajo | ✓✓✓ Alto | **Flujo Directo**: Logs simples de acceso suficientes. **State Machine**: Trazabilidad completa de cada transición, registro de todos los cambios de estado con timestamp, usuario y razón, cumplimiento regulatorio (PCI-DSS, GDPR). |
+| **Escalabilidad** | ✓✓✓ Alto | ✓✓ Medio | **Flujo Directo**: Escala horizontalmente sin límites, cachés distribuidos, réplicas de lectura. **State Machine**: Escala pero requiere coordinación de estado entre instancias. |
 
-**Leyenda**: ✓ = Bajo impacto, ✓✓ = Impacto medio, ✓✓✓ = Alto impacto
+**Leyenda**: ✓ = Bajo, ✓✓ = Medio, ✓✓✓ = Alto
 
 ---
 
-## Escenarios de Calidad Soportados
+## Priorización de Atributos para TravelHub
 
-### Performance
-- **Escenario**: Usuario busca hoteles en Bogotá para próximo fin de semana
-- **Estímulo**: Búsqueda con 5 filtros (ubicación, fechas, precio, amenidades, rating)
-- **Respuesta**: Query State consulta Search Service (Elasticsearch) y retorna resultados
-- **Medida**: <800ms para 100+ resultados
-- **Patrón aplicado**: CQRS (Read Model optimizado)
+**Disponibilidad** y **Seguridad** son los atributos priorizados en esta arquitectura:
 
-### Availability
-- **Escenario**: Payment Service está caído durante creación de reserva
-- **Estímulo**: Usuario intenta confirmar reserva
-- **Respuesta**: State Machine detecta falla, ejecuta transición a Cancelled State, libera recursos
-- **Medida**: Sistema sigue disponible, usuario recibe notificación clara
-- **Patrón aplicado**: State Pattern (transiciones de compensación)
+- **Disponibilidad**: El 85% del tráfico (consultas) mantiene alta disponibilidad mediante flujo directo, permitiendo que el sistema siga respondiendo incluso si la State Machine o servicios transaccionales tienen problemas. Meta: ≥99.95% uptime.
 
-### Modifiability
-- **Escenario**: Agregar nuevo estado "PENDING_APPROVAL" para reservas corporativas
-- **Estímulo**: Nuevo requerimiento de negocio
-- **Respuesta**: Crear nuevo estado, definir transiciones, sin modificar estados existentes
-- **Medida**: <8 horas de desarrollo
-- **Patrón aplicado**: State Pattern (Open/Closed Principle)
+- **Seguridad**: Las operaciones críticas (15% del tráfico) que involucran pagos, datos personales y transacciones financieras pasan por la State Machine donde se implementan controles estrictos, auditoría completa y cumplimiento de PCI-DSS 3.2.1. Meta: 100% cumplimiento regulatorio, $0 pérdidas por fraude.
+
+---
+
+
 
 
 ## estructura Codigo.
