@@ -30,10 +30,8 @@ Validar que la arquitectura permite cumplir el **derecho al olvido** y la **audi
 | Microservicio / componente | Propósito y comportamiento esperado | Tecnología asociada |
 |----------------------------|--------------------------------------|---------------------|
 | User Service (writer) | Origen: anonimiza/elimina PII del usuario, emite evento "UsuarioOlvidado" y registra en auditoría. No es solo CRUD en una BD: dispara la propagación. | Python/FastAPI, BD relacional |
-| Modelo de lectura (Reader / CQRS) | Consumidor: al recibir "UsuarioOlvidado", invalida o actualiza vistas desnormalizadas (búsquedas, listados) para que el usuario ya no aparezca. | Índice de búsqueda, proyecciones, BD de lectura |
 | Servicio de reservas | Consumidor: mantiene integridad referencial; anonimiza la referencia al usuario en reservas históricas (ej. user_id → anónimo o pseudónimo) sin borrar la reserva. | BD reservas, eventos |
 | Analytics / reportes | Consumidor: elimina o anonimiza datos del usuario en agregados, reportes y copias analíticas para que no quede PII en BI. | Data warehouse, pipelines, cachés de reportes |
-| Módulo de auditoría | Registra quién solicitó olvido, cuándo, y (opcional) cuándo cada consumidor completó la anonimización; permite medir tiempo end-to-end. | Tabla de auditoría, almacén de eventos |
 
 ---
 
