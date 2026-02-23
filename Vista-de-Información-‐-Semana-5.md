@@ -543,5 +543,10 @@ Detalle de las entidades por módulo, con descripción de cada tabla y diagramas
 
 [Glosario de Entidades](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Glosario-de-Entidades-%E2%80%90-Semana-5)
 
+## Flujo de control
+
+
+
+# Estrategia de replicación
 ---
 
