@@ -393,15 +393,3 @@ travelhub-core/
 ```
 
 
-## Conclusión
-
-La arquitectura propuesta combina **6 patrones arquitectónicos fundamentales** para resolver los requisitos específicos de TravelHub:
-
-- **Performance**: CQRS = <800ms en búsquedas
-- **Resiliencia**: Event-Driven Architecture = desacoplamiento y recuperación ante fallos
-- **Consistencia**: SAGA = transacciones distribuidas confiables
-- **Mantenibilidad**: API Gateway = punto único de entrada y control
-- **Gestión de flujo**: State Pattern = control robusto del ciclo de vida de reservas
-- **Observabilidad**: Distributed Tracing = debugging eficiente en sistema distribuido
-
-Cada patrón fue seleccionado basado en justificación técnica específica con métricas medibles y beneficios concretos para el negocio.
