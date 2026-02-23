@@ -548,5 +548,82 @@ Detalle de las entidades por módulo, con descripción de cada tabla y diagramas
 
 
 ## Estrategia de replicación
+
+Para garantizar **alta disponibilidad**, **integridad de datos** y **continuidad operativa**, TravelHub implementará una estrategia de replicación de base de datos bajo el modelo **Primary / Standby (Active / Passive)**.
+
 ---
 
+### Enfoque general
+
+La arquitectura de datos se compone de dos nodos principales:
+
+- **Primary**
+  - Atiende todas las operaciones de escritura (INSERT, UPDATE, DELETE).
+  - Maneja transacciones críticas del dominio como:
+    - Reservas
+    - Pagos
+    - Inventario
+    - Check-in / check-out
+  - Actúa como la **fuente única de verdad** del sistema.
+
+- **Standby**
+  - Mantiene una copia replicada del nodo Primary.
+  - No acepta escrituras durante la operación normal.
+  - Se encuentra preparado para ser promovido en caso de falla del Primary.
+  - Puede habilitarse opcionalmente para consultas de solo lectura bajo escenarios controlados.
+
+---
+
+### Tipo de replicación
+
+La replicación se realizará a nivel del motor de base de datos, utilizando:
+
+- **Replicación síncrona** para entidades y operaciones críticas:
+  - `reservations`
+  - `payments`
+  - `inventory_calendar`
+  - `check_ins`
+- Alternativamente, **replicación asíncrona con bajo RPO** cuando se priorice menor latencia.
+
+La estrategia asegura la propagación continua de los cambios desde el Primary hacia el Standby mediante los logs de transacción del motor de base de datos.
+
+---
+
+### Relación con el modelo de información
+
+El modelo de información de TravelHub incluye múltiples entidades altamente transaccionales y fuertemente relacionadas, por lo que la replicación Primary/Standby permite:
+
+- Mantener consistencia referencial entre entidades.
+- Evitar conflictos de escritura.
+- Preservar la integridad de los datos en escenarios de alta concurrencia.
+- Reducir el riesgo de pérdida de información en operaciones críticas.
+
+---
+
+### Proceso de failover
+
+En caso de indisponibilidad del nodo Primary:
+
+1. Se detecta la falla mediante mecanismos de monitoreo y health checks.
+2. El nodo Standby es promovido automáticamente a Primary.
+3. El tráfico de la aplicación se redirige al nuevo nodo activo.
+4. Se inicia el aprovisionamiento de un nuevo nodo Standby para restablecer la topología.
+
+Este proceso puede automatizarse utilizando servicios gestionados de base de datos o herramientas de orquestación e infraestructura como código.
+
+---
+
+### Consideraciones de consistencia y transaccionalidad
+
+Dado que TravelHub gestiona procesos críticos como:
+
+- Control de inventario en tiempo real.
+- Procesamiento de pagos.
+- Sincronización con sistemas PMS externos.
+- Auditoría y trazabilidad de eventos.
+
+La estrategia prioriza:
+
+- Uso de transacciones ACID en el nodo Primary.
+- Replicación continua de los cambios.
+- Consistencia fuerte en operaciones críticas del dominio.
