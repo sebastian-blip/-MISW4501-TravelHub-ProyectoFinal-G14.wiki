@@ -75,7 +75,7 @@ Se agrega al documento dos objetivos que se encuentran alienados con los experim
 
 Se evidencia **actualización del plan de trabajo y tablero** en la plataforma seleccionada por el equipo (Azure DevOps, Jira, GitHub Projects, u otra).
 
-- **Plan de trabajo (EDT u otro):** [EDT Actualizado - Semana 5](https://docs.google.com/document/d/1peRxRxuNbilakKLSZQisAem_WQo-TN_f/edit?usp=sharing&ouid=110940871958111483412&rtpof=true&sd=true).
+- **Plan de trabajo (EDT u otro):** [EDT Actualizado - Semana 5](https://drive.google.com/file/d/1-ae82x6znorkeMlsSvOIwsytA9FHqrQr/view?usp=sharing).
 - **Tablero de actividades:** [Tablero actualizado Semana 5](https://github.com/users/sebastian-blip/projects/10)
 
 ---
