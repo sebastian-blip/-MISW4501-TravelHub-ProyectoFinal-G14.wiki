@@ -547,6 +547,6 @@ Detalle de las entidades por módulo, con descripción de cada tabla y diagramas
 
 
 
-# Estrategia de replicación
+## Estrategia de replicación
 ---
 
