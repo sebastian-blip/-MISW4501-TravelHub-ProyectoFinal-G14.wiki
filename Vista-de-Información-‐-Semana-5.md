@@ -545,6 +545,242 @@ Detalle de las entidades por módulo, con descripción de cada tabla y diagramas
 
 ## Flujo de control
 
+# Vista de Información – TravelHub
+## Transformación Digital de la Plataforma de Reservas Hoteleras
+**MISW4501 – Proyecto Final | Grupo 14 | Universidad de los Andes**
+
+---
+
+
+
+## 1. Flujos de Control
+
+Los flujos de control describen cómo se mueven y transforman los datos a través de los microservicios durante la ejecución de los procesos de negocio. El objeto central es el `ReservationContext`, que viaja entre servicios a través de la máquina de estados de orquestación.
+
+### 1 Flujo de Búsqueda y Disponibilidad
+<img width="600" height="500" alt="flujo1" src="https://github.com/user-attachments/assets/a21fb686-a9ee-47a5-8966-0a1bf1b2793b" />
+
+
+[imagen completa](https://drive.google.com/file/d/1ug8defATut1pf95i62Vj5yew7B5OUsoF/view?usp=drive_link)
+
+
+
+**Actor inicial:** Usuario (viajero, agencia, operador turístico)
+**Resultado final:** Lista de hospedajes disponibles ordenada por ranking
+**SLA objetivo:** ≤ 800ms (p95) total | ≤ 200ms (p99) para disponibilidad
+
+| Paso | Estado | Actor | Acción | Dato de entrada | Dato de salida |
+|------|--------|-------|--------|-----------------|----------------|
+| 1 | — | Usuario | Ingresa criterios de búsqueda | ciudad, fechas, capacidad, amenidades, precio | SearchRequest |
+| 2 | — | API Gateway | Valida JWT y parámetros | SearchRequest | SearchRequest validado |
+| 3 | — | Search Service | Consulta caché Redis | hash(criterios) | Lista candidata (HIT) o null (MISS) |
+| 4 | — | Search Service | Si MISS: consulta base de datos | SearchRequest | Lista de propiedades candidatas |
+| 5 | — | Inventory Service | Verifica disponibilidad en tiempo real | property_ids[] + fechas | AvailabilityMap |
+| 6 | — | Search Service | Aplica algoritmo de ranking | propiedades + disponibilidad + reseñas | Lista ordenada |
+| 7 | — | Usuario | Recibe resultados paginados | — | results[], total, response_time_ms |
+
+**Condición de error — Timeout Inventory Service (> 200ms):** Se usa caché local de disponibilidad con timestamp visible al usuario indicando datos no en tiempo real.
+
+**Condición de error — Sin resultados:** Se amplía el radio de búsqueda geográfica automáticamente en un 20% y se reintentan los pasos 3-6.
+
+---
+
+### 2 Flujo de Creación de Reserva (State Machine)
+
+<img width="600" height="500" alt="flujo2" src="https://github.com/user-attachments/assets/d4eea77a-3be7-4576-aa45-8bbd3df40ca3" />
+
+[imagen completa]([imagen completa](https://drive.google.com/file/d/1ug8defATut1pf95i62Vj5yew7B5OUsoF/view?usp=drive_link))
+
+
+**Actor inicial:** Usuario autenticado
+**Resultado final:** Reserva confirmada + email de confirmación + QR de check-in
+**SLA objetivo:** ≤ 1.5s (p95)
+
+| Paso | Estado SM | Actor | Acción | Dato de entrada | Dato de salida |
+|------|-----------|-------|--------|-----------------|----------------|
+| 1 | User State | Usuario | Autentica y selecciona propiedad | credentials + property_id | JWT token + PropertyDetail |
+| 2 | Query State | Search Service | Consulta detalle y precio final | property_id + fechas | RoomDetail + precio calculado |
+| 3 | Create State | Reservation Service | Crea reserva provisional | ReservationContext | reservation_id + hold_expiry |
+| 4 | Create State | Inventory Service | Bloquea habitación 15 minutos | room_id + hold_duration | HoldConfirmation |
+| 5 | Payment State | Payment Service | Ejecuta detección de fraude | user_id + ip + monto + historial | FraudScore |
+| 6 | Payment State | Payment Service | Tokeniza tarjeta vía Stripe | card_data → Stripe API | stripe_token |
+| 7 | Payment State | Payment Service | Procesa cobro | stripe_token + amount + currency | PaymentResult |
+| 8 | Confirmed State | Reservation Service | Confirma reserva definitiva | reservation_id + PaymentResult | ReservationConfirmed |
+| 9 | Confirmed State | Reservation Service | Genera QR de check-in | reservation_id | qr_code |
+| 10 | Confirmed State | Notification Service | Envía email de confirmación | user_email + ReservationConfirmed | EmailSent |
+
+**Condición de error en paso 7 — Pago fallido:** Transición a `Cancelled State` → libera hold de inventario → notifica al usuario con razón del rechazo.
+
+**Condición de expiración de hold:** Si el usuario no completa el pago en 15 minutos → hold expira automáticamente → habitación vuelve al inventario → se notifica al usuario.
+
+**Condición de fraude detectado en paso 5:** FraudScore > umbral → transacción bloqueada → alerta generada en < 2 segundos → reserva no se crea.
+
+---
+
+### 3 Flujo de Procesamiento de Pago
+
+<img width="600" height="500" alt="flujo3" src="https://github.com/user-attachments/assets/e6228d93-c230-4903-9e65-be257d24ce70" />
+
+[imagen completa](https://drive.google.com/file/d/15vuZ717R9qQXvGvGUP8M6RapF1Ov8B4j/view?usp=drive_link)
+
+**Actor inicial:** Reservation Service al alcanzar Payment State
+**Resultado final:** Pago aprobado o rechazado con razón clara y registro de auditoría
+**SLA objetivo:** ≤ 3s (p95)
+
+| Paso | Actor | Acción | Dato de entrada | Dato de salida |
+|------|-------|--------|-----------------|----------------|
+| 1 | Reservation Service | Solicita procesamiento de pago | reservation_id + amount + currency | PaymentRequest |
+| 2 | Payment Service | Valida monto y moneda | PaymentRequest | PaymentRequest validado |
+| 3 | Payment Service | Calcula FraudScore (velocidad, duplicados, geolocalización) | user_id + ip + monto + historial | FraudScore (0-1) |
+| 4 | Payment Service | Envía a proveedor principal (Stripe) | stripe_token + amount | StripeResponse |
+| 5 | Stripe | Procesa cobro con 3D Secure si aplica | datos tokenizados | charge_id + status |
+| 6 | Payment Service | Registra transacción completa | charge_id + status + fraud_score | TransactionRecord |
+| 7 | Payment Service | Notifica resultado al Reservation Service | TransactionRecord | PaymentResult |
+
+**Condición de falsa declinación (paso 5):** Si Stripe rechaza sin razón clara → Payment Service reintenta con proveedor alternativo (Mercado Pago) antes de notificar fallo definitivo.
+
+**Condición de fraude confirmado (paso 3):** FraudScore > 0.85 → bloqueo inmediato → alerta al equipo de compliance en < 2 segundos → reserva cancelada.
+
+**Condición de timeout Stripe (> 3s):** Se registra la transacción como `pending` → se reintenta en background → se notifica al usuario que el pago está siendo procesado.
+
+---
+
+### 4 Flujo de Cancelación con Reembolso
+
+<img width="600" height="500" alt="flujo4" src="https://github.com/user-attachments/assets/74470bbf-ee17-41ae-aa22-bbc58d4b9926" />
+
+
+[imagen complet](https://drive.google.com/file/d/1LZyyddiNYPae9cTbO6YnAk2Qyk9Moiuv/view?usp=drive_link)
+
+**Actor inicial:** Usuario o agente de servicio al cliente
+**Resultado final:** Reserva cancelada + reembolso procesado + registro de auditoría completo
+**SLA objetivo:** Reembolso procesado en < 24 horas
+
+| Paso | Actor | Acción | Dato de entrada | Dato de salida |
+|------|-------|--------|-----------------|----------------|
+| 1 | Usuario | Solicita cancelación | reservation_id + motivo | CancellationRequest |
+| 2 | Reservation Service | Valida que la reserva existe y está activa | reservation_id | ReservationDetail |
+| 3 | Reservation Service | Consulta política de cancelación del hotel | hotel_id + check_in_date | CancellationPolicy |
+| 4 | Reservation Service | Calcula monto a reembolsar según política | CancellationPolicy + amount_paid + days_ahead | refund_amount |
+| 5 | Reservation Service | Transición a Cancelled State | reservation_id | ReservationCancelled |
+| 6 | Inventory Service | Libera habitación al inventario disponible | room_id + dates | InventoryUpdated |
+| 7 | Payment Service | Procesa reembolso con proveedor original | charge_id + refund_amount | RefundResult |
+| 8 | Notification Service | Envía confirmación de cancelación | user_email + RefundResult + policy_detail | EmailSent |
+| 9 | Reservation Service | Registra en auditoría con trazabilidad completa | reservation_id + user_id + ip + timestamp | AuditLog |
+
+**Lógica de cálculo de reembolso según política del hotel:**
+
+| Días antes del check-in | Reembolso |
+|-------------------------|-----------|
+| > 7 días | 100% |
+| 3 a 7 días | 50% |
+| < 3 días | 0% (no reembolsable) |
+| Política especial del hotel | Según configuración en CancellationPolicy |
+
+**Condición de cancelación rechazada:** Si la reserva ya está en estado `check-in realizado` o `completed` → se rechaza la cancelación → se notifica al usuario con el motivo.
+
+---
+
+### 5 Flujo de Sincronización de Inventario (PMS Webhook)
+
+<img width="600" height="500" alt="flujo5" src="https://github.com/user-attachments/assets/e606160e-ca04-4e19-9963-f5a16a28ae79" />
+
+[imagen completa](https://drive.google.com/file/d/1wGgXdGClP3jsufKwIqNz34vAKGyUtLEJ/view?usp=drive_link)
+
+
+**Actor inicial:** Sistema PMS del hotel (externo)
+**Resultado final:** Disponibilidad actualizada en TravelHub en tiempo real (< 2 minutos)
+**SLA objetivo:** Procesamiento del webhook en < 30 segundos
+
+| Paso | Actor | Acción | Dato de entrada | Dato de salida |
+|------|-------|--------|-----------------|----------------|
+| 1 | PMS del hotel | Dispara webhook ante cambio de disponibilidad | room_id + new_status + timestamp | WebhookPayload |
+| 2 | API Gateway | Autentica con API key y valida firma HMAC | WebhookPayload + API key | WebhookPayload validado |
+| 3 | Inventory Service | Procesa el cambio de disponibilidad | WebhookPayload | InventoryUpdate |
+| 4 | Inventory Service | Detecta si hay conflicto (habitación en hold activo) | room_id + hold_status | ConflictFlag |
+| 5a | Inventory Service | Sin conflicto → actualiza disponibilidad | InventoryUpdate | AvailabilityUpdated |
+| 5b | Inventory Service | Con conflicto → ejecuta estrategia de fallback | ConflictFlag + reservation_id | FallbackAction |
+| 6 | Search Service | Invalida caché Redis para esa propiedad | property_id | CacheInvalidated |
+
+**Estrategias de fallback ante conflicto (paso 5b):**
+- Ofrecer habitación similar del mismo hotel al mismo precio
+- Notificar al usuario que la disponibilidad cambió antes de confirmar el pago
+- Cancelar el hold y liberar al usuario para nueva búsqueda sin penalización
+
+**Condición de webhook duplicado:** El Inventory Service valida el timestamp y el `event_id` del payload. Si ya fue procesado, retorna `200 OK` sin reprocessar (idempotencia).
+
+---
+
+### 2.6 Flujo de Autenticación y Autorización (RBAC)
+
+<img width="600" height="500" alt="flujo6" src="https://github.com/user-attachments/assets/8b0ada3b-f2ac-44bb-8007-d77d0d397f02" />
+
+
+[imagen](https://drive.google.com/file/d/1kgtO8kNF7y1u7zTL275ASSwP7h-yFkiK/view?usp=drive_link)
+
+**Actor inicial:** Cualquier usuario accediendo a un endpoint protegido
+**Resultado final:** Acceso concedido con contexto de usuario, o denegado con log de auditoría
+
+| Paso | Actor | Acción | Dato de entrada | Dato de salida |
+|------|-------|--------|-----------------|----------------|
+| 1 | Usuario | Envía credenciales de inicio de sesión | email + password | AuthRequest |
+| 2 | User Service | Valida credenciales contra hash almacenado | AuthRequest | UserRecord o error |
+| 3 | User Service | Si MFA activo → valida código TOTP | totp_code + mfa_secret | MFAResult |
+| 4 | User Service | Genera JWT con claims | UserRecord + role + country + permissions | JWT token (exp: 24h) |
+| 5 | API Gateway | Intercepta cada request posterior | JWT token en header Authorization | Claims decodificados |
+| 6 | API Gateway | Valida rol contra recurso solicitado (RBAC) | claims.role + claims.country + endpoint | Permitido / Denegado |
+| 7a | Acceso permitido | Request continúa al microservicio destino con user_context | request + user_context | Response del servicio |
+| 7b | Acceso denegado | Retorna 403 Forbidden | request + user_id + ip + endpoint | AuditLog de intento fallido |
+
+**Matriz de roles y permisos:**
+
+| Rol | Puede ver | Puede modificar | Restricción de país |
+|-----|-----------|-----------------|---------------------|
+| traveler | Sus propias reservas | Sus propias reservas | No aplica |
+| hotel_manager | Reservas de su hotel | Disponibilidad y tarifas de su hotel | Solo su país |
+| agent | Reservas de sus clientes | Reservas de sus clientes | Solo su país |
+| admin | Todo | Todo | Sin restricción |
+
+**Regla clave RBAC:** El campo `country` en el JWT controla el filtro de datos en cada microservicio. Un `hotel_manager` de Colombia no puede ver ni modificar datos de Argentina, aunque use el mismo endpoint.
+
+---
+
+### 2.7 Flujo de Notificaciones
+
+<img width="600" height="500" alt="flujo7" src="https://github.com/user-attachments/assets/8c425774-3220-499a-8cfa-88c4986c4274" />
+
+[imagen](https://drive.google.com/file/d/1ejGGJhstJqGu_9stOvdlOG_Eeqitm62k/view?usp=drive_link)
+
+
+
+**Actor inicial:** Cualquier microservicio que genere un evento de cambio de estado
+**Resultado final:** Usuario notificado por email y/o push notification de forma asíncrona
+
+| Paso | Actor | Acción | Dato de entrada | Dato de salida |
+|------|-------|--------|-----------------|----------------|
+| 1 | Servicio origen | Publica evento al Message Broker | DomainEvent {tipo, reservation_id, user_id, data} | Evento encolado |
+| 2 | Message Broker | Enruta el evento según tipo | DomainEvent | DomainEvent entregado al Notification Service |
+| 3 | Notification Service | Determina canales de notificación | DomainEvent + user_preferences | NotificationPlan |
+| 4a | Notification Service | Envía email vía Azure Communication Services | template_id + user_email + template_data | EmailSent |
+| 4b | Notification Service | Envía push notification vía FCM (Android) / APNs (iOS) | device_token + message | PushSent |
+| 5 | Notification Service | Registra resultado del envío | NotificationPlan + status + timestamp | NotificationLog |
+
+**Eventos que disparan notificaciones:**
+
+| Evento | Canal Email | Canal Push | Plantilla |
+|--------|-------------|------------|-----------|
+| Reserva confirmada | Sí | Sí | confirmation |
+| Reserva cancelada | Sí | Sí | cancellation |
+| Pago procesado | Sí | No | payment_receipt |
+| Pago fallido | Sí | Sí | payment_failed |
+| Hold expirado | No | Sí | hold_expired |
+| Check-in disponible (QR) | No | Sí | checkin_ready |
+| Cambio de fechas aprobado | Sí | Sí | modification |
+| Habitación liberada por conflicto | Sí | Sí | room_conflict |
+
+**Condición de fallo de entrega:** Si el email o push falla → reintento con backoff exponencial (1s, 2s, 4s, 8s) → máximo 3 intentos → si persiste falla, se registra en NotificationLog con estado `failed` para revisión manual.
+
+---
 
 
 ## Estrategia de replicación
