@@ -589,7 +589,7 @@ Los flujos de control describen cómo se mueven y transforman los datos a travé
 
 <img width="600" height="500" alt="flujo2" src="https://github.com/user-attachments/assets/d4eea77a-3be7-4576-aa45-8bbd3df40ca3" />
 
-[imagen completa]([imagen completa](https://drive.google.com/file/d/1ug8defATut1pf95i62Vj5yew7B5OUsoF/view?usp=drive_link))
+[imagen completa]([imagen completa](https://drive.google.com/file/d/1QTzTpKVGRDgVnuIKmu1tSp6wAek3-MYX/view?usp=drive_link))
 
 
 **Actor inicial:** Usuario autenticado
