@@ -56,7 +56,7 @@ Se incluye el **diseño final** de los experimentos con la siguiente informació
 
 | Experimento | Enlace |
 |-------------|--------|
-| PoC-1 Búsquedas (latencia y rendimiento) | [Ver detalle](Experimento-busquedas) |
+| PoC-1 CQRS y Consistencia Eventual en Búsquedas de Hospedaje | [Ver detalle](Experimento-busquedas) |
 | PoC-5 Cumplimiento GDPR / LGPD (eliminación y auditoría) | [Ver detalle](Experimento-derecho-olvido) |
 
 ---
