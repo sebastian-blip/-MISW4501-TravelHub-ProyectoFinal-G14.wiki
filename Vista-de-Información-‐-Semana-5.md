@@ -594,7 +594,7 @@ Los flujos de control describen cómo se mueven y transforman los datos a travé
 
 **Actor inicial:** Usuario autenticado
 **Resultado final:** Reserva confirmada + email de confirmación + QR de check-in
-**SLA objetivo:** ≤ 1.5s (p95)
+** objetivo:** ≤ 1.5s (p95)
 
 | Paso | Estado SM | Actor | Acción | Dato de entrada | Dato de salida |
 |------|-----------|-------|--------|-----------------|----------------|
@@ -625,7 +625,7 @@ Los flujos de control describen cómo se mueven y transforman los datos a travé
 
 **Actor inicial:** Reservation Service al alcanzar Payment State
 **Resultado final:** Pago aprobado o rechazado con razón clara y registro de auditoría
-**SLA objetivo:** ≤ 3s (p95)
+**objetivo:** ≤ 3s (p95)
 
 | Paso | Actor | Acción | Dato de entrada | Dato de salida |
 |------|-------|--------|-----------------|----------------|
@@ -654,7 +654,7 @@ Los flujos de control describen cómo se mueven y transforman los datos a travé
 
 **Actor inicial:** Usuario o agente de servicio al cliente
 **Resultado final:** Reserva cancelada + reembolso procesado + registro de auditoría completo
-**SLA objetivo:** Reembolso procesado en < 24 horas
+**objetivo:** Reembolso procesado en < 24 horas
 
 | Paso | Actor | Acción | Dato de entrada | Dato de salida |
 |------|-------|--------|-----------------|----------------|
@@ -690,7 +690,7 @@ Los flujos de control describen cómo se mueven y transforman los datos a travé
 
 **Actor inicial:** Sistema PMS del hotel (externo)
 **Resultado final:** Disponibilidad actualizada en TravelHub en tiempo real (< 2 minutos)
-**SLA objetivo:** Procesamiento del webhook en < 30 segundos
+**objetivo:** Procesamiento del webhook en < 30 segundos
 
 | Paso | Actor | Acción | Dato de entrada | Dato de salida |
 |------|-------|--------|-----------------|----------------|
@@ -711,7 +711,7 @@ Los flujos de control describen cómo se mueven y transforman los datos a travé
 
 ---
 
-### 2.6 Flujo de Autenticación y Autorización (RBAC)
+### 6 Flujo de Autenticación y Autorización (RBAC)
 
 <img width="600" height="500" alt="flujo6" src="https://github.com/user-attachments/assets/8b0ada3b-f2ac-44bb-8007-d77d0d397f02" />
 
