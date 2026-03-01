@@ -14,6 +14,13 @@ En esta semana se documenta la **ejecución y cierre** del experimento PoC-5 (cu
 
 ---
 
+## Prototipos
+
+- [Mobile](https://www.figma.com/proto/dW0hI7SB01HX9bbKPcLV8k/Prototipo-1.0?page-id=0%3A1&node-id=2-2&viewport=140%2C290%2C0.54&t=Jr5cCIjnDJhD6zKj-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=2%3A2&show-proto-sidebar=1)
+- Web
+
+---
+
 ## Resumen del experimento PoC-5
 
 - **Objetivo:** Validar que la arquitectura cumple el derecho al olvido (anonimización) en toda la red distribuida (User Service, Reader, Reservations, Analytics) y que el **TFO** (tiempo hasta olvido completo) es medible y acotado (**meta TFO < 3 min**).
