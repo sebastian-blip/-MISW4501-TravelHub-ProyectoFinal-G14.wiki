@@ -6,6 +6,7 @@
 * [Semana 3](Semana-3)
 * [Semana 4](Semana-4)
 * [Semana 5](Semana-5)
+* [Semana 6](Semana-6)
 * [Backlog de Arquitectura](Backlog-de-Arquitectura)
 * [Glosario de Entidades](Glosario-entidades.)
 * [Estrategia de Pruebas](Estrategia-pruebas-1-semana-2)
