@@ -22,6 +22,64 @@ En esta semana se documenta la **ejecución y cierre** del experimento PoC-5 (cu
 - Web
 
 ---
+# Avance Semana X – PoC-1 CQRS y Consistencia Eventual
+
+## Objetivo del avance
+
+Dejar implementada la base técnica del experimento para poder medir la ventana de inconsistencia entre escritura y lectura bajo el enfoque CQRS.
+
+---
+
+## ✅ Avances realizados
+
+### Servicio modular unificado
+
+Se implementó un único servicio modular en `Python + FastAPI` que expone tanto la lógica de escritura (Writer) como la de lectura (Read Model), manteniendo la separación conceptual de CQRS.
+
+Se decidió unificarlo en un solo servicio para:
+
+- Simplificar el entorno del experimento.
+- Facilitar pruebas.
+- Permitir control del delay de propagación.
+- Preparar la instrumentación de métricas.
+
+---
+
+## Endpoints implementados
+
+### Crear reserva (Comando)
+POST /reservations
+
+- Simula la persistencia de la reserva.
+- Genera el evento de reserva exitosa.
+- Permite capturar timestamp de escritura.
+
+### Obtener reservas (Consulta)
+GET /reservations
+
+- Consulta el modelo de lectura.
+- Permite validar si el cambio ya fue propagado.
+- Se usará para medir la ventana de inconsistencia.
+
+---
+
+## Estado actual
+
+- Implementación base del servicio: 
+- Separación conceptual CQRS: ✅
+- Dockerfile listo para despliegue: ✅
+- Bus de eventos real: Pendiente
+- Scripts de pruebas concurrentes: Pendiente
+- Instrumentación y monitoreo: Pendiente
+
+---
+
+## Próximo paso
+
+- Integrar bus de eventos (Kafka o RabbitMQ).
+- Crear scripts de pruebas bajo carga.
+- Medir latencia de propagación y tasa de inconsistencia.
+
 
 ## Resumen del experimento PoC-5
 
