@@ -40,9 +40,17 @@ Validar que la arquitectura permite cumplir el **derecho al olvido** y la **audi
 Para validar el diseño se debe **medir y reportar**:
 
 - **Tiempo hasta olvido completo (TFO):** tiempo transcurrido desde la solicitud de derecho al olvido hasta el momento en que **todos** los microservicios involucrados (User Service, Reader, Reservas, Analytics) han aplicado la anonimización/eliminación y ya no exponen PII de ese usuario.
-- **Criterio de éxito:** TFO acotado (ej. &lt; X minutos u horas según política) y verificable mediante consultas/checks en cada sistema (reader, reportes, reservas con usuario anonimizado).
+- **Meta TFO (umbral numérico fijado antes de experimentar):** **TFO &lt; 3 minutos.** Si el sistema no cumple este umbral, el diseño se considera no validado para el criterio de consistencia eventual.
 
-*(En el experimento se definirá un valor objetivo para TFO y se documentará cómo se mide en cada componente.)*
+### Casos Happy / Unhappy
+
+| Caso | Condición | Interpretación |
+|------|-----------|----------------|
+| **Happy path** | TFO &lt; 3 min y ausencia de PII verificada en User Service, Reader, Reservas y Analytics. | Hipótesis validada: la propagación distribuida y el diseño permiten cumplir el derecho al olvido en tiempo acotado. |
+| **Unhappy path 1** | El evento "UsuarioOlvidado" **se pierde en el Message Broker** (no llega a uno o más consumidores, o se descarta). | Fallo de infraestructura o configuración; TFO no se alcanza o queda PII en algún sistema. Refutar o ajustar: garantías del broker (persistencia, reintentos, dead-letter). |
+| **Unhappy path 2** | El **módulo de Analytics falla en borrar la PII** dentro del umbral (ej. no procesa el evento a tiempo, o el pipeline no anonimiza en &lt; 3 min). | Cuello de botella en Analytics; TFO &gt; 3 min o PII residual en reportes. Refutar o ajustar: capacidad del consumidor, timeouts, monitoreo. |
+
+Definir estos umbrales y casos **antes** de ejecutar el experimento permite interpretar los resultados de forma objetiva (validar o refutar la hipótesis).
 
 ### Cómo hacer el TFO medible
 
@@ -55,7 +63,7 @@ Para que el experimento entregue un **valor numérico** (ej. “TFO = 47 s”), 
 | **TFO** | TFO = *max*(T1, T2, T3, …) − T0 (tiempo hasta que el **último** consumidor termina). | Consulta a auditoría o agregación de eventos de completado. |
 | **Verificación** | Opcional: script o prueba que tras TFO consulte cada sistema (reader, reservas, reportes) por ese usuario y verifique ausencia de PII; si algo sigue visible, TFO no es válido y hay que investigar. | Queries de verificación + resultado pass/fail. |
 
-Con esto el experimento puede reportar, por ejemplo: *“TFO medido: 45 s (User Service 0 s, Reader 12 s, Reservas 28 s, Analytics 45 s)”* y comparar contra un objetivo (ej. TFO &lt; 2 min).
+Con esto el experimento puede reportar, por ejemplo: *“TFO medido: 45 s (User Service 0 s, Reader 12 s, Reservas 28 s, Analytics 45 s)”* y comparar contra un objetivo (meta TFO &lt; 3 min; Happy si se cumple, Unhappy si se supera o hay pérdida de evento / fallo de Analytics).
 
 > **Incertidumbre retadora.** Medir el TFO en una red distribuida es difícil; por eso se explicitan T0, eventos de completado y la fórmula TFO = max(completados) − T0. El objetivo de la hipótesis de diseño es reducir esa incertidumbre: que el experimento **produzca una medición** y permita decidir si el diseño es aceptable o hay que ajustarlo.
 

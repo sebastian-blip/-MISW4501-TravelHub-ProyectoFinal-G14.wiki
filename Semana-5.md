@@ -1,4 +1,4 @@
-# Entregable Semana 5 - Proyecto TravelHub
+# Entregable Semana 5 - Proyecto TravelHub *(actualizado con feedback del tutor)*
 
 ## Instrucciones
 
@@ -11,7 +11,7 @@ Realizar la entrega de la semana de acuerdo a las indicaciones del video y tenie
 | # | Criterio | Puntos |
 |---|----------|--------|
 | 1 | Documento de arquitectura refinado y detallado (vista funcional, despliegue, información, patrones) | **40** |
-| 2 | Diseño final de los experimentos (propósito, respuesta esperada, interpretación, tecnologías, esfuerzos) | **38** |
+| 2 | Diseño final de los experimentos que permitan validar o refutar las hipótesis de diseño (propósito, respuesta esperada, interpretación, tecnologías, esfuerzos; umbrales numéricos y casos Happy/Unhappy) | **30** |
 | 3 | Documento versión 3 de la estrategia de pruebas | **2** |
 | 4 | Plan de trabajo y tablero actualizados | **10** |
 | 5 | Video con evidencias | **10** |
@@ -50,9 +50,9 @@ Se incluye la vista de información con los **modelos de datos**, **flujos de co
 
 ---
 
-## 2. Diseño final de los experimentos (38 puntos)
+## 2. Diseño final de los experimentos (30 puntos)
 
-Se incluye el **diseño final** de los experimentos con la siguiente información sobre **cada uno**: propósito, respuesta esperada, interpretación de los resultados, tecnologías y esfuerzos asociados.
+Se incluye el **diseño final** de los experimentos que permitan validar o refutar las hipótesis de diseño, con la siguiente información sobre **cada uno**: propósito, respuesta esperada, interpretación de los resultados, tecnologías y esfuerzos asociados. Incluye **umbrales numéricos** definidos antes de experimentar y **casos Happy/Unhappy** (p. ej. para PoC-5: meta TFO &lt; 3 min; Unhappy: evento perdido en el broker o Analytics no borra PII en ese tiempo).
 
 | Experimento | Enlace |
 |-------------|--------|
@@ -94,7 +94,7 @@ Se entrega **video con evidencias**.
 - [ ] Vista de despliegue: componentes y asignación a nodos (10 pts)
 - [ ] Vista de información: modelos de datos, flujos, estructuras, replicación (10 pts)
 - [ ] Patrones de diseño detallado: razonamiento y relación con ASRs (10 pts)
-- [ ] Diseño final experimentos: propósito, respuesta esperada, interpretación, tecnologías, esfuerzos (38 pts)
+- [ ] Diseño final experimentos: propósito, respuesta esperada, interpretación, tecnologías, esfuerzos, umbrales y Happy/Unhappy (30 pts)
 - [ ] Estrategia de pruebas versión 3 (2 pts)
 - [ ] Plan de trabajo y tablero actualizados (10 pts)
 - [ ] Video con evidencias (10 pts)
