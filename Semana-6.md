@@ -22,7 +22,7 @@ En esta semana se documenta la **ejecución y cierre** del experimento PoC-5 (cu
 - Web
 
 ---
-# Avance Semana X – PoC-1 CQRS y Consistencia Eventual
+# Avance PoC-1 CQRS y Consistencia Eventual
 
 ## Objetivo del avance
 
@@ -30,7 +30,7 @@ Dejar implementada la base técnica del experimento para poder medir la ventana 
 
 ---
 
-## ✅ Avances realizados
+##  Avances realizados
 
 ### Servicio modular unificado
 
