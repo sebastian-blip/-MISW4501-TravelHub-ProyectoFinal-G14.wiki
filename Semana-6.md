@@ -19,7 +19,7 @@ En esta semana se documenta la **ejecución y cierre** del experimento PoC-5 (cu
 - [Mobile](https://www.figma.com/proto/dW0hI7SB01HX9bbKPcLV8k/Prototipo-1.0?page-id=0%3A1&node-id=2-2&viewport=140%2C290%2C0.54&t=Jr5cCIjnDJhD6zKj-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=2%3A2&show-proto-sidebar=1)
 
 
-- [Web](https://www.figma.com/design/nm4lDG0Wmy5KjBFvWGKGY2/TravelHub-MVP-Web?node-id=0-1&t=tT5EuBMmtAlsxVaO-1)
+- [Web](https://www.figma.com/proto/nm4lDG0Wmy5KjBFvWGKGY2/TravelHub-MVP-Web?node-id=1-3&p=f&t=CtzpwpMRHMj6aYCk-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A3)
 
 ---
 # Avance PoC-1 CQRS y Consistencia Eventual
