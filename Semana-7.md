@@ -34,7 +34,7 @@ Versión web que incluye **navegación a la funcionalidad definida**.
 
 | Elemento | Contenido / Enlace |
 |----------|--------------------|
-| Prototipo web | *(Enlace al prototipo Figma o despliegue)* |
+| Prototipo web | [TravelHub MVP Web (Figma)](https://www.figma.com/proto/nm4lDG0Wmy5KjBFvWGKGY2/TravelHub-MVP-Web?node-id=1-3&p=f&t=CtzpwpMRHMj6aYCk-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A3) |
 
 ---
 
@@ -44,7 +44,7 @@ Versión móvil que incluye **navegación sobre la funcionalidad definida**.
 
 | Elemento | Contenido / Enlace |
 |----------|--------------------|
-| Prototipo móvil | *(Enlace al prototipo Figma o APK/despliegue)* |
+| Prototipo móvil | [Prototipo 1.0 Mobile (Figma)](https://www.figma.com/proto/dW0hI7SB01HX9bbKPcLV8k/Prototipo-1.0?page-id=0%3A1&node-id=2-2&viewport=140%2C290%2C0.54&t=9awTHbwBXCULI2fu-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=2%3A2&show-proto-sidebar=1) |
 
 ---
 
