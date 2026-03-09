@@ -82,9 +82,15 @@ La latencia y ventana de inconsistencia generada por CQRS permite a usuarios ver
 
 # 7. Resultados 
 
+Nota:
+El código fuente utilizado para la ejecución de este experimento se encuentra disponible en el repositorio, en la carpeta poc1.
+
 A continuación, se presentan los resultados obtenidos tras la ejecución del experimento de consistencia eventual en el sistema de reservas de hoteles. 
 
 ## 7.1 Tabla de Métricas
+
+<img width="931" height="186" alt="image" src="https://github.com/user-attachments/assets/c639761a-e0aa-4156-87f8-f6cacfd74763" />
+
 
 | Métrica                | Valor          |
 |------------------------|---------------|
@@ -97,7 +103,46 @@ A continuación, se presentan los resultados obtenidos tras la ejecución del ex
 > tasa_inconsistencia = lecturas_inconsistentes / total_lecturas  
 > tasa_inconsistencia = 15 / 234 ≈ **0.064** (6.4%)
 
-## 7.2 Ventanas de inconsistencia
+## 7.2 Metricas de locust 
+
+<img width="1479" height="265" alt="image" src="https://github.com/user-attachments/assets/5c9b8269-178d-4dd5-a610-2a47d2706bfd" />
+
+
+A continuación se presenta el análisis de desempeño del sistema obtenido durante la ejecución del experimento, basado en los resultados reportados por **Locust**:
+
+### Solicitudes GET `/hotels/search`
+
+- **Total de solicitudes:** 412
+- **Fallos:** 0 (0.00%)  
+  *No se observaron errores en las consultas de disponibilidad.*
+- **Tiempo promedio de respuesta:** 22,853 ms (~22.8 s)
+- **Tiempo mínimo:** 1,561 ms
+- **Tiempo máximo:** 86,786 ms (~86.8 s)
+- **Mediana:** 22,000 ms
+- **Solicitudes por segundo:** 2.04
+- **Fallos por segundo:** 0.00
+
+Nota: El número de lecturas reportado en esta métrica puede ser mayor que el total de lecturas mencionado anteriormente (234), ya que aquí se contabilizan todas las consultas realizadas, tanto por el usuario A (quien realiza búsquedas antes de reservar) como por el usuario B (quien solo consulta disponibilidad de habitaciones). Por ello, esta métrica refleja el total de lecturas efectuadas por todos los tipos de usuarios, no únicamente las asociadas a una reserva.
+
+### Solicitudes POST `/reservations`
+
+- **Total de solicitudes:** 157
+- **Fallos:** 13 (8.28%)  
+  *La tasa de fallos en las reservas es relativamente alta.*
+- **Tiempo promedio de respuesta:** 14,945 ms (~14.9 s)
+- **Tiempo mínimo:** 42 ms
+- **Tiempo máximo:** 55,418 ms (~55.4 s)
+- **Mediana:** 5,600 ms
+- **Solicitudes por segundo:** 0.78
+- **Fallos por segundo:** 0.06
+
+### Observaciones
+
+- **Latencia elevada:** Ambos endpoints presentan una latencia promedio y máxima considerable, especialmente en consultas de hoteles.
+- **Tasa de error en reservas:** Las operaciones `POST /reservations` muestran un 8.3% de errores, lo que puede estar asociado a concurrencia, ventanas de inconsistencia o saturación en el sistema de procesamiento de eventos..
+
+
+## 7.3 Ventanas de inconsistencia
 
 Durante el experimento se detectaron ventanas temporales en las cuales las lecturas devolvieron habitaciones reservadas como disponibles, evidenciando la naturaleza eventual del proceso de propagación de eventos.
 
@@ -117,7 +162,7 @@ Retraso de consistencia observado: 4s
 
 ---
 
-## 7.3 Resumen de métricas
+## 7.4 Resumen de métricas
 
 - **Total de reservas:** 144
 - **Total de lecturas:** 234
@@ -126,7 +171,7 @@ Retraso de consistencia observado: 4s
 - **Ventana de inconsistencia típica:** 3–4 segundos
 
 
-## 7.4 Instancias corriendo en aws
+## 7.5 Instancias corriendo en aws
 
 <img width="1594" height="42" alt="image" src="https://github.com/user-attachments/assets/3169064f-13b3-4565-ac18-e8fd0e9bb8a8" />
 Se observa la ip de la instancia en ec2 donde se  desplegaron los servicios
