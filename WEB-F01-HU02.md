@@ -1,6 +1,6 @@
 ## Historia de usuario detallada
 
-| Identificador           | HU005 |
+| Identificador           | F01-HU002 |
 |-------------------------|------------------------------------|
 | Nombre                  | Aplicación de filtros avanzados |
 | Descripción             | Como viajero, quiero aplicar filtros como número de huéspedes y amenidades para refinar los resultados según mis preferencias. |
