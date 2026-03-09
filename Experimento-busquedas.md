@@ -80,15 +80,83 @@ La latencia y ventana de inconsistencia generada por CQRS permite a usuarios ver
 
 ---
 
-## 7. Resultados (pendiente de ejecución)
+# 7. Resultados 
 
-(Espacio para llenar tras la ejecución: incluir tablas, ventanas de inconsistencia, métricas y evidencias —capturas/logs— de las pruebas.)
+A continuación, se presentan los resultados obtenidos tras la ejecución del experimento de consistencia eventual en el sistema de reservas de hoteles. 
+
+## 7.1 Tabla de Métricas
+
+| Métrica                | Valor          |
+|------------------------|---------------|
+| Total de reservas      | **144**       |
+| Total de lecturas      | **234**       |
+| Lecturas inconsistentes| **15**        |
+| Tasa de inconsistencia | **0.064**     |
+
+> **Cálculo tasa de inconsistencia:**  
+> tasa_inconsistencia = lecturas_inconsistentes / total_lecturas  
+> tasa_inconsistencia = 15 / 234 ≈ **0.064** (6.4%)
+
+## 7.2 Ventanas de inconsistencia
+
+Durante el experimento se detectaron ventanas temporales en las cuales las lecturas devolvieron habitaciones reservadas como disponibles, evidenciando la naturaleza eventual del proceso de propagación de eventos.
+
+### Ejemplo de logs:
+
+```
+[2026-03-09 01:12:06] Reserva creada para habitación 302
+[2026-03-09 01:12:07] Lectura detecta habitación 302 como disponible (lectura inconsistente)
+[2026-03-09 01:12:11] Lectura ya no muestra habitación 302 (consistencia alcanzada)
+Retraso de consistencia observado: 4s
+```
+
+### Captura de dashboard Grafana (añadir imagen)
+
+<img width="753" height="927" alt="image" src="https://github.com/user-attachments/assets/8713cd23-c282-489f-ae04-fe7e01e007ab" />
+
 
 ---
 
-## 8. Conclusiones (pendiente)
+## 7.3 Resumen de métricas
 
-(Espacio para determinar si la arquitectura CQRS cumple, condiciones de riesgo aceptable o mitigaciones requeridas.)
+- **Total de reservas:** 144
+- **Total de lecturas:** 234
+- **Lecturas inconsistentes:** 15
+- **Tasa de inconsistencia:** 6.4%
+- **Ventana de inconsistencia típica:** 3–5 segundos (según logs y dashboards
+
+
+## 7.4 Instancias corriendo en aws
+
+<img width="1594" height="42" alt="image" src="https://github.com/user-attachments/assets/3169064f-13b3-4565-ac18-e8fd0e9bb8a8" />
+Se observa la ip de la instancia en ec2 donde se  desplegaron los servicios
+
+**Contenedores Corriendo los servicios:**
+
+<img width="1845" height="699" alt="image" src="https://github.com/user-attachments/assets/03ca02aa-baef-41d5-b10c-5b495633c828" />
+
+**Locust**
+
+<img width="1845" height="665" alt="image" src="https://github.com/user-attachments/assets/1eb07da3-de2b-42e8-9c2c-5a5dcc4df6e0" />
+
+
+
+---
+
+# 8. Conclusiones 
+
+A partir de los resultados obtenidos:
+
+- **La arquitectura CQRS con consistencia eventual cumple con el comportamiento esperado:**  
+  El sistema converge hacia la disponibilidad correcta en un tiempo razonable tras operaciones concurrentes de reserva y consulta.
+- **Las inconsistencias observadas están dentro de ventanas temporales predecibles** y, en función de la tasa (~6%), se consideran aceptables para escenarios donde la inmediatez absoluta no es crítica.
+- **Condiciones de riesgo aceptables:**  
+  El sistema puede tolerar retrasos breves en la propagación de reservas, siempre que existan mecanismos para evitar dobles reservas (por ejemplo, validaciones al confirmar una reserva).
+- **Mitigaciones posibles:**  
+  - Implementar "read-after-write" para los usuarios que acaban de reservar.
+  - Optimizar la latencia del procesamiento de eventos (Kafka consumer).
+  - Revisar la configuración del consumer y la infraestructura para reducir el retraso de consistencia.
+
 ---
 
 [← Volver a Semana 4](Semana-4) | [Diseño del experimento de arquitectura](Semana-4#13-diseño-del-experimento-de-arquitectura-28-puntos)
