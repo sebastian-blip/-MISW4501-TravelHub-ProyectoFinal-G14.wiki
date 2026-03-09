@@ -123,7 +123,7 @@ Retraso de consistencia observado: 4s
 - **Total de lecturas:** 234
 - **Lecturas inconsistentes:** 15
 - **Tasa de inconsistencia:** 6.4%
-- **Ventana de inconsistencia típica:** 3–5 segundos (según logs y dashboards
+- **Ventana de inconsistencia típica:** 3–4 segundos
 
 
 ## 7.4 Instancias corriendo en aws
@@ -152,10 +152,6 @@ A partir de los resultados obtenidos:
 - **Las inconsistencias observadas están dentro de ventanas temporales predecibles** y, en función de la tasa (~6%), se consideran aceptables para escenarios donde la inmediatez absoluta no es crítica.
 - **Condiciones de riesgo aceptables:**  
   El sistema puede tolerar retrasos breves en la propagación de reservas, siempre que existan mecanismos para evitar dobles reservas (por ejemplo, validaciones al confirmar una reserva).
-- **Mitigaciones posibles:**  
-  - Implementar "read-after-write" para los usuarios que acaban de reservar.
-  - Optimizar la latencia del procesamiento de eventos (Kafka consumer).
-  - Revisar la configuración del consumer y la infraestructura para reducir el retraso de consistencia.
 
 ---
 
