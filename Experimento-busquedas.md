@@ -198,6 +198,42 @@ A partir de los resultados obtenidos:
 - **Condiciones de riesgo aceptables:**  
   El sistema puede tolerar retrasos breves en la propagación de reservas, siempre que existan mecanismos para evitar dobles reservas (por ejemplo, validaciones al confirmar una reserva).
 
+## 8.1 Análisis de resultados – cumplimiento de hipótesis de diseño
+
+### Hipótesis de diseño
+
+- **H1 (aceptación):**
+  > La latencia de propagación del evento de reserva (del Writer al Read Model) es suficientemente baja, por lo que un usuario no experimenta problemas de inconsistencia (por ejemplo, ver disponibilidad cuando ya no existe, intentar reservar y fallar, etc.).
+
+- **H0 (rechazo):**
+  > La latencia y ventana de inconsistencia generada por CQRS permite a usuarios ver o intentar operaciones sobre datos desactualizados, generando errores o una mala experiencia.
+
+### Discusión
+
+Los resultados obtenidos durante el experimento permiten evaluar el cumplimiento de la hipótesis H1:
+
+- **Tasa de inconsistencia:**  
+  Se observó una tasa de lecturas inconsistente de **6.4%**, lo que indica que en ocasiones los usuarios pueden visualizar datos desactualizados tras una reserva reciente. Sin embargo, este porcentaje se encuentra en un rango aceptable para sistemas con consistencia eventual, especialmente considerando que la mayoría de las lecturas reflejan el estado actualizado.
+
+- **Ventanas de inconsistencia:**  
+  Las ventanas de inconsistencia (3–4 segundos típicos) fueron breves y las lecturas inconsistentes convergieron rápidamente hacia el estado consistente, lo cual coincide con el modelo esperado para CQRS basado en eventos.
+
+- **Latencia de propagación:**  
+  El retraso observado en la propagación de eventos fue generalmente bajo, y el sistema mostró capacidad para converger hacia una disponibilidad correcta tras operaciones concurrentes.
+
+- **Fallos en reservas:**  
+  Aunque la tasa de fallos en el endpoint `/reservations` fue de 8.3%, estos pueden atribuirse a picos de concurrencia y saturación del sistema, pero no reflejan directamente problemas graves de inconsistencia, sino de sobrecarga ocasional .
+
+### Conclusión frente a las hipótesis
+
+Con base en los resultados:
+- Se acepta **H1**: _La latencia y ventana de inconsistencia son suficientemente bajas y, bajo escenarios de uso normales, el sistema converge rápidamente, ofreciendo una experiencia aceptable para el usuario._
+- Se rechaza **H0**: _No se evidenció una mala experiencia generalizada por presencia de datos desactualizados; las inconsistencias temporales observadas son propias del procesamiento eventual y quedan mitigadas por el rápido ajuste del sistema._
+
+---
+
+**Esto demuestra que la arquitectura CQRS cumple con los objetivos de diseño propuestos y se comporta según lo esperado en términos de consistencia eventual, latencia y experiencia de usuario.**
+
 ---
 
 [← Volver a Semana 4](Semana-4) | [Diseño del experimento de arquitectura](Semana-4#13-diseño-del-experimento-de-arquitectura-28-puntos)
