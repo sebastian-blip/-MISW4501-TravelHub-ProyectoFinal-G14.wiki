@@ -81,7 +81,7 @@ Modelos de arquitectura y diseño **ajustados conforme a los resultados de exper
 | Vista funcional | [Vista funcional](Vista-Funcional-TravelHub) *(actualizada si aplica)* |
 | Vista de información | [Vista de información](vista-información) *(actualizada si aplica)* |
 | Vista de despliegue | [Vista de despliegue](vista-despliegue) *(actualizada si aplica)* |
-| Patrones / integraciones / experimentos | [Hoja de trabajo](Hoja-de-trabajo), [Core](Core‐diagrama), [integraciones](integraciones), [experimentos](Experimento-busquedas), [PoC-5](Experimento-derecho-olvido) |
+| Patrones / integraciones / experimentos | [Hoja de trabajo](Hoja-de-trabajo), [Core](Core‐diagrama), [integraciones](integraciones), [PoC-5](Experimento-busquedas), [PoC-5](Experimento-derecho-olvido) |
 
 *(Indicar en esta sección o en los documentos enlazados qué ajustes se realizaron a los modelos o al diseño a partir de los resultados de la experimentación.)*
 
