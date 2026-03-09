@@ -19,4 +19,5 @@
 |                         | * El tiempo de actualización de los resultados después de aplicar filtros debe ser menor a **800 ms en el percentil 95**. |
 |                         | * La interfaz debe ser responsiva y adaptarse correctamente a diferentes tamaños de pantalla. |
 | Mockups                 | <img src="https://github.com/user-attachments/assets/1ee8f595-7285-4942-8fdc-2ea3d02b6066" />|
+|                         | <img src="https://github.com/user-attachments/assets/deb46043-5ba5-45ca-a923-5cfdd72fc451" />|
 | Autor                   | Alejandra Pinzón Suárez |
