@@ -4,153 +4,221 @@
 
 ## 1. Performance (Rendimiento)
 
-### Historia A1 – Tiempo de respuesta en búsquedas
-Como viajero  
-Quiero que las búsquedas de hospedaje respondan en menos de 800 ms  
-Para poder comparar opciones rápidamente y no abandonar la plataforma  
+### A1 – Tiempo de respuesta en búsquedas
 
-Criterios de aceptación:
-- El 95% de las búsquedas responde en menos de 800 ms
-- El percentil 99 de búsquedas críticas es menor a 1 segundo
-- Se ejecutan pruebas de carga con picos estacionales
+**Como:** Viajero  
+**Quiero:** Que las búsquedas de hospedaje respondan en menos de 800 ms  
+**Para:** Comparar opciones rápidamente y no abandonar la plataforma
+
+**Criterios de aceptación:**
+- El 95% de las búsquedas responde en menos de 800 ms.
+- El percentil 99 de búsquedas críticas es menor a 1 segundo.
+- Pruebas de carga con simulación de picos estacionales.
+
+**Detalle arquitectónico:**  
+- **Indices y optimización de queries:** En la base de datos PostgreSQL se definen índices adecuados para búsquedas rápidas sobre tablas de Viaje y Lugar.
+- **Caché de resultados frecuentes:** Se emplea Redis/Memcached en el backend para cachear respuestas y reducir consultas repetidas.
+- **EndPoints REST eficientes:** Los microservicios del backend ofrecen endpoints optimizados y paginados, evitando cargas pesadas.
+- **Capas de monitoreo:** Se utiliza un APM conectado al backend para monitorear cada búsqueda y alertar ante degradación.
+- **Componentes involucrados:** Cliente web y móvil, backend centralizado, caché intermedio (Redis), base de datos PostgreSQL (ver vista de despliegue).
 
 ---
 
 ## 2. Escalabilidad
 
-### Historia A2 – Escalado automático en temporadas altas
-Como responsable de infraestructura  
-Quiero que la plataforma escale automáticamente en picos de demanda  
-Para soportar eventos como Semana Santa o Navidad sin rechazar transacciones  
+### A2 – Escalado automático en temporadas altas
 
-Criterios de aceptación:
-- Incrementar la capacidad de procesamiento de 150 TPM (transacciones por minuto) a un pico de 800 TPM sin degradación del servicio ni rechazo de peticiones durante temporadas altas
-- El autoescalado se activa por uso de CPU y latencia
-- Existen pruebas de estrés documentadas
+**Como:** Responsable de infraestructura  
+**Quiero:** Que la plataforma escale automáticamente ante picos de demanda  
+**Para:** Soportar eventos como Semana Santa o Navidad sin rechazar transacciones
+
+**Criterios de aceptación:**
+- Procesamiento escala de 150 a 800 TPM sin degradación.
+- Escalado automático por uso de CPU y latencia.
+- Pruebas de estrés documentadas.
+
+**Detalle arquitectónico:**  
+- **Autoescalado horizontal:** El backend se despliega en nodos autoescalables en plataformas como AWS/GCP/Heroku; reglas de escalado por CPU y tiempo de respuesta.
+- **Orquestador de contenedores:** Uso de Kubernetes (u otro) para gestionar réplicas y distribuir tráfico desde el balanceador de carga.
+- **Balanceo de carga:** Configuración centralizada para soportar balanceo entre instancias del backend.
+- **Pruebas de estrés:** Simulación de tráfico masivo con herramientas y ajuste dinámico de configuraciones.
+- **Monitoreo y logs:** Las transacciones como Reservas y búsquedas se auditan y monitorean para identificar cuellos de botella.
 
 ---
 
 ## 3. Disponibilidad y Resiliencia
 
-### Historia A3 – Despliegues sin interrupción
-Como equipo de operaciones  
-Quiero desplegar nuevas versiones sin downtime  
-Para evitar afectar reservas activas  
+### A3 – Despliegues sin interrupción
 
-Criterios de aceptación:
-- Uso de despliegues blue-green o canary
-- Rollback automático en menos de 5 minutos
-- Health checks obligatorios antes de exponer tráfico
+**Como:** Operaciones  
+**Quiero:** Desplegar versiones sin downtime  
+**Para:** No afectar reservas activas
+
+**Criterios:**
+- Blue-green/canary deployments.
+- Rollback en <5 min.
+- Health checks obligatorios.
+
+**Detalle arquitectónico:**  
+- **Despliegue blue-green/canary:** Integración continua que permite subir una nueva versión a un entorno aislado, dirigir progresivamente tráfico, y revertir si hay errores.
+- **Rollback automático:** Scripts y pipelines para deshacer despliegues en minutos en caso de fallas.
+- **Health checks robustos:** Antes de redirigir tráfico, se ejecutan pruebas automáticas sobre endpoints de Reserva, Usuario y Viaje.
+- **Logs y monitoreo continuo:** Se auditan hits y métricas clave para detectar errores post-despliegue.
 
 ---
 
 ## 4. Seguridad y Compliance
 
-### Historia A4 – Protección de datos de pago
-Como responsable de cumplimiento  
-Quiero que los datos de tarjeta nunca se almacenen en nuestras bases de datos  
-Para cumplir PCI-DSS 3.2.1 y reducir riesgos legales  
+### A4 – Protección de datos de pago
 
-Criterios de aceptación:
-- Tokenización obligatoria de datos de pago
-- Encriptación TLS 1.2 o superior en tránsito
-- No se almacenan PAN ni CVV
+**Como:** Responsable cumplimiento  
+**Quiero:** No almacenar datos de tarjeta  
+**Para:** Cumplir PCI-DSS
+
+**Criterios:**
+- Tokenización obligatoria.
+- Encriptación TLS 1.2+ (HTTPS).
+- Sin almacenamiento de PAN/CVV.
+
+**Detalle arquitectónico:**  
+- **Delegación de procesamiento a proveedores:** El backend nunca almacena ni procesa directamente datos sensibles, usa tokens generados por gateway de pago externo (integrado por API segura).
+- **TLS en todos los canales:** Todo el tráfico relacionado con pagos es por HTTPS, cubriendo desde clientes hasta backend y de backend a proveedor externo.
+- **Monitor de cumplimiento:** Escaneo de código/infraestructura para asegurar que nunca se registran o almacenan datos sensibles.
 
 ---
 
-### Historia A5 – Cumplimiento GDPR y LGPD
-Como usuario en Europa o Brasil  
-Quiero que mis datos personales sean tratados conforme a la ley  
-Para tener control sobre mi información  
+### A5 – Cumplimiento GDPR y LGPD
 
-Criterios de aceptación:
-- Implementación del derecho al olvido
-- Gestión de consentimientos activa
-- Registro auditado de accesos a datos
+**Como:** Usuario 
+**Quiero:** Control ley de mis datos  
+**Para:** Garantía legal
+
+**Criterios:**
+- Derecho al olvido.
+- Gestión de consentimientos.
+- Registro de accesos.
+
+**Detalle arquitectónico:**  
+- **Módulo de anonimización:** Funcionalidad en el backend para anonimizar y borrar definitivamente datos personales al ser requerido.
+- **Gestor de consentimientos:** Base de datos centralizada para almacenar consentimientos activos y su histórico.
+- **Auditoría de accesos:** Logs para registrar consultas, modificaciones y eliminaciones sobre datos personales (tablas Usuario y Reserva).
 
 ---
 
 ## 5. Consistencia de Datos
 
-### Historia A6 – Inventario en tiempo real
-Como hotel asociado  
-Quiero que la disponibilidad se actualice en segundos  
-Para evitar sobreventa y reclamos  
+### A6 – Inventario en tiempo real
 
-Criterios de aceptación:
-- Sincronización mediante webhooks
-- Actualización en menos de 5 segundos
-- Estrategia definida de resolución de conflictos
+**Como:** Hotel asociado  
+**Quiero:** Disponibilidad actualizada en segundos  
+**Para:** Evitar sobreventa
+
+**Criterios:**
+- Webhooks para sincronización.
+- <5 segundos de latencia.
+- Estrategia manejo conflictos.
+
+**Detalle arquitectónico:**  
+- **Sincronización con webhooks:** Los hoteles notifican a la plataforma mediante webhooks cuando hay cambios de disponibilidad (check-in/out).
+- **Procesamiento asíncrono:** El backend recibe el evento y actualiza en tiempo real tablas de Lugar/Viaje.
+- **Gestión de conflictos:** Estrategia de “último evento válido” y reconciliación automática si se detectan inconsistencias.
 
 ---
 
-### Historia A7 – Prevención de overbooking
-Como sistema de reservas  
-Quiero bloquear temporalmente una habitación durante el proceso de compra  
-Para evitar que dos usuarios reserven la misma habitación  
+### A7 – Prevención de overbooking
 
-Criterios de aceptación:
-- Bloqueo automático por 15 minutos
-- Liberación automática al expirar el tiempo
-- Auditoría de eventos de bloqueo
+**Como:** Sistema de reservas  
+**Quiero:** Bloquear habitación en compra  
+**Para:** Prevenir doble reserva
+
+**Criterios:**
+- Bloqueo automático 15 min.
+- Liberación automática.
+- Auditoría.
+
+**Detalle arquitectónico:**  
+- **Locks a nivel base de datos:** Al iniciar proceso de reserva, se bloquean los cupos disponibles para evitar doble asignación, liberándose si no se finaliza en el tiempo estipulado.
+- **Cron y expiraciones:** Proceso automático que libera bloqueos al expirar y genera logs de estos eventos.
+- **Auditoría completa:** Registro de todos los intentos, bloqueos y liberaciones para consulta y depuración.
 
 ---
 
 ## 6. Mantenibilidad y Evolución
 
-### Historia A8 – Integración rápida de proveedores de pago
-Como Product Owner  
-Quiero integrar un nuevo proveedor de pago en menos de 40 horas  
-Para responder rápidamente a cambios del mercado  
+### A8 – Integración rápida de proveedores de pago
 
-Criterios de aceptación:
-- APIs documentadas con OpenAPI
-- Cambios limitados al servicio de pagos
-- Cobertura de pruebas automatizadas mayor al 80%
+**Como:** Product Owner  
+**Quiero:** Integrar nuevo proveedor rapidamente 
+**Para:** Ágil ante cambios
+
+**Criterios:**
+- API OpenAPI documentada.
+- Cambios solo en servicio de pagos.
+- >80% pruebas automatizadas.
+
+**Detalle arquitectónico:**  
+- **Diseño modular:** Componente de pagos desacoplado con interfaces estándar y documentación generada automáticamente.
+- **Pruebas unitarias y de integración:** CI/CD obliga a testear la integración ante cambios.
+- **Versión de contratos:** Mantener versiones previas activas hasta migrar todas las dependencias.
 
 ---
 
-
 ## 7. Observabilidad y Operación
 
-### Historia A9 – Monitoreo integral del sistema
-Como equipo de operaciones  
-Quiero visibilidad completa de errores, latencia y transacciones  
-Para detectar problemas antes de que impacten al usuario  
+### A9 – Monitoreo integral del sistema
 
-Criterios de aceptación:
-- Logs centralizados
-- Métricas y alertas por servicio
-- Trazabilidad completa de reservas y pagos
+**Como:** Operaciones  
+**Quiero:** Visibilidad total  
+**Para:** Detectar problemas antes del usuario
+
+**Criterios:**
+- Logs centralizados.
+- Métricas/alertas por servicio.
+- Trazabilidad reservas y pagos.
+
+**Detalle arquitectónico:**  
+- **Sistema de logging centralizado:** Uso de ELK/EFK/Datadog para recolectar logs de todos los nodos backend.
+- **Dashboards y alertas:** Métricas en Grafana/Prometheus sobre latencia, errores, reservas y pagos.
+- **Trazabilidad end-to-end:** Uso de trazas correlacionadas por ID de reserva o transacción.
 
 ---
 
 ## 8. Detección y Fraude
 
-### Historia A10 – QR Check-in para aplicación móvil
+### A10 – QR Check-in para app móvil
 
-**Como** equipo de arquitectura  
-**Quiero** diseñar un sistema de check-in mediante código QR que funcione de manera segura y confiable  
-**Para** permitir que los huéspedes realicen check-in sin depender de agentes en el lobby y reducir tiempos de espera
+**Como:** Arquitectura  
+**Quiero:** QR check-in seguro  
+**Para:** Menor espera y sin agentes
 
-### Criterios de aceptación:
-* Generación de código QR único y temporal por reserva confirmada
-* Validación del QR en el dispositivo del hotel con verificación contra backend
-* Expiración automática del código QR después del check-in exitoso
-* Capacidad de funcionar con conectividad limitada (validación con cache y sincronización posterior)
-* Logs de auditoría completos de cada operación de check-in
+**Criterios:**
+- QR único/temporal por reserva.
+- Validación con backend en hotel.
+- Expiración y soporte offline.
+- Logs completos.
 
+**Detalle arquitectónico:**  
+- **Generación segura de QR:** Cada Reserva (core) genera un código QR único y firmado (JWT o similar) solo válido por un tiempo determinado.
+- **Validación dual:** Los dispositivos hoteleros pueden validar contra el backend (en línea) o con caché temporal si hay baja conectividad.
+- **Expiración automática:** El backend marca el QR como usado tras el primer check-in válido y sincroniza si hubo uso offline para evitar reuso.
+- **Auditoría:** Logging para cada acción de check-in asociada a la Reserva, Usuario y momento de operación.
 
-### Historia A11 – Detección temprana de fraude
-Como responsable de seguridad
-Quiero detectar y alertar transacciones sospechosas en tiempo casi real
-Para prevenir fraude financiero y proteger a los usuarios
+---
 
-Criterios de aceptación:
+### A11 – Detección temprana de fraude
 
-- El sistema debe detectar patrones de fraude y generar alertas
-- El tiempo de respuesta para la detección de anomalías debe ser menor a 2 segundos
-- Las alertas deben ser registradas y auditables
-- No se bloquean transacciones legítimas de forma masiva
+**Como:** Seguridad  
+**Quiero:** Alertar transacciones sospechosas casi en tiempo real  
+**Para:** Prevenir fraude
 
+**Criterios:**
+- Alertas automáticas.
+- <2 segundos reacción.
+- Auditoría.
 
+**Detalle arquitectónico:**  
+- **Motor de reglas/análisis ML:** Backend evalúa cada movimiento relevante en Reservas y pagos, usando heurísticas y/o modelos ML entrenados.
+- **Alerta y escalamientos automáticos:** Si se detecta anomalía o patrón sospechoso, se crea un alerta que puede escalarse según nivel crítico.
+- **Endpoint de administración y consulta:** Los operadores acceden por un dashboard central a los eventos y alertas generadas.
+- **Auditoría completa de incidentes:** Cada alerta y acción tomada queda registrada, permitiendo trazabilidad e investigación forense.
+- **Prevención de falsos positivos:** El motor refina sus reglas y aprende de feedback operacional para evitar bloqueos injustificados de usuarios legítimos.
