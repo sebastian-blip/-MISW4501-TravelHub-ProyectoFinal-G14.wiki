@@ -101,8 +101,11 @@ Versión inicial del **plan de trabajo** para los sprints 1, 2 y 3 de Proyecto F
 
 Versión inicial del **detalle de historias de usuario** (funcional y arquitectura) refinadas para el **Sprint 1** del Proyecto II.
 
+
+
 | Tipo | Enlace |
 |------|--------|
+| HUs Sprint 1 | [Historias de usuario priorizadas](https://github.com/users/sebastian-blip/projects/13/views/7)| 
 | Historias funcionales (Web) | [Historias de usuario Web](Historias-de-usuario-Web) *(o documento refinado Sprint 1)* |
 | Historias funcionales (Mobile) | [Historias de usuario Mobile](Historias-de-usuario-mobile) *(o documento refinado Sprint 1)* |
 | Historias de arquitectura | [Backlog de Arquitectura](Backlog-de-Arquitectura) *(o detalle Sprint 1)* |
