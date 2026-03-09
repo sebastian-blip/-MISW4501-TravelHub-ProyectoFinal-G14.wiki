@@ -8,6 +8,7 @@
 ****Funcionalidad**** | Código | Nombre | Descripción | Atributo de Calidad | Responsable
 -- | -- | -- | -- | -- | --
 WEB-F01 | [F01-HU01](WEB-F01-HU01) | Búsqueda básica de hospedajes | Como viajero quiero buscar hospedajes por ubicación y fechas para encontrar opciones disponibles para mi viaje | Disponibilidad | Juan José Peña
+WEB-F03 | [F03-HU01](WEB-F03-HU01) | Visualización del detalle de una propiedad | Como viajero Quiero ver el detalle completo de una propiedad Para evaluar si se ajusta a mis necesidades | Disponibilidad | Juan José Peña
 WEB-F08 | [F08-HU01](F08-HU01) | Autenticación de usuario con credenciales | Como usuario quiero iniciar sesión con mi correo electrónico y contraseña para acceder de forma segura a mi cuenta y gestionar mis reservas. | Seguridad | Alejandra Pinzón
 WEB-F08 | [F08-HU02](F08-HU02) | Validación de credenciales | Como sistema de autenticación quiero validar las credenciales ingresadas por el usuario para garantizar que solo usuarios autorizados accedan a la plataforma. | Seguridad | Alejandra Pinzón
 WEB-F08 | [F08-HU03](F08-HU03) | Cierre de sesión usuario | Como usuario quiero cerrar sesión de forma segura para proteger el acceso a mi cuenta en dispositivos compartidos. | Seguridad | Alejandra Pinzón
