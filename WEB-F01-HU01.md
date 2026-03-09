@@ -23,4 +23,5 @@
 |                         | * Si ocurre un error de conexión o no hay acceso a internet, debe mostrarse un mensaje de error y permitir reintentar la búsqueda. |
 |                         | * La interfaz debe ser responsiva y adaptarse correctamente a diferentes tamaños de pantalla. |
 | Mockups                 | <img src="https://github.com/user-attachments/assets/7b035ac5-bd12-4541-954c-e6aba9540aae" /> |
+|                         | <img src="https://github.com/user-attachments/assets/7f86acfa-d18e-4b02-be79-7a4e32f10174" /> |
 | Autor                   | Alejandra Pinzón Suárez |
