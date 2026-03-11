@@ -114,9 +114,10 @@ Versión inicial del **detalle de historias de usuario** (funcional y arquitectu
 
 ### 4.3 Plan de trabajo y tablero semanal (10 puntos)
 
-**Plan de trabajo y tablero** semanal actualizado.
+Se evidencia **actualización del plan de trabajo y tablero** en la plataforma seleccionada por el equipo (Azure DevOps, Jira, GitHub Projects, u otra).
 
-- **Tablero / plan semanal:** *(Enlace a GitHub Projects, Jira, Azure DevOps u otra plataforma)*
+- **Plan de trabajo (EDT u otro):** [EDT Actualizado - Semana 5](https://drive.google.com/file/d/1-ae82x6znorkeMlsSvOIwsytA9FHqrQr/view?usp=sharing).
+- **Tablero de actividades:** [Tablero actualizado Semana 5](https://github.com/users/sebastian-blip/projects/10)
 
 ---
 
