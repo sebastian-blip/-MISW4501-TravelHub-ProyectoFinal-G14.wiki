@@ -116,8 +116,8 @@ Versión inicial del **detalle de historias de usuario** (funcional y arquitectu
 
 Se evidencia **actualización del plan de trabajo y tablero** en la plataforma seleccionada por el equipo (Azure DevOps, Jira, GitHub Projects, u otra).
 
-- **Plan de trabajo (EDT u otro):** [EDT Actualizado - Semana 5](https://drive.google.com/file/d/1-ae82x6znorkeMlsSvOIwsytA9FHqrQr/view?usp=sharing).
-- **Tablero de actividades:** [Tablero actualizado Semana 5](https://github.com/users/sebastian-blip/projects/10)
+- **Plan de trabajo (EDT u otro):** [EDT Actualizado - Semana 7](https://drive.google.com/file/d/1-ae82x6znorkeMlsSvOIwsytA9FHqrQr/view?usp=sharing).
+- **Tablero de actividades:** [Tablero actualizado Semana 7](https://github.com/users/sebastian-blip/projects/10)
 
 ---
 
