@@ -236,7 +236,7 @@ graph TB
     class STORAGE1,STORAGE2 storageClass
 ```
 
-### Diagrama De despliegue Con Technologias 
+### Diagrama De despliegue Con Tecnologias
 
 ```mermaid
 graph TB
