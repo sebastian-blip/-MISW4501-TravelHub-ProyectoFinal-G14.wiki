@@ -5,7 +5,6 @@ Implementar el flujo principal de reserva de hospedajes en las plataformas web y
 ID Historia | Nombre de la HU | Story Points | Plataforma | Asignado a | Atributo de Calidad Asociado | Detalle |
 -- | -- | -- | -- | -- | -- | --  
 F01-HU01 | Búsqueda básica de hospedajes (usuario) | 3 | Web | Dev 1 | | [Link](WEB-F01-HU01)
-F01-HU02 | Aplicación de filtros avanzados | 5 | Web | Dev 5 || [Link](WEB-F01-HU02) 
 F02-HU01 | Visualización del listado de resultados | 1 | Web | Dev 4 | | [Link](WEB-F02-HU01)
 F03-HU01 | Visualización del detalle de una propiedad | 2 | Web | Dev 1 |   | [Link](WEB-F03-HU01)
 F05-HU01 | Agregar habitación al carrito | 1 | Web | Dev 5 |  | [Link](WEB-F05-HU01 )
@@ -22,5 +21,5 @@ F05-HU01 | Agregar habitación al carrito en app | 2 | Mobile | Dev 3 | | [Link]
 F07-HU02 | Creación de reserva desde la app | 8 | Mobile | Dev 3 |  | [Link](F07-HU02) 
 F02-HU03 | Ordenamiento inteligente de resultados | 1 | Mobile | Dev 5 | | [Link](F02-HU03)  
 F09-HU01 | Notificación de confirmación de reserva | 2 | Mobile | Dev 5 | | [Link](F09-HU01)  
-TOTAL    |     | 50 | | |||   
+TOTAL    |     | 43 | | |||   
 
