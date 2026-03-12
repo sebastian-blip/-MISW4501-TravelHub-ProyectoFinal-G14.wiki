@@ -4,10 +4,10 @@ Implementar el flujo principal de reserva de hospedajes en las plataformas web y
 ## Plan detallado de trabajo 
 ID Historia | Nombre de la HU | Story Points | Plataforma | Asignado a | Atributo de Calidad Asociado | Detalle |
 -- | -- | -- | -- | -- | -- | --  
-F01-HU01 | Búsqueda básica de hospedajes (usuario) | 3 | Web | Alejandra Pinzón | | [Link](WEB-F01-HU01)
-F02-HU01 | Visualización del listado de resultados | 1 | Web | Alejandra Pinzón | | [Link](WEB-F02-HU01)
-F03-HU01 | Visualización del detalle de una propiedad | 2 | Web | Alejandra Pinzón |   | [Link](WEB-F03-HU01)
-F05-HU01 | Agregar habitación al carrito | 1 | Web | Alejandra Pinzón |   | [Link](WEB-F05-HU01 )
+F01-HU01 | Búsqueda básica de hospedajes (usuario) | 3 | Web | Alejandra Pinzón | Performance | [Link](WEB-F01-HU01)
+F02-HU01 | Visualización del listado de resultados | 1 | Web | Alejandra Pinzón | Performance | [Link](WEB-F02-HU01)
+F03-HU01 | Visualización del detalle de una propiedad | 2 | Web | Alejandra Pinzón |  Performance  | [Link](WEB-F03-HU01)
+F05-HU01 | Agregar habitación al carrito | 1 | Web | Alejandra Pinzón | Confiabilidad, Usabilidad  | [Link](WEB-F05-HU01 )
 F07-HU01 | Cálculo automático de tarifa | 2 | Web | Héctor López |  | [Link](WEB-F07-HU01) 
 F06-HU01 | Formulario de pago con tokenización | 2 | Web | Miguel Angel Moreno | Seguridad | [Link](WEB-F06-HU01)
 F06-HU02 | Integración con pasarela Stripe o similar | 2 | Web | Sebastian Betancourth | Interoperabilidad, Disponibilidad | [Link](WEB-F06-HU02)
