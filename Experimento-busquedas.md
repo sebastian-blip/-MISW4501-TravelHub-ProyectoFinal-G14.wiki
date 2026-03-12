@@ -110,65 +110,80 @@ A continuación, se presentan los resultados obtenidos tras la ejecución del ex
 
 A continuación se presenta el análisis de desempeño del sistema obtenido durante la ejecución del experimento, basado en los resultados reportados por **Locust**:
 
-### Solicitudes GET `/hotels/search`
 
-- **Total de solicitudes:** 412
-- **Fallos:** 0 (0.00%)  
-  *No se observaron errores en las consultas de disponibilidad.*
-- **Tiempo promedio de respuesta:** 22,853 ms (~22.8 s)
-- **Tiempo mínimo:** 1,561 ms
-- **Tiempo máximo:** 86,786 ms (~86.8 s)
-- **Mediana:** 22,000 ms
-- **Solicitudes por segundo:** 2.04
-- **Fallos por segundo:** 0.00
+- **GET /hotels/search:**  
+  - Tiempo promedio: **22,853 ms (~22.8 s)**
+  - Mediana: 22,000 ms
+  - Tiempo mínimo: 1,561 ms
+  - Tiempo máximo: 86,786 ms (~86.8 s)
+  - Solicitudes: 412
+  - Fallos: 0
 
-Nota: El número de lecturas reportado en esta métrica puede ser mayor que el total de lecturas mencionado anteriormente (234), ya que aquí se contabilizan todas las consultas realizadas, tanto por el usuario A (quien realiza búsquedas antes de reservar) como por el usuario B (quien solo consulta disponibilidad de habitaciones). Por ello, esta métrica refleja el total de lecturas efectuadas por todos los tipos de usuarios, no únicamente las asociadas a una reserva.
+- **POST /reservations:**  
+  - Tiempo promedio: **14,945 ms (~14.9 s)**
+  - Mediana: 5,600 ms
+  - Tiempo mínimo: 42 ms
+  - Tiempo máximo: 55,418 ms (~55.4 s)
+  - Total de solicitudes: 157
+  - Fallos: 13 (8.28%)
 
-### Solicitudes POST `/reservations`
+### Meta de respuesta
 
-- **Total de solicitudes:** 157
-- **Fallos:** 13 (8.28%)  
-  *La tasa de fallos en las reservas es relativamente alta.*
-- **Tiempo promedio de respuesta:** 14,945 ms (~14.9 s)
-- **Tiempo mínimo:** 42 ms
-- **Tiempo máximo:** 55,418 ms (~55.4 s)
-- **Mediana:** 5,600 ms
-- **Solicitudes por segundo:** 0.78
-- **Fallos por segundo:** 0.06
+El objetivo del proyecto establece un tiempo máximo de **800 ms por búsqueda**.
 
-### Observaciones
+### Resultado
 
-- **Latencia elevada:** Ambos endpoints presentan una latencia promedio y máxima considerable, especialmente en consultas de hoteles.
-- **Tasa de error en reservas:** Las operaciones `POST /reservations` muestran un 8.3% de errores, lo que puede estar asociado a concurrencia, ventanas de inconsistencia o saturación en el sistema de procesamiento de eventos..
+La latencia observada es **considerablemente superior** a lo esperado. Sin embargo, es importante aclarar que **este experimento no tenía como objetivo principal validar la métrica de rendimiento**, sino analizar el comportamiento del sistema frente a **posibles inconsistencias de datos** derivadas del uso de **CQRS** y **consistencia eventual**.
+
+Por esta razón, los tiempos obtenidos no son representativos de un entorno optimizado. La latencia elevada puede explicarse principalmente por dos factores:
+
+1. **Ausencia de paginación en el endpoint de búsqueda**  
+   En el entorno de pruebas no se implementó paginación. Esto provoca que, a medida que aumenta el número de hoteles registrados, el endpoint de búsqueda deba procesar y retornar un mayor volumen de datos, incrementando el tiempo de respuesta.
+
+2. **Infraestructura limitada para las pruebas**  
+   Las pruebas se ejecutaron en una **instancia de tamaño reducido**, utilizada únicamente para facilitar la ejecución del experimento. Este tipo de infraestructura no está dimensionada para evaluar correctamente métricas de rendimiento.
+
+En consecuencia, **la latencia observada no debe interpretarse como un indicador del rendimiento final del sistema**, ya que en un entorno productivo se contemplan optimizaciones como paginación, ajuste de recursos de infraestructura y optimización de consultas.
 
 
-## 7.3 Ventanas de inconsistencia
+### 7.2.2 Latencia de propagación de reserva
 
-Durante el experimento se detectaron ventanas temporales en las cuales las lecturas devolvieron habitaciones reservadas como disponibles, evidenciando la naturaleza eventual del proceso de propagación de eventos.
+Durante el experimento se detectaron **ventanas de inconsistencia** en las que una reserva reciente no se reflejó en el modelo de lectura (Read Model) por 3–4 segundos. Esto indica la latencia de propagación interna en la arquitectura CQRS.
 
-### Ejemplo de logs:
-
+**Ejemplo de logs:**
 ```
 [2026-03-09 01:12:06] Reserva creada para habitación 302
 [2026-03-09 01:12:07] Lectura detecta habitación 302 como disponible (lectura inconsistente)
 [2026-03-09 01:12:11] Lectura ya no muestra habitación 302 (consistencia alcanzada)
-Retraso de consistencia observado: 4s
+```
+**Retraso de consistencia observado:** 4 s
+
+> **Análisis:** Esta latencia de propagación es la variable relevante para el riesgo de inconsistencia eventual. El sistema converge hacia la consistencia en un plazo razonable. Sin embargo, la latencia global de respuesta debe optimizarse para cumplir las metas del proyecto.
 ```
 
-### Captura de dashboard Grafana (añadir imagen)
+### Captura de dashboard Grafana 
 
 <img width="753" height="927" alt="image" src="https://github.com/user-attachments/assets/8713cd23-c282-489f-ae04-fe7e01e007ab" />
 
 
 ---
+## 7.3 Fallos en reservas
 
-## 7.4 Resumen de métricas
+La tasa de fallo en el endpoint `/reservations` fue de **8.3%**. Para investigar la causa:
+- Se analizaron registros de aplicación y de infraestructura.
+- Los errores corresponden a dos escenarios principales:
+  1. **Concurrencia alta:** Varios usuarios intentaron reservar la misma habitación casi simultáneamente, generando validaciones de integridad y rechazo de doble reserva.
+  2. **Saturación del procesamiento:** Se observaron picos de latencia y timeout en el backend durante ventanas de carga máxima.
+- No se encontraron evidencias de inconsistencia grave (doble reserva efectuada) gracias a validaciones finales en el modelo de escritura.
 
-- **Total de reservas:** 144
-- **Total de lecturas:** 234
-- **Lecturas inconsistentes:** 15
-- **Tasa de inconsistencia:** 6.4%
-- **Ventana de inconsistencia típica:** 3–4 segundos
+## 7.4 Manejo de inconsistencia y validación
+
+Durante las ventanas de inconsistencia (~6.4% de lecturas), los usuarios pueden ver habitaciones como disponibles cuando ya se han reservado recientemente. Si un usuario intenta reservar en ese intervalo, el sistema realiza una validación al confirmar la reserva:
+- Si la habitación ya está tomada, **la reserva es rechazada y el usuario recibe un mensaje de error** (“habitación no disponible”).
+- **No se permite la doble reserva,** y la integridad de datos se preserva.
+
+> **Justificación de tolerancia:**  
+> La tasa de inconsistencia (~6.4%) se considera aceptable sólo si el negocio define explícitamente los rangos tolerables. Actualmente no se cuenta con un requisito documentado respecto a límites de inconsistencia, por lo que se recomienda resolver esto con los responsables funcionales del proyecto.
 
 
 ## 7.5 Instancias corriendo en aws
@@ -188,51 +203,19 @@ Se observa la ip de la instancia en ec2 donde se  desplegaron los servicios
 
 ---
 
-# 8. Conclusiones 
+## 8. Conclusiones
 
-A partir de los resultados obtenidos:
+### 8.1 Cumplimiento de hipótesis
 
-- **La arquitectura CQRS con consistencia eventual cumple con el comportamiento esperado:**  
-  El sistema converge hacia la disponibilidad correcta en un tiempo razonable tras operaciones concurrentes de reserva y consulta.
-- **Las inconsistencias observadas están dentro de ventanas temporales predecibles** y, en función de la tasa (~6%), se consideran aceptables para escenarios donde la inmediatez absoluta no es crítica.
-- **Condiciones de riesgo aceptables:**  
-  El sistema puede tolerar retrasos breves en la propagación de reservas, siempre que existan mecanismos para evitar dobles reservas (por ejemplo, validaciones al confirmar una reserva).
+**H1 (aceptación):**  
+La latencia de propagación del evento de reserva (Writer a Read Model) fue de 3–4 segundos, suficiente para que la mayoría de los usuarios no experimenten inconsistencias graves. El sistema convergió rápidamente a consistencia tras reservas recientes.
 
-## 8.1 Análisis de resultados – cumplimiento de hipótesis de diseño
+**H0 (rechazo):**  
+No se produjeron experiencias inaceptables por datos desactualizados; los mecanismos de validación en el modelo de escritura previenen dobles reservas y brindan al usuario feedback en caso de error.
 
-### Hipótesis de diseño
+### 8.2 Brechas identificadas
 
-- **H1 (aceptación):**
-  > La latencia de propagación del evento de reserva (del Writer al Read Model) es suficientemente baja, por lo que un usuario no experimenta problemas de inconsistencia (por ejemplo, ver disponibilidad cuando ya no existe, intentar reservar y fallar, etc.).
-
-- **H0 (rechazo):**
-  > La latencia y ventana de inconsistencia generada por CQRS permite a usuarios ver o intentar operaciones sobre datos desactualizados, generando errores o una mala experiencia.
-
-### Discusión
-
-Los resultados obtenidos durante el experimento permiten evaluar el cumplimiento de la hipótesis H1:
-
-- **Tasa de inconsistencia:**  
-  Se observó una tasa de lecturas inconsistente de **6.4%**, lo que indica que en ocasiones los usuarios pueden visualizar datos desactualizados tras una reserva reciente. Sin embargo, este porcentaje se encuentra en un rango aceptable para sistemas con consistencia eventual, especialmente considerando que la mayoría de las lecturas reflejan el estado actualizado.
-
-- **Ventanas de inconsistencia:**  
-  Las ventanas de inconsistencia (3–4 segundos típicos) fueron breves y las lecturas inconsistentes convergieron rápidamente hacia el estado consistente, lo cual coincide con el modelo esperado para CQRS basado en eventos.
-
-- **Latencia de propagación:**  
-  El retraso observado en la propagación de eventos fue generalmente bajo, y el sistema mostró capacidad para converger hacia una disponibilidad correcta tras operaciones concurrentes.
-
-- **Fallos en reservas:**  
-  Aunque la tasa de fallos en el endpoint `/reservations` fue de 8.3%, estos pueden atribuirse a picos de concurrencia y saturación del sistema, pero no reflejan directamente problemas graves de inconsistencia, sino de sobrecarga ocasional .
-
-### Conclusión frente a las hipótesis
-
-Con base en los resultados:
-- Se acepta **H1**: _La latencia y ventana de inconsistencia son suficientemente bajas y, bajo escenarios de uso normales, el sistema converge rápidamente, ofreciendo una experiencia aceptable para el usuario._
-- Se rechaza **H0**: _No se evidenció una mala experiencia generalizada por presencia de datos desactualizados; las inconsistencias temporales observadas son propias del procesamiento eventual y quedan mitigadas por el rápido ajuste del sistema._
-
----
-
-**Esto demuestra que la arquitectura CQRS cumple con los objetivos de diseño propuestos y se comporta según lo esperado en términos de consistencia eventual, latencia y experiencia de usuario.**
+- **Latencia global de respuesta muy elevada** (22 s) comparada con la meta de proyecto (800 ms). Debe ser priorizada para mejora en ambiente de producción.
 
 ---
 
