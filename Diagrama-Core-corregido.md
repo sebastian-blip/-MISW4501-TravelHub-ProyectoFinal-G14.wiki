@@ -96,12 +96,12 @@ SAGA Pattern tradicional - innecesariamente complejo para flujo lineal
 - Inventory Service → PostgreSQL (consistency critical)
 
 **Read Model**:
-- Search Service → Elasticsearch (optimizado para queries complejas)
+- Search Service → (optimizado para queries complejas)
 - Cache Layer → Redis (consultas frecuentes)
 
 ### Integración con State Machine
 
-- **Query State** consulta Read Model (Elasticsearch/Redis) para búsquedas rápidas
+- **Query State** consulta Read Model  para búsquedas rápidas
 - **Create/Payment States** escriben en Write Model (PostgreSQL) para consistencia
 
 **Sincronización**: Write Model publica eventos → Read Model se actualiza asíncronamente
@@ -256,7 +256,7 @@ travelhub-core/
 │   │   │   └── ranking_algorithm.py
 │   │   ├── repositories/
 │   │   │   ├── __init__.py
-│   │   │   └── elasticsearch_repo.py
+│   │   │   
 │   │   └── schemas/
 │   │       ├── __init__.py
 │   │       └── search_schemas.py
