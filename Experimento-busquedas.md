@@ -159,7 +159,7 @@ Durante el experimento se detectaron **ventanas de inconsistencia** en las que u
 **Retraso de consistencia observado:** 4 s
 
 > **Análisis:** Esta latencia de propagación es la variable relevante para el riesgo de inconsistencia eventual. El sistema converge hacia la consistencia en un plazo razonable. Sin embargo, la latencia global de respuesta debe optimizarse para cumplir las metas del proyecto.
-```
+
 
 ### Captura de dashboard Grafana 
 
