@@ -8,6 +8,7 @@ F01-HU01 | Búsqueda básica de hospedajes (usuario) | 3 | Web | Dev 1 | | [Link
 F09-HU01 | Visualización de reservas (usuario) | 2 | Web | Dev 1 | | [Link](WEB-F09-HU01)   
 F02-HU02 | Paginación o carga incremental de resultados | 1 | Web | Dev 1 | | [Link]( )   
 F03-HU01 | Visualización del detalle de una propiedad | 2 | Web | Dev 1 |   | [Link](WEB-F03-HU01) 
+F07-HU02 | Creación de reserva en plataforma web | 5 | Web | Dev 1 |   | [Link](WEB-F07-HU02) 
 F01-HU01 | Búsqueda de hospedajes por criterios de viaje | 3 | Mobile | Dev 2 |  | [Link]( )  
 F01-HU03 | Búsqueda de hospedajes sin conexión a internet | 2 | Mobile | Dev 2 | | [Link]( )  
 F02-HU01 | Visualización del listado de hospedajes disponibles | 2 | Mobile | Dev 2 | | [Link]( )  
