@@ -10,7 +10,7 @@ F03-HU01 | Visualización del detalle de una propiedad | 2 | Web | Alejandra Pin
 F05-HU01 | Agregar habitación al carrito | 1 | Web | Alejandra Pinzón |   | [Link](WEB-F05-HU01 )
 F07-HU01 | Cálculo automático de tarifa | 2 | Web | Héctor López |  | [Link](WEB-F07-HU01) 
 F06-HU01 | Formulario de pago con tokenización | 2 | Web | Miguel Angel Moreno | Seguridad | [Link](WEB-F06-HU01)
-F06-HU02 | Integración con pasarela Stripe o similar | 2 | Web | Sebastian Betancourth | | [Link](WEB-F06-HU02)
+F06-HU02 | Integración con pasarela Stripe o similar | 2 | Web | Sebastian Betancourth | Interoperabilidad, Disponibilidad | [Link](WEB-F06-HU02)
 F06-HU03 | Procesamiento de pago con token | 2 | Web | Sebastian Betancourth |  | [Link](WEB-F06-HU03)  
 F07-HU02 | Creación de reserva en plataforma web | 5 | Web | Miguel Angel Moreno |   | [Link](WEB-F07-HU02)   
 F01-HU01 | Búsqueda de hospedajes por criterios de viaje | 3 | Mobile | Héctor López |  | [Link](F01-HU01)  
