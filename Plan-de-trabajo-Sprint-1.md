@@ -4,9 +4,9 @@ Implementar el flujo principal de reserva de hospedajes en las plataformas web y
 ## Plan detallado de trabajo 
 ID Historia | Nombre de la HU | Story Points | Plataforma | Asignado a | Atributo de Calidad Asociado | Detalle |
 -- | -- | -- | -- | -- | -- | --  
-F01-HU01 | Búsqueda básica de hospedajes (usuario) | 3 | Web | Dev 1 | | [Link](WEB-F01-HU01)
-F02-HU01 | Visualización del listado de resultados | 1 | Web | Dev 4 | | [Link](WEB-F02-HU01)
-F03-HU01 | Visualización del detalle de una propiedad | 2 | Web | Dev 1 |   | [Link](WEB-F03-HU01)
+F01-HU01 | Búsqueda básica de hospedajes (usuario) | 3 | Web | Dev 1 | Performance, Usabilidad | [Link](WEB-F01-HU01)
+F02-HU01 | Visualización del listado de resultados | 1 | Web | Dev 4 | Performance, Usabilidad | [Link](WEB-F02-HU01)
+F03-HU01 | Visualización del detalle de una propiedad | 2 | Web | Dev 1 | Performance, Usabilidad | [Link](WEB-F03-HU01)
 F05-HU01 | Agregar habitación al carrito | 1 | Web | Dev 5 |  | [Link](WEB-F05-HU01 )
 F07-HU01 | Cálculo automático de tarifa | 2 | Web | Dev 5 |  | [Link](WEB-F07-HU01) 
 F06-HU01 | Formulario de pago con tokenización | 2 | Web | Dev 4 |  | [Link](WEB-F06-HU01)
