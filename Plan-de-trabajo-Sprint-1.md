@@ -23,5 +23,6 @@ F07-HU01 | Cálculo automático de tarifa | 2 | Web | Dev 5 |  | [Link](WEB-F07-
 F02-HU03 | Ordenamiento inteligente de resultados | 1 | Mobile | Dev 5 | | [Link]( )  
 F05-HU01 | Agregar habitación al carrito | 1 | Web | Dev 5 |  | [Link](WEB-F05-HU01 ) 
 F09-HU01 | Notificación de confirmación de reserva | 2 | Mobile | Dev 5 | | [Link]( )  
-F01-HU02 | Aplicación de filtros avanzados | 5 | Web | Dev 5 || [Link](WEB-F01-HU02)   
+F01-HU02 | Aplicación de filtros avanzados | 5 | Web | Dev 5 || [Link](WEB-F01-HU02) 
+TOTAL |     | 45 | | |   
 
