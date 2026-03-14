@@ -6,3 +6,4 @@
 3. [Prototipo final WEB](https://www.figma.com/proto/nm4lDG0Wmy5KjBFvWGKGY2/TravelHub-MVP-Web?node-id=246-960&p=f&t=Eq6naAlLXi5owxeT-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A3)
 5. [Estrategia de Pruebas Final](https://drive.google.com/file/d/1NK3kG0idFP1ZZCH-rc2H_uWv2NZotSu3/view?usp=sharing)
 6. [Plan de trabajo Sprint 1](Plan-de-trabajo-Sprint-1)
+7. [Resultados Experimento Poc1- Corregido](poc1-resultados)
