@@ -1,6 +1,8 @@
 ## Objetivo del sprint
 Implementar el flujo principal de reserva de hospedajes en las plataformas web y móvil, permitiendo a los usuarios buscar hoteles, visualizar su información detallada, realizar una reserva y completar el pago para recibir la confirmación de la misma.
 
+Sprint 1 disponible en Jira -> [Proyecto TravelHub Jira](https://uniandes-team-travelhub.atlassian.net/jira/software/projects/TRAVEL/boards/1/backlog)
+
 ## Plan detallado de trabajo 
 | ID Historia | Nombre de la HU | Story Points | Plataforma | Asignado a | Atributo de Calidad Asociado | Detalle |
 |-------------|-----------------|-------------|------------|------------|------------------------------|---------|
