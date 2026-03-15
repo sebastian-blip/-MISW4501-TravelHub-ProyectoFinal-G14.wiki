@@ -2,8 +2,8 @@
 
 | Identificador           | F06 HU01 |
 |-------------------------|------------------------------------|
-| Nombre                  | Ingreso seguro de datos de pago |
-| Descripción             | Como usuario, quiero ingresar mis datos de pago en un formulario seguro que utilice tokenización para que la plataforma no almacene mi tarjeta y se reduzca el riesgo de fraude. |
+| Nombre                  | Pagar reserva |
+| Descripción             | Como usuario quiero pagar la reserva de un hospedaje de forma segura para confirmar mi alojamiento en las fechas seleccionadas. |
 | Criterios de aceptación | * El usuario debe poder acceder a un formulario de pago desde el proceso de confirmación de reserva. |
 |                         | * El formulario debe permitir ingresar la siguiente información de pago: |
 |                         |   * Número de tarjeta. |
