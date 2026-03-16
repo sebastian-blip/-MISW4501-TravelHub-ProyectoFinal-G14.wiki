@@ -14,3 +14,4 @@
 4. [Estrategia de Pruebas Final](https://drive.google.com/file/d/1Af6uzgmO7_Aworfv735674HF1WSF9nXS/view?usp=sharing)
 5. [Plan de trabajo Sprint 1](Plan-de-trabajo-Sprint-1)
 6. [Resultados Experimento Poc1- Corregido](poc1-resultados)
+7. [Diagrama De Despliegue Final](https://drive.google.com/file/d/1OX2TeVqxap6Y_-YFN08tTvuZAYiRVbzN/view?usp=sharing)
