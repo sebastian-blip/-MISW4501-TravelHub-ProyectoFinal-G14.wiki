@@ -475,6 +475,233 @@ graph TB
     class STORAGE1,STORAGE2 storageClass
 ```
 
+### Modelo de despliegue Final
+```mermaid
+graph TB
+  %% Multi-region deployment diagram (VPCs, AZs, Kubernetes nodes and protocols)
+  Internet((Internet))
+
+  subgraph EDGE_VPC["VPC - Edge (Public)"]
+    LB["Cloud Load Balancer\n(Global)"]
+    APIGW["API Gateway\n(Routing, Rate Limiting)"]
+    AUTH["Authentication\nJWT/OAuth, MFA, RBAC"]
+    SD["Service Discovery\nConsul / Eureka"]
+    LOAD["Load Balancer\nNginx/HAProxy (SSL/TLS)"]
+    MobileApp["Mobile App (iOS/Android)"]
+    WebApp["Web Application (React/Next.js)"]
+  end
+
+  MobileApp -->|"HTTPS 443"| APIGW
+  WebApp -->|"HTTPS 443"| APIGW
+  Internet -.-|"HTTPS 443"| LB
+  LB -.-|"HTTPS 443"| LOAD
+  LOAD -.-|"HTTPS 443"| APIGW
+  APIGW -->|"auth/authz"| AUTH
+  APIGW -.->|"service discovery"| SD
+
+  %% REGION 1
+  subgraph REGION1["REGION 1 - us-east-1"]
+    subgraph VPC_APP_R1["VPC - Application (Private) - R1"]
+      subgraph EKS_R1["EKS Cluster (K8s) - R1"]
+        direction TB
+        subgraph NAMESPACE_INGRESS_R1["Namespace: ingress"]
+          INGRESS_R1["Ingress Controller (NGINX/ALB)\n(NodePort/Ingress)"]
+        end
+
+        subgraph NAMESPACE_CORE_R1["Namespace: core"]
+          %% AZ replication: two AZs with pods (conceptual)
+          subgraph AZ1A_R1["AZ-1A"]
+            search_r1a["search-service (pods)\nport:8080"]
+            inventory_r1a["inventory-service (pods)\nport:8080"]
+            reservation_r1a["reservation-service (pods)\nport:8080"]
+            payment_r1a["payment-service (pods)\nport:8080"]
+            user_r1a["user-service (pods)\nport:8080"]
+            hotel_r1a["hotel-service (pods)\nport:8080"]
+            review_r1a["review-service (pods)\nport:8080"]
+          end
+          subgraph AZ1B_R1["AZ-1B"]
+            search_r1b["search-service (pods)\nport:8080"]
+            inventory_r1b["inventory-service (pods)\nport:8080"]
+            reservation_r1b["reservation-service (pods)\nport:8080"]
+            payment_r1b["payment-service (pods)\nport:8080"]
+            user_r1b["user-service (pods)\nport:8080"]
+            hotel_r1b["hotel-service (pods)\nport:8080"]
+            review_r1b["review-service (pods)\nport:8080"]
+          end
+        end
+
+        subgraph NAMESPACE_APOYO_R1["Namespace: apoyo"]
+          notification_r1a["notification-service (pods)\nport:8080"]
+          notification_r1b["notification-service (pods)\nport:8080"]
+          analytics_r1a["analytics-service (pods)\nport:8080"]
+          analytics_r1b["analytics-service (pods)\nport:8080"]
+          currency_r1a["currency-service (pods)\nport:8080"]
+          currency_r1b["currency-service (pods)\nport:8080"]
+          tour_r1a["tour-service (pods)\nport:8080"]
+          tour_r1b["tour-service (pods)\nport:8080"]
+          storage_r1a["storage-service (pods)\nport:8080"]
+          storage_r1b["storage-service (pods)\nport:8080"]
+          checkin_r1a["checkin-service (pods)\nport:8080"]
+          checkin_r1b["checkin-service (pods)\nport:8080"]
+          audit_r1a["audit-service (pods)\nport:8080"]
+          audit_r1b["audit-service (pods)\nport:8080"]
+        end
+      end
+    end
+  end
+
+  %% REGION 2
+  subgraph REGION2["REGION 2 - us-west-2"]
+    subgraph VPC_APP_R2["VPC - Application (Private) - R2"]
+      subgraph EKS_R2["EKS Cluster (K8s) - R2"]
+        direction TB
+        subgraph NAMESPACE_INGRESS_R2["Namespace: ingress"]
+          INGRESS_R2["Ingress Controller (NGINX/ALB)"]
+        end
+
+        subgraph NAMESPACE_CORE_R2["Namespace: core"]
+          subgraph AZ2A_R2["AZ-2A"]
+            search_r2a["search-service (pods)\nport:8080"]
+            inventory_r2a["inventory-service (pods)\nport:8080"]
+            reservation_r2a["reservation-service (pods)\nport:8080"]
+            payment_r2a["payment-service (pods)\nport:8080"]
+            user_r2a["user-service (pods)\nport:8080"]
+            hotel_r2a["hotel-service (pods)\nport:8080"]
+            review_r2a["review-service (pods)\nport:8080"]
+          end
+          subgraph AZ2B_R2["AZ-2B"]
+            search_r2b["search-service (pods)\nport:8080"]
+            inventory_r2b["inventory-service (pods)\nport:8080"]
+            reservation_r2b["reservation-service (pods)\nport:8080"]
+            payment_r2b["payment-service (pods)\nport:8080"]
+            user_r2b["user-service (pods)\nport:8080"]
+            hotel_r2b["hotel-service (pods)\nport:8080"]
+            review_r2b["review-service (pods)\nport:8080"]
+          end
+        end
+
+        subgraph NAMESPACE_APOYO_R2["Namespace: apoyo"]
+          notification_r2a["notification-service (pods)\nport:8080"]
+          notification_r2b["notification-service (pods)\nport:8080"]
+          analytics_r2a["analytics-service (pods)\nport:8080"]
+          analytics_r2b["analytics-service (pods)\nport:8080"]
+          currency_r2a["currency-service (pods)\nport:8080"]
+          currency_r2b["currency-service (pods)\nport:8080"]
+          tour_r2a["tour-service (pods)\nport:8080"]
+          tour_r2b["tour-service (pods)\nport:8080"]
+          storage_r2a["storage-service (pods)\nport:8080"]
+          storage_r2b["storage-service (pods)\nport:8080"]
+          checkin_r2a["checkin-service (pods)\nport:8080"]
+          checkin_r2b["checkin-service (pods)\nport:8080"]
+          audit_r2a["audit-service (pods)\nport:8080"]
+          audit_r2b["audit-service (pods)\nport:8080"]
+        end
+      end
+    end
+  end
+
+  %% Edge to region ingress
+  APIGW -->|"HTTPS 443 (VPC Link / Regional)"| INGRESS_R1
+  APIGW -->|"HTTPS 443 (VPC Link / Regional)"| INGRESS_R2
+
+  INGRESS_R1 -->|"HTTP 80 / gRPC"| search_r1a
+  INGRESS_R1 -->|"HTTP 80 / gRPC"| reservation_r1a
+  INGRESS_R1 -->|"HTTP 80 / gRPC"| payment_r1a
+  INGRESS_R1 -->|"HTTP 80 / gRPC"| notification_r1a
+
+  INGRESS_R2 -->|"HTTP 80 / gRPC"| search_r2a
+  INGRESS_R2 -->|"HTTP 80 / gRPC"| reservation_r2a
+  INGRESS_R2 -->|"HTTP 80 / gRPC"| payment_r2a
+  INGRESS_R2 -->|"HTTP 80 / gRPC"| notification_r2a
+
+  %% Support services (distributed)
+  notification_r1a -->|"Publishes/Consumes (Broker)"| BROKER_R1
+  notification_r1b -->|"Publishes/Consumes (Broker)"| BROKER_R1
+  notification_r2a -->|"Publishes/Consumes (Broker)"| BROKER_R2
+  notification_r2b -->|"Publishes/Consumes (Broker)"| BROKER_R2
+  analytics_r1a["analytics-service (pods)\nport:8080"]
+  analytics_r1b["analytics-service (pods)\nport:8080"]
+  currency_r1a["currency-service (pods)\nport:8080"]
+  currency_r1b["currency-service (pods)\nport:8080"]
+  tour_r1a["tour-service (pods)\nport:8080"]
+  tour_r1b["tour-service (pods)\nport:8080"]
+  storage_r1a["storage-service (pods)\nport:8080"]
+  storage_r1b["storage-service (pods)\nport:8080"]
+  checkin_r1a["checkin-service (pods)\nport:8080"]
+  checkin_r1b["checkin-service (pods)\nport:8080"]
+
+  %% Core publishes events consumed by support services
+  reservation_r1a -->|"reservation.created (pub/sub)"| BROKER_R1
+  reservation_r1b -->|"reservation.created (pub/sub)"| BROKER_R1
+  payment_r1a -->|"payment.processed (pub/sub)"| BROKER_R1
+  payment_r2a -->|"payment.processed (pub/sub)"| BROKER_R2
+  inventory_r1a -->|"inventory.updated (pub/sub)"| BROKER_R1
+  inventory_r1b -->|"inventory.updated (pub/sub)"| BROKER_R1
+
+  %% Data / infra per region
+  subgraph DATA_R1["Data / Infra - R1"]
+    RDS_R1["PostgreSQL RDS (Primary)\n5432 TLS"]
+    BROKER_R1["Message Broker (Redis) - R1\nPub/Sub / Streams\n6379"]
+    REDIS_R1["Redis (Cache) - Primary\n6379"]
+    S3_R1["S3 (bucket)\nHTTPS 443"]
+    OTEL_R1["OTel Collector / Jaeger - R1\nOTLP 4317"]
+    PROM_R1["Prometheus - R1\n(scrape)"]
+  end
+
+  subgraph DATA_R2["Data / Infra - R2"]
+    RDS_R2["PostgreSQL RDS (Replica)\n5432 TLS"]
+    BROKER_R2["Message Broker (Redis) - R2\nPub/Sub / Streams\n6379"]
+    REDIS_R2["Redis (Cache) - Replica\n6379"]
+    S3_R2["S3 (bucket Replica)\nHTTPS 443"]
+    OTEL_R2["OTel Collector / Jaeger - R2\nOTLP 4317"]
+    PROM_R2["Prometheus - R2\n(scrape)"]
+  end
+
+  %% Protocol-labelled links (regional)
+  search_r1a -.->|"TCP 5432 (TLS)"| RDS_R1
+  reservation_r1a -.->|"TCP 5432 (TLS)"| RDS_R1
+  payment_r1a -.->|"TCP 5432 (TLS)"| RDS_R1
+  search_r2a -.->|"TCP 5432 (TLS)"| RDS_R2
+
+  search_r1a -.->|"TCP 6379"| REDIS_R1
+  search_r2a -.->|"TCP 6379"| REDIS_R2
+
+  reservation_r1a -.->|"TCP 6379"| BROKER_R1
+  reservation_r2a -.->|"TCP 6379"| BROKER_R2
+
+  notification_r1a -.->|"HTTPS 443 (S3 uploads)"| S3_R1
+  notification_r2a -.->|"HTTPS 443 (S3 uploads)"| S3_R2
+
+  BROKER_R1 -->|"metrics / traces"| OTEL_R1
+  BROKER_R2 -->|"metrics / traces"| OTEL_R2
+
+  %% External Integrations
+  subgraph EXTERNAL["Servicios Externos (Integraciones)"]
+    PAYMENTS["Payment Gateway (Stripe/PSP)"]
+    EMAILSMS["Email/SMS Provider (SES/Twilio)"]
+    PMS["PMS Integration / Hotel APIs"]
+    CURRENCY_EX["Currency Exchange APIs"]
+    MAPS["Maps / Geolocation APIs"]
+    CDN["CDN / External Storage"]
+  end
+
+  payment_r1a -.->|"HTTPS"| PAYMENTS
+  notification_r1a -.->|"HTTPS"| EMAILSMS
+  tour_r1a -.->|"HTTPS"| PMS
+  currency_r1a -.->|"HTTPS"| CURRENCY_EX
+  storage_r1a -.->|"HTTPS (S3)"| CDN
+
+  %% Cross-region replication
+  RDS_R1 -.Replicación Cross-Region.- RDS_R2
+  S3_R1 ===|Cross-Region Replication| S3_R2
+  KAFKA_R1 -.Replicación.- KAFKA_R2
+
+  classDef vpcClass fill:#f0f4ff,stroke:#333
+  class EDGE_VPC,VPC_APP_R1,VPC_APP_R2,DATA_R1,DATA_R2 vpcClass
+
+```
+
+
 ---
 
 [← Vista funcional](Vista-Funcional-TravelHub) | [Semana 4](Semana-4)
