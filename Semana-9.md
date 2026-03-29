@@ -1,8 +1,3 @@
-## Configuración del ambiente de trabajo DevOps
-
-
------
-
 <html><head></head><body><h1>Guía de Desarrollo — Monorepo Microservicios + GitOps</h1>
 <p>Esta plataforma usa:</p>
 <ul>
@@ -152,4 +147,3 @@ chore(k8s): bump image for hello
 docker build -t local/hello:dev services/hello
 docker run --rm -p 8080:8080 local/hello:dev
 </code></pre></body></html>
------------
