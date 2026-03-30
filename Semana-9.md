@@ -34,7 +34,7 @@ services/payments/
 Cada microservicio que se despliega tiene un directorio:
 
 ```
-k8s/<service-name>/
+k8s/overlays/dev/<service-name>/
 ├── kustomization.yaml  ← obligatorio para GitOps
 ├── deployment.yaml     ← recomendado
 ├── service.yaml        ← recomendado
@@ -43,8 +43,8 @@ k8s/<service-name>/
 
 **Ejemplos:**
 ```
-k8s/auth/
-k8s/payments/
+k8s/overlays/dev/auth/
+k8s/overlays/dev/payments/
 ```
 
 ---
