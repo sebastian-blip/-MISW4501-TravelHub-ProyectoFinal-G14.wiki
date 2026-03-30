@@ -1,3 +1,16 @@
+## 🎨 Prototipos — TravelApp
+
+Los prototipos de diseño están disponibles en Figma e incluyen todos los flujos principales de la plataforma.
+
+| Prototipo | Descripción |
+|---|---|
+| [**📱 Móvil**](https://www.figma.com/proto/dW0hI7SB01HX9bbKPcLV8k/Prototipo-1.0?node-id=2-2&viewport=-2706%2C-973%2C0.55&t=n3bjz83nsng1Ozjo-9&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=2%3A2&show-proto-sidebar=1&page-id=0%3A1) | Flujos de usuario en iOS — Home, Búsqueda, Detalle de propiedad, Reserva, Mis Viajes, Perfil, QR Check-In y Notificaciones |
+| [**🌐 Web — Usuarios**](https://www.figma.com/proto/dW0hI7SB01HX9bbKPcLV8k/Prototipo-1.0?node-id=156-1263&viewport=-2706%2C-973%2C0.55&t=n3bjz83nsng1Ozjo-9&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=156%3A1263&show-proto-sidebar=1&page-id=0%3A1) | Versión desktop 1440px para clientes finales — Home, Búsqueda, Detalle, Pago, Confirmación, Mis Viajes, Perfil, Login, Trip Detail, Notificaciones, Explorar y Dashboard del cliente |
+| [**🏨 Web — Property Managers**](https://www.figma.com/proto/dW0hI7SB01HX9bbKPcLV8k/Prototipo-1.0?node-id=177-174&viewport=-2706%2C-973%2C0.55&t=n3bjz83nsng1Ozjo-9&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=177%3A174&show-proto-sidebar=1&page-id=0%3A1) | Portal hotelero 1440px para establecimientos — Dashboard, Reportes, Gestionar Reservas, Habitaciones, Tarifas y Notificaciones |
+
+> **Sistema de diseño:** Todos los prototipos comparten el mismo sistema de tokens (colores, tipografía, espaciado y componentes) definido en el frame *Web System Design* y *Mobile System Design* del archivo Figma.
+
+
 # Guía de Desarrollo — Monorepo Microservicios + GitOps
 
 Esta plataforma usa:
