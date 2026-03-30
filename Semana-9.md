@@ -15,7 +15,7 @@ Los prototipos de diseño están disponibles en Figma e incluyen todos los flujo
 
 Esta plataforma usa:
 - **Monorepo** con microservicios en `services/<service-name>/`
-- **Manifiestos Kubernetes** por servicio en `k8s/<service-name>/` (Kustomize)
+- **Manifiestos Kubernetes** por servicio en `k8s//overlays/dev/<service-name>/` (Kustomize)
 - **CI/CD** con GitHub Actions
 - **Despliegue continuo (GitOps)** con Argo CD *(el cluster se sincroniza automáticamente con lo que está en Git)*
 
