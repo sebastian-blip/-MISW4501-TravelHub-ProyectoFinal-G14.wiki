@@ -1,4 +1,4 @@
-# Evidencias DevOps
+# 1. Evidencias DevOps
  
 * Documento de Pruebas: [Ejecución de Pruebas Sprint 1]()
 
@@ -11,10 +11,25 @@
 * Flujo de trabajo y estrategia de versionamiento FrontEnd: [Flujo de Trabajo Frontend]()
 
 
-# Evidencias de cierre sprint  
+# 2. Evidencias de cierre sprint  
 
 Retrospectiva: [Retrospectiva Sprint 1](Retrospectiva-Sprint-1)
 
 Gráficos: [Gráficos de Cierre Sprint-1](Gráficos-de-Cierre-Sprint-1)
+
+
+# 3. Historias de usuario detalladas del Sprint 2 
+Planning: [Sprint 2: Detalle de historias de usuario](https://uniandes-team-travelhub.atlassian.net/jira/software/projects/TRAVEL/boards/1/backlog)
+
+
+# 4. Tablero del Proyecto (10 puntos)
+
+Board Sprint 1: [Sprint 1](https://uniandes-team-travelhub.atlassian.net/jira/software/projects/TRAVEL/boards/1)
+
+Detalle Board: [Progreso por subtareas](https://uniandes-team-travelhub.atlassian.net/issues?filter=10066)
+
+# 5. Video con evidencias  
+
+[Video](Link)
 
 
