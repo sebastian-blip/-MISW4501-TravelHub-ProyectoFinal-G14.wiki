@@ -1,11 +1,16 @@
 # Gráficos
 
-* Burndown chart   
+## Burndown chart   
 
-* Velocity chart (5 puntos) 
+## Velocity chart 
 
-* Value chart (5 puntos) 
 
-* Releaseburndown chart (5 puntos) 
+## Value chart 
 
-* Codecoverage chart (5 puntos) 
+[Datos Reporte](https://uniandes-team-travelhub.atlassian.net/issues/?filter=10033)
+
+
+
+## Releaseburndown chart 
+
+## Codecoverage chart   
