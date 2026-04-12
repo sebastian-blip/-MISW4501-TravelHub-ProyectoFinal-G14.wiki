@@ -22,7 +22,7 @@ Gráficos: [Gráficos de Cierre Sprint-1](Gráficos-de-Cierre-Sprint-1)
 Planning: [Sprint 2: Detalle de historias de usuario](https://uniandes-team-travelhub.atlassian.net/jira/software/projects/TRAVEL/boards/1/backlog)
 
 
-# 4. Tablero del Proyecto (10 puntos)
+# 4. Tablero del Proyecto 
 
 Board Sprint 1: [Sprint 1](https://uniandes-team-travelhub.atlassian.net/jira/software/projects/TRAVEL/boards/1)
 
