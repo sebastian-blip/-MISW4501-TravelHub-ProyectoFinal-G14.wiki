@@ -13,8 +13,8 @@
 
 # Evidencias de cierre sprint  
 
-Retrospectiva: [Retrospectiva Sprint 1]
+Retrospectiva: [Retrospectiva Sprint 1](Retrospectiva-Sprint-1)
 
-Gráficos: [Gráficos de Cierre Sprint]
+Gráficos: [Gráficos de Cierre Sprint-1](Gráficos-de-Cierre-Sprint-1)
 
 
