@@ -8,7 +8,7 @@
 * Flujo de trabajo y estrategia de versionamiento Backend: [Flujo de Trabajo Backend](flujo-trabajo)
 
 ## FrontEnd
-* Commits / Pull Requests Frontend: [Commits y Pull Requests - Semana 10]()
+* Commits / Pull Requests Frontend: [Commits y Pull Requests - Semana 10](Mobile-Commits-Sprint-1)
 * Flujo de trabajo y estrategia de versionamiento FrontEnd: [Flujo de Trabajo Frontend]()
 
 
