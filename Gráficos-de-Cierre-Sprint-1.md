@@ -1,5 +1,10 @@
 # Gráficos
 
+Durante el sprint, el equipo priorizó la construcción de la base técnica necesaria para asegurar una entrega estable. En la primera semana se concentraron los esfuerzos en la configuración de la infraestructura, despliegue y desarrollo del backend. Posteriormente, en la segunda semana, se abordó el desarrollo del frontend y la integración completa de los componentes.
+
+Debido a esta estrategia secuencial y a la dependencia entre backend, frontend e integración, las tareas alcanzaron su estado de finalización hacia el cierre del sprint, garantizando así una entrega funcional y consistente
+
+
 ## Burndown chart   
 
 (<img alt="image" src="https://github.com/user-attachments/assets/ac3f24c0-0fd9-4747-bd11-3b1fcba511c9" />)
