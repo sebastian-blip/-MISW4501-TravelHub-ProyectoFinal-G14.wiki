@@ -12,10 +12,16 @@
 
 ## Value chart 
 
+(<img src="https://github.com/user-attachments/assets/1e06f019-e6e8-4fc2-90a3-7fd75d1ed168" />)
+
 [Datos Reporte](https://uniandes-team-travelhub.atlassian.net/issues/?filter=10033)
 
+El equipo logró un cumplimiento del 100% del Business Value planificado, manteniendo alineación total entre planificación y ejecución durante el ciclo de desarrollo.
 
 
 ## Releaseburndown chart 
 
+
+
 ## Codecoverage chart   
+
