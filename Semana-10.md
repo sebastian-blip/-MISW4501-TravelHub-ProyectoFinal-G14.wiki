@@ -43,4 +43,8 @@ Detalle Board: [Progreso por subtareas](https://uniandes-team-travelhub.atlassia
 
 [apk](https://drive.google.com/file/d/1a-1NR64Aw1emKPehc4Lk1Tcq06YupRMU/view)
 
+# 8 Aplicacion web.
+
+[web](https://main.d2e1uk4zhxzl45.amplifyapp.com/)
+
 
