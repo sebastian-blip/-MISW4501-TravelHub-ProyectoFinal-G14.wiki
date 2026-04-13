@@ -47,4 +47,7 @@ Detalle Board: [Progreso por subtareas](https://uniandes-team-travelhub.atlassia
 
 [web](https://main.d2e1uk4zhxzl45.amplifyapp.com/)
 
+9. Video
+[Video](https://voicethread.com/myvoice/course/23620184)
+
 
