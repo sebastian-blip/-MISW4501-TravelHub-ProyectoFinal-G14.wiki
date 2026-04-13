@@ -41,6 +41,6 @@ Detalle Board: [Progreso por subtareas](https://uniandes-team-travelhub.atlassia
 
 # 7 apk Movil.
 
-[apk](url)
+[apk](https://drive.google.com/file/d/1a-1NR64Aw1emKPehc4Lk1Tcq06YupRMU/view)
 
 
