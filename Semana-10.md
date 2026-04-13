@@ -35,8 +35,12 @@ Detalle Board: [Progreso por subtareas](https://uniandes-team-travelhub.atlassia
 [Video](Link)
 
 
-# 5. Tablero retrospectiva.
+# 6. Tablero retrospectiva.
 
 [retro](https://miro.com/app/board/uXjVGj6uQJE=/?userEmail=miguelegion@gmail.com&shareBoard=hectorvmlopez@gmail.com&track=true&utm_source=notification&utm_medium=email&utm_campaign=request-for-edit-access&utm_content=give-access&lid=95qg91stblgz)
+
+# 7 apk Movil.
+
+[apk](url)
 
 
