@@ -50,4 +50,6 @@ Detalle Board: [Progreso por subtareas](https://uniandes-team-travelhub.atlassia
 9. Video
 [Video](https://voicethread.com/myvoice/course/23620184)
 
+[Video](https://voicethread.com/myvoice/thread/33151764/188321222)
+
 
