@@ -14,3 +14,4 @@
 * [Backlog de Arquitectura](Backlog-de-Arquitectura)
 * [Glosario de Entidades](Glosario-entidades.)
 * [Estrategia de Pruebas](Estrategia-pruebas-1-semana-2)
+* [Estrategia de Versionamiento](Estrategia-versionamiento)
