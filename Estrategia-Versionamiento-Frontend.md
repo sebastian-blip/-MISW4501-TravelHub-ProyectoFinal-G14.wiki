@@ -1,11 +1,5 @@
 # Estrategia de Versionamiento para el Frontend de TravelHub
 
-## Resumen
-
-Este repositorio contiene el frontend de TravelHub, compuesto por la aplicación web (`travelhub-web`, React + Vite) y, a futuro, por clientes adicionales como la app móvil. El versionamiento es **independiente por aplicación cliente**: cada app tiene su propio ciclo de releases, tags y despliegues. No se usan tags de "plataforma" porque el repo no tiene recursos compartidos entre apps; cada cliente es autónomo. La web se despliega de forma desacoplada mediante [AWS Amplify Hosting](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html), manteniendo trazabilidad clara entre tags, builds y entornos.
-
----
-
 ## Convenciones de versionado
 
 - **Cada aplicación cliente** tiene su propio ciclo de versiones y utiliza [SemVer](https://semver.org/lang/es/):  
