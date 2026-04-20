@@ -9,7 +9,6 @@ Esta plataforma usa:
 
 ## 1. Estructura para ci cd
 
-```
 
 ### 1.1 Kubernetes (deploy / GitOps)
 
