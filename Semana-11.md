@@ -8,6 +8,7 @@
 * [Pull requests Backend](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/pulls?q=is%3Apr+is%3Aclosed)
 * [Estrategia de Versionamiento](Estrategia-versionamiento)
 * [Flujo de Trabajo](flujo-de-trabajo) 
+* [Seeder crecion de hoteles](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/blob/main/schemas/seeder.py)
 * Ejecución de pruebas  
 * Peer review (opcional) 
 * Revisión automática de código (opcional) 
