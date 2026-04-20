@@ -3,6 +3,7 @@
 * Parametrización de integración continua / despliegue continuo  
 * Sprint Backlog y asignación por integrante  
 * Commits / pullrequest  
+* [CI/CD Backend](ci-cd-backend)
 * [Commits Backend](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/commits/main/)
 * [Pull requests Backend](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/pulls?q=is%3Apr+is%3Aclosed)
 * [Estrategia de Versionamiento](Estrategia-versionamiento)
