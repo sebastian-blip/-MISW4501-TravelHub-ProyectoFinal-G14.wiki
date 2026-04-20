@@ -3,10 +3,13 @@
 * Parametrización de integración continua / despliegue continuo  
 * Sprint Backlog y asignación por integrante  
 * Commits / pullrequest  
-* Flujo de trabajo y estrategia de versionamiento  
+* [Estrategia de Versionamiento](Estrategia-versionamiento)
+* [Flujo de Trabajo](flujo-de-trabajo) 
 * Ejecución de pruebas  
 * Peer review (opcional) 
 * Revisión automática de código (opcional) 
+
+.
 
 # Evidencias de avance semanal
 
