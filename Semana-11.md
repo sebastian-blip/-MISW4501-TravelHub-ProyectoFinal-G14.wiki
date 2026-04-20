@@ -33,6 +33,10 @@ Detalle por Subtareas: [Link filtro](https://uniandes-team-travelhub.atlassian.n
 
 * Velocity chart   
 
+Aún no se tiene un punto de comparación dado que el Sprint 2 se encuentra en curso. El informe genera datos del sprint 1. 
+
+<img width="573" height="290" alt="image" src="https://github.com/user-attachments/assets/c9800828-088f-4bdf-ab16-07243f796e6f" />
+
 
 * Value chart  
 
