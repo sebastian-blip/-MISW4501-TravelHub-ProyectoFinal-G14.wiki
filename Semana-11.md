@@ -10,7 +10,10 @@
 
 ## Sprint Backlog y asignación por integrante
 
-_Pendiente de completar._
+Sprint 2: [Link Jira](https://uniandes-team-travelhub.atlassian.net/jira/software/projects/TRAVEL/boards/1)
+
+Detalle por Subtareas: [Link filtro](https://uniandes-team-travelhub.atlassian.net/issues/?filter=10099)
+
 
 ## Commits y Pull Requests
 
@@ -25,11 +28,18 @@ _Pendiente de completar._
 
 # Evidencias de avance semanal
 
-* Burndown chart  
+* Burndown chart 
+<img  alt="image" src="https://github.com/user-attachments/assets/2a93c275-f78b-4821-af26-61ae9146ecb0" />
+
 * Velocity chart   
+
+
 * Value chart  
 
-# Tablero del Proyecto  
+Datos del reporte: [Link filtro Jira](https://uniandes-team-travelhub.atlassian.net/issues/?filter=10100)
+
+
 
 
 # Video con evidencias  
+
