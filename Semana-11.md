@@ -5,7 +5,7 @@
 | Componente | Backend | Frontend |
 |------------|---------|----------|
 | CI/CD      | [CI/CD Backend](ci-cd-backend) | [CI/CD Frontend](ci-cd-frontend) |
-| Estrategia de versionamiento | [Ver documento](estrategia-versionamiento-backend) | [Ver documento](estrategia-versionamiento-frontend) |
+| Estrategia de versionamiento | [Ver documento](Estrategia-versionamiento) | [Ver documento](estrategia-versionamiento-frontend) |
 | Flujo de trabajo | [Ver documento](flujo-de-trabajo-backend) | [Ver documento](flujo-de-trabajo-frontend) |
 
 ## Sprint Backlog y asignación por integrante
