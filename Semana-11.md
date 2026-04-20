@@ -38,6 +38,7 @@ Detalle por Subtareas: [Link filtro](https://uniandes-team-travelhub.atlassian.n
 
 Datos del reporte: [Link filtro Jira](https://uniandes-team-travelhub.atlassian.net/issues/?filter=10100)
 
+<img alt="image" src="https://github.com/user-attachments/assets/eee507e0-9dc0-4b09-b430-ebc317074a01" />
 
 
 
