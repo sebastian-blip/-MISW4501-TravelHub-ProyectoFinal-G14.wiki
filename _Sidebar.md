@@ -12,6 +12,7 @@
 * [Semana 9](Semana-9)
 * [Semana 10](Semana-10)
 * [Semana 11](Semana-11)
+* [Semana 12](Semana-12)
 * [Backlog de Arquitectura](Backlog-de-Arquitectura)
 * [Glosario de Entidades](Glosario-entidades.)
 * [Estrategia de Pruebas](Estrategia-pruebas-1-semana-2)
