@@ -84,4 +84,4 @@ Datos del reporte: [Link filtro Jira](https://uniandes-team-travelhub.atlassian.
 
 ## 6.  Video con evidencias  
 
- 
+ https://voicethread.com/myvoice/thread/33217546/188876156
