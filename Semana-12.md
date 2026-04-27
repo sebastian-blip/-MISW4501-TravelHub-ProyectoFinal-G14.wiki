@@ -40,7 +40,8 @@
 ## Datos ingreso aplicacion
 1. * [Listado usuarios con contrasena](https://github.com/user-attachments/files/27109433/Result_19.json)
 2. * [Listado administradores hoteles](https://github.com/user-attachments/files/27109475/admin_hoteles.json)
-3. * [Listado Hoteles](https://github.com/user-attachments/files/27109724/Result_19.json)
+3. * [admin_hoteles.json](https://github.com/user-attachments/files/27110035/admin_hoteles.json)
+
 
 
 
