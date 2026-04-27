@@ -35,6 +35,10 @@
 - **[Versiones Sprint 2](versiones-sprint2)** — tags publicados,
   changelog y artefactos adjuntos a cada release.
 
+## Reporte de Commits
+
+- **[Commits Backend](reporte-commits-backend-sprint2)
+
 ## 🔗 Recursos rápidos
 
 ## Datos ingreso aplicacion
