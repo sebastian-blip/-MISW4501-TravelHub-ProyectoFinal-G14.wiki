@@ -79,6 +79,8 @@ Datos del reporte: [Link filtro Jira](https://uniandes-team-travelhub.atlassian.
 
 ## 5. Retrospectiva 
 
+[retrospectiva](https://miro.com/app/board/uXjVGj6uQJE=/)
+
 
 ## 6.  Video con evidencias  
 
