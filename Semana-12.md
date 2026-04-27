@@ -37,7 +37,7 @@
 
 ## Reporte de Commits
 
-- **[Commits Backend](reporte-commits-backend-sprint2)
+- **[Commits Backend](reporte-commits-backend-sprint2)**
 
 ## 🔗 Recursos rápidos
 
