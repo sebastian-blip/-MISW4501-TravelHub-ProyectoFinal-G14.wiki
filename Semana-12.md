@@ -7,6 +7,8 @@
 | Backend  | [Ver commits](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/commits/main/) | [Ver PRs cerrados](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/pulls?q=is%3Apr+is%3Aclosed) |
 | Frontend | [Ver commits](https://github.com/jjpenad/Travelhub-frontend/commits/main/) | [Ver PRs cerrados](https://github.com/jjpenad/Travelhub-frontend/pulls?q=is%3Apr+is%3Aclosed) |
 
+[Reporte Commits](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/reporte-commits-backend-sprint2)
+
 
 ##  2. Pruebas
 
@@ -38,7 +40,7 @@
 
 ## 3. Releases y versionado
 
-- **[Versiones Sprint 2](versiones-sprint2)** — tags publicados,
+- **[Versiones Sprint 2](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/versiones-sprint-2)** — tags publicados,
   changelog y artefactos adjuntos a cada release.
 
 ## 🔗 Recursos rápidos
