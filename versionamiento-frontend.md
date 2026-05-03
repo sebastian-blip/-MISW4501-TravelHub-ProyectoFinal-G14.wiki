@@ -74,7 +74,7 @@ Supón que tienes:
 
 El frontend puede mostrar:
 ```
-Frontend: 2.3.0 | Usuarios: 1.4.2 | Pagos: 1.1.0
+Product: 0.1.0 | Frontend: 2.3.0 | Usuarios: 1.4.2 | Pagos: 1.1.0
 ```
 Y comprobar, antes de ciertas operaciones, que las versiones mínimas requeridas están disponibles.
 
