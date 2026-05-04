@@ -1,11 +1,10 @@
-[Versionamiento](versionamiento-frontend)
-
 
 # Inicio Sprint 3 - Semana 13
 
 ## Configuración del ambiente de trabajo DevOps  
 
 * Parametrización de integración continua / despliegue continuo 
+
 ### * Sprint Backlog 
 
 | Categoría                      | Detalle                                                                 |
@@ -27,7 +26,10 @@
 <img  src="https://github.com/user-attachments/assets/72929b86-3562-4af3-9db3-488610f43de8" />
 
 * Commits / pullrequest  
-* Flujo de trabajo y estrategia de versionamiento 
+### *  Versionamiento 
+
+[Versionamiento](versionamiento-frontend)
+
 * Ejecución de pruebas 
 
 ### Asignación ASRs 
