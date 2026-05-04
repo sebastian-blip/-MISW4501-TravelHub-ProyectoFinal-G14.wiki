@@ -65,3 +65,9 @@
 ## Video con evidencias  
 
 https://voicethread.com/myvoice/thread/33272673/189175979
+
+## Datos de prueba: 
+
+URL WEB: https://main.d2e1uk4zhxzl45.amplifyapp.com/travelers/
+Usuario viajero: marioc@yopmail.com - admin123*
+Usuario portal hoteles: admin.bogota@travelhub.com - chepper
