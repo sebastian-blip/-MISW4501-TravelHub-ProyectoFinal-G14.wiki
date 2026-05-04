@@ -1,7 +1,5 @@
 [Versionamiento](versionamiento-frontend)
 
-[ASRS](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/HUS-%E2%80%90-ASRs)
-
 
 # Inicio Sprint 3 - Semana 13
 
@@ -32,6 +30,9 @@
 * Flujo de trabajo y estrategia de versionamiento 
 * Ejecución de pruebas 
 
+### Asignación ASRs 
+
+[ASRS](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/HUS-%E2%80%90-ASRs)
 
 ## Evidencias de avance semanal 
 
