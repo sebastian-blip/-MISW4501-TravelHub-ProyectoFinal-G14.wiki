@@ -3,8 +3,6 @@
 
 ## Configuración del ambiente de trabajo DevOps  
 
-* Parametrización de integración continua / despliegue continuo 
-
 ### * Sprint Backlog 
 
 | Categoría                      | Detalle                                                                 |
@@ -25,12 +23,19 @@
 
 <img  src="https://github.com/user-attachments/assets/72929b86-3562-4af3-9db3-488610f43de8" />
 
-* Commits / pullrequest  
+### * Commits / pullrequest  
+
+| Repositorio | Commits | Pull Requests |
+|-------------|---------|---------------|
+| Backend  | [Ver commits](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/commits/main/) | [Ver PRs cerrados](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/pulls?q=is%3Apr+is%3Aclosed) |
+| Frontend | [Ver commits](https://github.com/jjpenad/Travelhub-frontend/commits/main/) | [Ver PRs cerrados](https://github.com/jjpenad/Travelhub-frontend/pulls?q=is%3Apr+is%3Aclosed) |
+
+https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Semana-13-Report-Commits-Frontend
+
 ### *  Versionamiento 
 
-[Versionamiento](versionamiento-frontend)
+[Versionamiento](versionamiento)
 
-* Ejecución de pruebas 
 
 ### Asignación ASRs 
 
