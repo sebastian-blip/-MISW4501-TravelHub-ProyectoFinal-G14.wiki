@@ -31,6 +31,7 @@
 | Frontend | [Ver commits](https://github.com/jjpenad/Travelhub-frontend/commits/main/) | [Ver PRs cerrados](https://github.com/jjpenad/Travelhub-frontend/pulls?q=is%3Apr+is%3Aclosed) |
 
 [Reportes Commits Frontend](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Semana-13-Report-Commits-Frontend)
+
 [Reportes Commits Backend](reporte-commits-semana13)
 
 ### *  Versionamiento 
