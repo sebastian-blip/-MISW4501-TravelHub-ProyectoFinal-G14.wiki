@@ -8,7 +8,26 @@
 ## Configuración del ambiente de trabajo DevOps  
 
 * Parametrización de integración continua / despliegue continuo 
-* Sprint Backlog y asignación por integrante (10 puntos) 
+### * Sprint Backlog 
+
+| Categoría                      | Detalle                                                                 |
+|--------------------------------|-------------------------------------------------------------------------|
+| Total de issues                | 23                                                                      |
+| Historias de usuario (Story)   | 12                                                                      |
+| Tareas (Task)                  | 7                                                                       |
+| Bugs                           | 4                                                                       |
+| Funcionalidades principales    | Gestión de reservas, perfil de usuario, reportes de ingresos, tarifas  |
+| Internacionalización           | Web (usuarios y hoteles) y mobile                                      |
+| Notificaciones                 | Push notifications (mobile)                                            |
+| Aspectos técnicos (ASR)        | Disponibilidad, resiliencia, escalabilidad, cumplimiento (GDPR/LGPD)   |
+| Corrección de errores          | Caché, pagos, paginación, notificaciones                               |
+| Otros                          | Deuda técnica y fixes del sprint                                       |
+| Enfoque del sprint             | Funcionalidad, calidad, arquitectura e internacionalización            |
+
+### * Asignación por integrante  
+
+<img  src="https://github.com/user-attachments/assets/72929b86-3562-4af3-9db3-488610f43de8" />
+
 * Commits / pullrequest  
 * Flujo de trabajo y estrategia de versionamiento 
 * Ejecución de pruebas 
@@ -16,13 +35,24 @@
 
 ## Evidencias de avance semanal 
 
-* Burndown chart 
+### Burndown chart 
 
-* Velocity chart  
+<img src="https://github.com/user-attachments/assets/65851f3d-4cc5-4a5f-bc10-d5e37c632654" />
 
-* Value chart 
+### Velocity chart  
+
+<img src="https://github.com/user-attachments/assets/5a712b8d-1164-4c79-9614-61c2d8850987" />
+
+### Value chart 
+
+[Datos reporte](https://uniandes-team-travelhub.atlassian.net/issues/?filter=10166)
+
+<img src="https://github.com/user-attachments/assets/d41a888d-b611-48f3-b0d3-e4af7ba19650" />
+
 
 ## Tablero del Proyecto  
+
+[Link del tablero Sprint 3](https://uniandes-team-travelhub.atlassian.net/jira/software/projects/TRAVEL/boards/1)
 
 ## Video con evidencias  
 
