@@ -36,15 +36,20 @@ Reporte tareas y subtareas: [Link Jira](https://uniandes-team-travelhub.atlassia
 
 ### Burndown chart 
 
+<img src="https://github.com/user-attachments/assets/66fbd917-fe5c-409a-a13d-79ef911d42b5" />
  
 
 ### Velocity chart  
 
  
+<img src="https://github.com/user-attachments/assets/13f86752-118d-408e-be4e-dcbe870639a9" />
+
 
 ### Value chart 
 
 [Datos reporte](https://uniandes-team-travelhub.atlassian.net/issues/?filter=10166)
+
+<img src="https://github.com/user-attachments/assets/59e86814-453a-4a73-af19-5f8eeb492eaf" />
 
 
 ## Tablero del Proyecto  
