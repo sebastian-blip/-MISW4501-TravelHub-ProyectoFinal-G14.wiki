@@ -15,7 +15,7 @@
 |-------------|---------|
 | Service-core  | [0.2.2](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/releases/tag/service-core.v.0.2.2)|
 | Service-external| [0.2.1]()
-| Service-soport | [0.1.0]()
+| Service-soport | [0.1.0](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/releases/tag/service-soport-v.0.1.1)
 
 ### *  Ejecución de pruebas
 
