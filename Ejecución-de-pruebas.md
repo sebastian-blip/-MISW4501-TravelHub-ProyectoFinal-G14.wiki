@@ -17,9 +17,9 @@ Esta tarea estuvo dedicada a implementar una mejora en la navegación con el fin
 
 
 ## TRAVEL-175 - Internacionalización portal hoteles 
-
-
 ## TRAVEL-176 - Gestión de moneda y conversión de precios 
+
+[Pruebas Travel 175 - 176](pruebas-portal-moneda)
 
 
 ## TRAVEL-172 - Gestión de tarifas 
