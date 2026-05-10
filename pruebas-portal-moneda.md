@@ -12,11 +12,11 @@ Los GIF están **en la misma carpeta que este archivo** (`docs/`). Abre la **vis
 
 ### Español (`es`)
 
-![](reservation-flow-demo-es.gif)
+![](https://github.com/jjpenad/Travelhub-frontend/blob/develop/travelhub-web/docs/reservation-flow-demo-en.gif)
 
 ### English (`en`)
 
-![](reservation-flow-demo-en.gif)
+![](https://github.com/jjpenad/Travelhub-frontend/blob/develop/travelhub-web/docs/reservation-flow-demo-es.gif)
 
 | Paso | Contenido (ambos idiomas; las etiquetas siguen el `translation.json` activo) |
 |------|----------------|
