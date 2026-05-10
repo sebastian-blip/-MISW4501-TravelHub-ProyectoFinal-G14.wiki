@@ -16,10 +16,11 @@ Esta tarea estuvo dedicada a implementar una mejora en la navegación con el fin
 * [TRAVEL-183](https://uniandes-team-travelhub.atlassian.net/browse/TRAVEL-183)
 
 
-## TRAVEL-175 - Internacionalización portal hoteles 
-## TRAVEL-176 - Gestión de moneda y conversión de precios 
+## TRAVEL-175 - Internacionalización portal hoteles y TRAVEL-176 - Gestión de moneda y conversión de precios 
 
-[Pruebas Travel 175 - 176](pruebas-portal-moneda)
+Este documento describe qué se cubre hoy con pruebas automatizadas y cómo verificar la internacionalización (i18n) y el manejo de monedas en el portal hotelero de TravelHub Web
+
+[Pruebas Travel 175 - 176](https://github.com/jjpenad/Travelhub-frontend/blob/develop/travelhub-web/docs/pruebas-portal-hoteles-i18n-monedas.md)
 
 
 ## TRAVEL-172 - Gestión de tarifas 
