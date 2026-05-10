@@ -11,7 +11,9 @@
 
 ### *  Versionamiento 
 
-[Versionamiento](versionamiento)
+ Servicio | Version | 
+|-------------|---------|---------------|---------|
+| Service-core  | [0.2.2]() |
 
 ### *  Ejecución de pruebas
 
