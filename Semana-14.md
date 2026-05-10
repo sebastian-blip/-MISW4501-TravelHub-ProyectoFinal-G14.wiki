@@ -24,6 +24,7 @@
 | TRAVEL-175         | WEB                | Internacionalización portal hoteles |
 | TRAVEL-176         | WEB                | Gestión de moneda y conversión de precios |
 | TRAVEL-172         | WEB                | Gestión de tarifas |
+| TRAVEL-185         | WEB                | Liberación del bloqueo al expirar o cancelar la creación de una reserva|
 | TRAVEL-183         | WEB                | Navegación desde el checkout al detalle de una reserva |
 | TRAVEL-179         | WEB                | Bugs & Fixes |
 
