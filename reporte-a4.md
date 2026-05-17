@@ -16,10 +16,15 @@ A continuación se muestra el impacto en la tabla `public.users` tras ejecutar e
 
 > **Prueba Visual:**
 
-> - **Registro Original:** <img width="1631" height="168" alt="Captura desde 2026-05-17 15-46-42" src="https://github.com/user-attachments/assets/1c9a9698-9831-4877-a0a9-a6900169459a
+> - **Registro Original:** 
+
+<img width="1631" height="168" alt="image" src="https://github.com/user-attachments/assets/322d32cc-6fa7-4287-a3ad-26bcfabdc181" />
+
  - Se observa el usuario con datos reales.
-> - **Registro Anonimizado:** <img width="696" height="389" alt="Captura desde 2026-05-17 11-30-41" src="https://github.com/user-attachments/assets/ead4d664-425a-44d5-9fa6-02a20dbc4105" />
-" /> - Se observa el mismo ID (`7b028400...`) con los datos personales sobrescritos por valores genéricos.
+> - **Registro Anonimizado:** 
+<img width="1631" height="168" alt="image" src="https://github.com/user-attachments/assets/16f0a768-4c2e-4239-ad2f-1640f9f322f7" />
+
+ - Se observa el mismo ID (`7b028400...`) con los datos personales sobrescritos por valores genéricos.
 
 ---
 
