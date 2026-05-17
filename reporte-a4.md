@@ -58,4 +58,3 @@ Se ha implementado una arquitectura de trazabilidad que registra el flujo de inf
 - [x] **Registro Auditado:** Verificado mediante el manejo de excepciones y validación de tokens en el Router de Autenticación.
 
 ---
-**Resultado:** Criterios cumplidos satisfactoriamente según requerimientos de GDPR (Europa) y LGPD (Brasil).
