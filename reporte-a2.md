@@ -99,6 +99,8 @@ TPM = (2,213 / 57) × 60 ≈ 2,330 TPM
 TPM = Requests por segundo × 60
 TPM = 44.7 × 60 ≈ 2,682 TPM
 
+```
+
 **Conclusión:**  
 Durante la prueba, el sistema procesó **más de 2,300 transacciones por minuto, superando ampliamente el objetivo de 800 TPM.**
 
