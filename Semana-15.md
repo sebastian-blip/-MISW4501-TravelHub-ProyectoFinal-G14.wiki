@@ -26,6 +26,9 @@ Reporte tareas y subtareas: [Link Jira]()
 ### Pruebas ASRs
 [Reporte de complimiento de ASRs](reporte-asrs)
 
+### Retrospectiva Spring 3.
+[miro](https://miro.com/app/board/uXjVGj6uQJE=/)
+
 
 ## Evidencias de avance semanal 
 
