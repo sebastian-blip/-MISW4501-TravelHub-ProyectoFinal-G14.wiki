@@ -82,7 +82,7 @@
 
 ---
 
-## 4️⃣ [Evidencia](evidencia-asra3)
+## 4️⃣ [Evidencia](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/evidencia-ASR-%E2%80%90-A3-%E2%80%90-Disponibilidad-y-resiliencia-%E2%80%90-Despliegues-sin-interrupciones)
 
 ---
 
