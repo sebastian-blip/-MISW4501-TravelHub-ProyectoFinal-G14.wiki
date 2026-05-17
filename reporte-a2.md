@@ -86,15 +86,18 @@ A partir de los resultados de Locust:
 
 **Cálculo:**
 
-\[
-\text{TPM} = \frac{2,213 \text{ requests}}{57 \text{ s}} \times 60 = 2,330 \text{ TPM}
-\]
+**Cálculo 1 - Por número de requests y duración:**
 
-O directamente, usando la métrica de Locust de requests por segundo:
+```text
+TPM = (Total de requests / Duración en segundos) × 60
+TPM = (2,213 / 57) × 60 ≈ 2,330 TPM
+```
 
-\[
-\text{TPM} = 44.7 \text{ req/s} \times 60 = 2,682 \text{ TPM}
-\]
+**Cálculo 2 - Usando requests por segundo reportadas por Locust:**
+
+```text
+TPM = Requests por segundo × 60
+TPM = 44.7 × 60 ≈ 2,682 TPM
 
 **Conclusión:**  
 Durante la prueba, el sistema procesó **más de 2,300 transacciones por minuto, superando ampliamente el objetivo de 800 TPM.**
