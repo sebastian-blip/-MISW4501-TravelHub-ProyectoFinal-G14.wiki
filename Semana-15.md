@@ -1,0 +1,54 @@
+# Avance Sprint 3 - Semana 15
+
+## Configuración del ambiente de trabajo DevOps  
+
+### * Commits / pullrequest  
+
+| Repositorio | Commits | Pull Requests | Reporte |
+|-------------|---------|---------------|---------|
+| Backend  | [Ver commits](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/commits/main/) | [Ver PRs cerrados]() |
+| Frontend | [Ver commits](https://github.com/jjpenad/Travelhub-frontend/commits/main/) | [Ver PRs cerrados](https://github.com/jjpenad/Travelhub-frontend/pulls?q=is%3Apr+is%3Aclosed) | [Reportes Commits Frontend]()|
+
+### *  Versionamiento 
+
+ Servicio | Version | 
+|-------------|---------|
+| Service-core  | [0.3.0]()|
+| Service-external| [0.3.0]()
+| Service-soport | [0.2.0]()
+
+### *  Ejecución de pruebas
+
+
+Reporte tareas y subtareas: [Link Jira]() 
+
+
+### Pruebas ASRs
+[Reporte de complimiento de ASRs](reporte-asrs)
+
+
+## Evidencias de avance semanal 
+
+### Burndown chart 
+
+ 
+
+### Velocity chart  
+
+ 
+
+
+### Value chart 
+
+
+
+## Tablero del Proyecto  
+
+
+
+## Video con evidencias  
+
+
+
+
+
