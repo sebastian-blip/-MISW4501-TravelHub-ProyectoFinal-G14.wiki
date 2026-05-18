@@ -50,8 +50,7 @@ Reporte tareas y subtareas: [Link Jira](https://uniandes-team-travelhub.atlassia
 
 [Manual Mobile.pdf](https://github.com/user-attachments/files/27940405/Manual.Mobile.pdf)
 
-[Manual WEB.pdf](https://drive.google.com/file/d/1IgGkFAz8RGRrTtMkGMzMSmiM1I-ws_CG/view?usp=drive_link)
-
+[Manual WEB.pdf](https://github.com/user-attachments/files/27943131/Manual.de.usuario.pdf)
 
 ### Burndown chart 
 
