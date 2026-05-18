@@ -7,7 +7,7 @@
 | Repositorio | Commits | Pull Requests | Reporte |
 |-------------|---------|---------------|---------|
 | Backend  | [Ver commits](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/commits/main/) | [Ver PRs cerrados](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/pulls?q=is%3Apr+is%3Aclosed) | [Reporte final commits](reporte-final-commits)
-| Frontend | [Ver commits](https://github.com/jjpenad/Travelhub-frontend/commits/main/) | [Ver PRs cerrados](https://github.com/jjpenad/Travelhub-frontend/pulls?q=is%3Apr+is%3Aclosed) | [Reportes Commits Frontend]()|
+| Frontend | [Ver commits](https://github.com/jjpenad/Travelhub-frontend/commits/main/) | [Ver PRs cerrados](https://github.com/jjpenad/Travelhub-frontend/pulls?q=is%3Apr+is%3Aclosed) | [Reportes Commits Frontend](Reporte-Final-Commits-Frontend)|
 
 ### *  Versionamiento 
 
