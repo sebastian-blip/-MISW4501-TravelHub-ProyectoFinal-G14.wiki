@@ -36,13 +36,10 @@ Reporte tareas y subtareas: [Link Jira](https://uniandes-team-travelhub.atlassia
 ### *  Ejecución de pruebas
 
 
-Reporte tareas y subtareas: [Link Jira]() 
-
-
 ### Pruebas ASRs
 [Reporte de complimiento de ASRs](reporte-asrs)
 
-### Retrospectiva Spring 3.
+### Retrospectiva Sprint 3.
 [miro](https://miro.com/app/board/uXjVGj6uQJE=/)
 
 
@@ -52,23 +49,29 @@ Reporte tareas y subtareas: [Link Jira]()
 
 [Manual Mobile.pdf](https://github.com/user-attachments/files/27940405/Manual.Mobile.pdf)
 
+[Manual WEB.pdf](https://drive.google.com/file/d/1IgGkFAz8RGRrTtMkGMzMSmiM1I-ws_CG/view?usp=drive_link)
 
 
 ### Burndown chart 
 
- 
+<img src="https://github.com/user-attachments/assets/7b7b4f24-714f-401f-81c2-416fddf4c0a2" />
 
+ 
 ### Velocity chart  
 
- 
+<img src="https://github.com/user-attachments/assets/cf500ea2-4b3e-4a95-aff1-65c7d0eaf77d" />
 
 
 ### Value chart 
 
+[Datos reporte](https://uniandes-team-travelhub.atlassian.net/issues/?filter=10166)
+
+<img src="https://github.com/user-attachments/assets/1fcaf165-c0db-4d34-bafd-2f5bccf2a09f" />
 
 
 ## Tablero del Proyecto  
 
+[Link del tablero Sprint 3](https://uniandes-team-travelhub.atlassian.net/jira/software/projects/TRAVEL/boards/1)
 
 
 ## Video con evidencias  
