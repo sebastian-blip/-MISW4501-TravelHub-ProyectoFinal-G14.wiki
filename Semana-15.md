@@ -74,6 +74,10 @@ Reporte tareas y subtareas: [Link Jira](https://uniandes-team-travelhub.atlassia
 
 [Link del tablero Sprint 3](https://uniandes-team-travelhub.atlassian.net/jira/software/projects/TRAVEL/boards/1/reports/burndown?source=overview)
 
+## datos ingreso 
+[usuarios](https://github.com/user-attachments/files/27942501/postgres_public_users.json)
+
+[hoteles](https://github.com/user-attachments/files/27942503/admin_hoteles.json)
 
 ## Video con evidencias  
 
