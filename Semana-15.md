@@ -16,6 +16,8 @@
 | Service-core  | [0.3.0](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/releases/tag/service-core.v.0.3.0)|
 | Service-external| [0.2.1](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/releases/tag/service-soport-v.0.2.1)
 | Service-soport | [0.2.1](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/releases/tag/service-externa-v.0.2.1)
+| WEB  | [0.3.0](https://github.com/jjpenad/Travelhub-frontend/releases/tag/travelhub-web-v0.3.0 )
+| MOBILE  | [0.3.0](https://github.com/jjpenad/Travelhub-frontend/releases/tag/travelhub-mobile-v0.3.0)
 
 ## Funcionalidades finalizadas
 
