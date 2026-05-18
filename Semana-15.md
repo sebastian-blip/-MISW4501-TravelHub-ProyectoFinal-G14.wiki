@@ -35,6 +35,7 @@ Reporte tareas y subtareas: [Link Jira](https://uniandes-team-travelhub.atlassia
 
 ### *  Ejecución de pruebas
 
+[Ejecución de pruebas](Ejecución-de-pruebas)
 
 ### Pruebas ASRs
 [Reporte de complimiento de ASRs](reporte-asrs)
