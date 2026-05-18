@@ -17,6 +17,20 @@
 | Service-external| [0.2.1](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/releases/tag/service-soport-v.0.2.1)
 | Service-soport | [0.2.1](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/releases/tag/service-externa-v.0.2.1)
 
+## Funcionalidades finalizadas
+
+| Ticket             |  Plataforma        | Descripción                     |
+|--------------------|--------------------|---------------------------------|
+| TRAVEL-175         | WEB                | Cancelación de una reservación |
+| TRAVEL-176         | WEB                | Confirmar / Rechazar reserva |
+| TRAVEL-172         | WEB                | Reporte de ingresos por mes (gráfico + tabla) |
+| TRAVEL-180         | WEB                | Perfil de usuario|
+| TRAVEL-186         | MOBILE             | Internacionalización |
+| TRAVEL-179         | MOBILE             | Push notifications para cambios de estado  |
+
+
+Reporte tareas y subtareas: [Link Jira](https://uniandes-team-travelhub.atlassian.net/issues?filter=10232) 
+
 ### *  Ejecución de pruebas
 
 
