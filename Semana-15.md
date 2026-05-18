@@ -71,7 +71,7 @@ Reporte tareas y subtareas: [Link Jira](https://uniandes-team-travelhub.atlassia
 
 ## Tablero del Proyecto  
 
-[Link del tablero Sprint 3](https://uniandes-team-travelhub.atlassian.net/jira/software/projects/TRAVEL/boards/1)
+[Link del tablero Sprint 3](https://uniandes-team-travelhub.atlassian.net/jira/software/projects/TRAVEL/boards/1/reports/burndown?source=overview)
 
 
 ## Video con evidencias  
