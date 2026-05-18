@@ -32,6 +32,12 @@ Reporte tareas y subtareas: [Link Jira]()
 
 ## Evidencias de avance semanal 
 
+### Manuales de uso
+
+[Manual Mobile.pdf](https://github.com/user-attachments/files/27940405/Manual.Mobile.pdf)
+
+
+
 ### Burndown chart 
 
  
