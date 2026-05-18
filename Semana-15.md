@@ -1,4 +1,4 @@
-# Avance Sprint 3 - Semana 15
+# Cierre Sprint 3 - Semana 15
 
 ## Configuración del ambiente de trabajo DevOps  
 
