@@ -81,7 +81,7 @@ Reporte tareas y subtareas: [Link Jira](https://uniandes-team-travelhub.atlassia
 
 ## Video con evidencias  
 
-
+https://voicethread.com/myvoice/thread/33418180/190202078?minimalNav=true
 
 
 
