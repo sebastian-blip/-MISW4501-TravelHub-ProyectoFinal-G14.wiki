@@ -1,6 +1,6 @@
-# Cierre Sprint 3 - Semana 15
+# Cierre Proyecto - Semana 16
 
-## Configuración del ambiente de trabajo DevOps  
+
 
 | Repositorio | Commits |
 |-------------|---------|
