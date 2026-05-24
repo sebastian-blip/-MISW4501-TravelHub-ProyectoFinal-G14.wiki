@@ -16,7 +16,7 @@
 * [Semana 13](Semana-13)
 * [Semana 14](Semana-14)
 * [Semana 15](Semana-15)
-*[Semana 16](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Semana-16)
+* [Semana 16](https://github.com/sebastian-blip/-MISW4501-TravelHub-ProyectoFinal-G14/wiki/Semana-16)
 * [Backlog de Arquitectura](Backlog-de-Arquitectura)
 * [Glosario de Entidades](Glosario-entidades.)
 * [Estrategia de Pruebas](Estrategia-pruebas-1-semana-2)
